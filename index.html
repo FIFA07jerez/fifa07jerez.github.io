@@ -1797,14 +1797,22 @@ const OBJ_N=10,OBJ_K=3;
 const OBJ_FAV={DEL:['g','wg','ga'],MED:['ga','a','w'],DEF:['wc','w','nl','c'],POR:['c','wc','nl']};
 const poisGE=(l,n)=>{let c=0,t=Math.exp(-l);for(let k=0;k<n;k++){c+=t;t*=l/(k+1)}return Math.max(0,1-c)};
 const poisLE=(l,n)=>1-poisGE(l,n+1);
-function objNums(m,pid){const st=computeStats();let pg=0,pa=0,pj=0,pc=0;Object.values(st).forEach(x=>{pg+=x.g||0;pa+=x.a||0;pj+=x.pj||0});
+function objNums(m,pid){const st=computeStats(),fam=isFutsal(m);
+  // Ritmo del grupo en este tipo de partido (futsal o fútbol): goles por jugador y partido; asistencias solo donde se apuntaron
+  let gS=0,gN=0,aS=0,aN=0,cS=0,cN=0;
+  Object.values(S.matches).forEach(x=>{if(x.status!=='played'||isFutsal(x)!==fam||!(x.teamA||[]).length)return;const np=(x.teamA||[]).length+(x.teamB||[]).length;
+    gS+=Object.values(goalsOf(x)).reduce((t,v)=>t+(+v||0),0);gN+=np;cS+=(+x.scoreA||0)+(+x.scoreB||0);cN+=2;
+    const AA=Object.values(assistsOf(x));if(AA.some(v=>+v>0)){aS+=AA.reduce((t,v)=>t+(+v||0),0);aN+=np}});
+  const gp=gN?gS/gN:.8,ap=Math.max(aN?aS/aN:0,.6*gp),pc=cN?cS/cN:5;
   const H0=(st[pid]?.hist||[]).filter(h=>h.m&&teamOf(h.m,pid)).sort((a,b)=>mdt(b.m)-mdt(a.m));const same=H0.filter(h=>(h.m.format||'')===(m.format||''));
-  const H=(same.length>=4?same:H0).slice(0,OBJ_N),n=H.length;
-  const played=Object.values(S.matches).filter(x=>x.status==='played'&&(m.format?x.format===m.format:1));pc=played.length?played.reduce((t,x)=>t+(+x.scoreA||0)+(+x.scoreB||0),0)/(2*played.length):5;
-  const gp=pj?pg/pj:.8,ap=pj?pa/pj:.4;let g=0,a=0,w=0,e=0,c=0,dr=0,run=true;
-  H.forEach(h=>{g+=h.g||0;a+=h.a||0;if(h.res==='V')w++;if(h.res==='E')e++;const t=teamOf(h.m,pid);c+=+h.m['score'+(t==='A'?'B':'A')]||0;if(run&&!(h.g>0))dr++;else run=false});
-  const sh=(x,pr)=>(x+OBJ_K*pr)/(n+OBJ_K);
-  return{n,lg:sh(g,gp),la:astOn()?sh(a,ap):0,pw:sh(w,.45),pnl:sh(w+e,.55),lc:sh(c,pc),dr:n>=2&&dr>=2?dr:0,same:same.length>=4}}
+  const H=(same.length>=4?same:H0).slice(0,OBJ_N),n=H.length;let g=0,a=0,nA=0,w=0,e=0,c=0,dr=0,run=true;
+  H.forEach(h=>{g+=h.g||0;if(h.res==='V')w++;if(h.res==='E')e++;const t=teamOf(h.m,pid);c+=+h.m['score'+(t==='A'?'B':'A')]||0;if(run&&!(h.g>0))dr++;else run=false;
+    if(Object.values(assistsOf(h.m)).some(v=>+v>0)){a+=h.a||0;nA++}});
+  // Tus números mandan; la media del grupo solo pesa como "1 partido" (o 2 en ganar), para no fiarse de una racha de un día
+  const sh=(x,k,pr,K)=>(x+K*pr)/(k+K);
+  const lg=sh(g,n,gp,1);
+  // Una asistencia nunca es mucho más difícil que un gol: muchas no se apuntan, así que el que marca también "asiste" (mínimo 75% de su ritmo de gol)
+  return{n,g,a,nA,w,c,lg,la:astOn()?Math.max(sh(a,nA,ap,1),.75*lg):0,pw:sh(w,n,.45,2),pnl:sh(w+e,n,.55,2),lc:sh(c,n,pc,1),dr:n>=2&&dr>=2?dr:0,same:same.length>=4}}
 function objCands(m,pid,N){const pos=objPos(m,pid),ast=astOn(),C=[];const add=(t,n,p)=>C.push({t,n,p});const lga=N.lg+N.la;
   const G=(a,b)=>{for(let n=a;n<=b;n++)add('g',n,poisGE(N.lg,n))},GA=(a,b)=>{if(ast)for(let n=a;n<=b;n++)add('ga',n,poisGE(lga,n))};
   const A=(a,b)=>{if(ast)for(let n=a;n<=b;n++)add('a',n,poisGE(N.la,n))},WG=(a,b)=>{for(let n=a;n<=b;n++)add('wg',n,N.pw*poisGE(N.lg,n))};
@@ -1834,7 +1842,7 @@ function objPick(mid){const m=S.matches[mid];if(!m||!me)return;if(hoursTo(m)<=0)
   modal(`${mh('🎯 Tu objetivo')}
     <p class="muted small">Elige uno para el ${esc(day2(m))}. Si lo cumples, suma puntos; si no, no pasa nada. Lo ve todo el mundo y puedes cambiarlo hasta la hora del partido.</p>
     <div class="objnum"><b>Hechos a tu medida</b> con tus números<br>
-      <span>${N.n?`Tus últimos ${N.n} partidos${N.same?` de ${esc(m.format)}`:''}`:'Aún sin partidos: usamos la media del grupo'}: ⚽ ${f1(N.lg)} · ${astOn()?`🎯 ${f1(N.la)} · `:''}🏆 ${Math.round(N.pw*100)}% · 🥅 encajáis ${f1(N.lc)}</span>${N.dr?`<br><span>🌧️ Llevas ${N.dr} partidos sin marcar</span>`:''}</div>
+      <span>${N.n?`Tus últimos ${N.n} partidos${N.same?` de ${esc(m.format)}`:''}: ⚽ ${N.g} ${N.g===1?'gol':'goles'}${astOn()?` · 🎯 ${N.nA?`${N.a} ${N.a===1?'asist.':'asist.'}`:'asist. sin apuntar'}`:''} · 🏆 ${N.w} ${N.w===1?'ganado':'ganados'} · 🥅 encajáis ${f1(N.c/N.n)} de media`:'Aún sin partidos: retos con la media del grupo'}</span>${N.dr?`<br><span>🌧️ Llevas ${N.dr} partidos sin marcar</span>`:''}</div>
     <div class="objl">${ks.map(k=>{const lv=objParse(k).lv,L=OBJ_LV[lv];return `<button class="objo ${cur===k?'on':''}" data-k="${k}"><span class="oe">${objEmo(k)}</span><span class="sp"><b>${esc(objTxt(k))}</b><small class="lv${lv}">${L.n}${pr[k]!=null?` · ≈${Math.round(pr[k]*100)}%`:' · el que elegiste'}</small></span><span class="op">+${L.p}</span></button>`}).join('')}
       <button class="objo none ${cur?'':'on'}" data-k=""><span class="oe">🙅</span><span class="sp"><b>Sin objetivo</b><small>Juego tranquilo</small></span></button></div>`,
   md=>md.querySelectorAll('.objo').forEach(b=>b.onclick=async()=>{const k=b.dataset.k||null;try{await store.doc(`signups/${mid}__${me}`).update({obj:k,objAt:Date.now()});close();toast(k?`🎯 A por ello: ${objTxt(k)}`:'Sin objetivo 👍')}catch(x){err(x)}}))}
