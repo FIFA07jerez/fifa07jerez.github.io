@@ -269,6 +269,7 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 .objline{display:flex;align-items:center;gap:6px;width:100%;margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:inherit;font-size:13.5px;text-align:left}
 .objline.pend{border-color:#f3dc5c;background:rgba(243,220,92,.1)}.objline b{font-weight:800}.objline .chev{margin-left:auto;opacity:.5;font-size:18px}
 .op{font-family:'Barlow Condensed';font-weight:800;color:#f3dc5c;font-size:15px}
+.objnum{font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin:8px 0 12px}.objnum span{opacity:.75}
 .objl{display:grid;gap:8px}.objo{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);color:inherit;text-align:left}
 .objo .oe{font-size:24px;width:30px;text-align:center}.objo .sp{display:flex;flex-direction:column;gap:2px}.objo b{font-size:15px}.objo small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
 .objo small.lv0{color:#5fd38d;opacity:1}.objo small.lv1{color:#f3dc5c;opacity:1}.objo small.lv2{color:#ff6b5e;opacity:1}.objo .op{font-size:22px;margin-left:auto}
@@ -681,7 +682,7 @@ const UPDATES = [
   {at:'2026-11-29T20:00:00+01:00', e:'🎨', t:'Más colores', d:'Quien convoca marca qué colores hay (petos, segundas camisetas…) en 🎨 Colores, junto a los equipos. Con los equipos hechos, cada uno vota el color de su equipo hasta 2 h antes y gana el más votado. También puede elegirlos él directamente.'},
   {at:'2026-11-29T20:00:00+01:00', e:'🕒', t:'Equipos actualizados', d:'En el partido sale a qué hora se tocaron los equipos por última vez, y te llega aviso cuando cambian.'},
   {at:'2026-11-29T20:00:00+01:00', e:'💵', t:'Cómo se paga cada pista', d:'En la lista de campos y en cada partido sale cómo se paga la pista. En Vallesequillo, solo efectivo en la puerta: que alguien lleve suelto.'},
-  {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Como en el modo carrera: si estás dentro de la lista, elige 1 de 3 objetivos según tu posición (fácil +1, medio +2, difícil +4). Se ve quién va a por qué, se puede cambiar hasta la hora del partido y fallar no resta. Se resuelve al cerrarse la votación.'},
+  {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Como en el modo carrera: si estás dentro de la lista, elige 1 de 3 objetivos hechos a tu medida con tus últimos partidos y tu posición (fácil +1, medio +2, difícil +4). Si no marcas desde hace tiempo, marcar ya es un reto. Se ve quién va a por qué, se puede cambiar hasta la hora del partido y fallar no resta. Se resuelve al cerrarse la votación.'},
   {at:'2026-11-27T21:00:00+01:00', e:'🎯', t:'Draft con capitanes', d:'Además del reparto por media, quien convoca puede montar un draft: los capitanes salen al azar (o los de más o menos media, y se pueden cambiar) y eligen por turnos 1-2-2-2… Una moneda al aire decide quién empieza y al capitán le llega aviso cuando le toca.'},
   {at:'2026-11-27T21:00:00+01:00', e:'🙈', t:'Goles en propia', d:'Al votar ya puedes apuntar tus goles en propia: suben al marcador del rival, restan 1 punto y salen en el tablón. Mejor confesar que te pillen.'},
   {at:'2026-11-27T21:00:00+01:00', e:'🧤', t:'El Muro, para cualquiera', d:'En El Muro ya sale todo el mundo: el que no es portero también puede hartarse de parar. Y si nadie se lo merece, vota 🚫 Nadie.'},
@@ -1775,22 +1776,65 @@ const OBJ={
   del1:{lv:0,e:'⚽',t:'Marca un gol',ok:c=>c.g>=1},
   del2:{lv:1,e:'⚽',t:'Marca 2 goles',ok:c=>c.g>=2},
   del3:{lv:2,e:'🎩',t:'Hat-trick',ok:c=>c.g>=3}};
-const objTxt=k=>{const o=OBJ[k];return o?(!astOn()&&o.tNo?o.tNo:o.t):''};
-const objPts=k=>OBJ_LV[OBJ[k]?.lv??0].p;
+// 🎯 Objetivos A TU MEDIDA: la app mira tus últimos partidos (los del mismo formato si hay 4 o más), calcula
+// la probabilidad de cada reto y te propone uno fácil (~65%), uno medio (~40%) y uno difícil (~17%).
+// Clave guardada: tipo + número + @nivel (+ !sequía). Ej: "g2@1" = marca 2 goles, nivel medio.
+const OBJT={
+  g:{e:'⚽',t:n=>n===1?'Marca un gol':n===3?'Hat-trick':`Marca ${n} goles`,ok:(c,n)=>c.g>=n},
+  a:{e:'🎯',t:n=>n===1?'Da una asistencia':`Da ${n} asistencias`,ok:(c,n)=>c.a>=n},
+  ga:{e:'🪄',t:n=>n===1?'Marca o da una asistencia':`Suma ${n} entre goles y asistencias`,ok:(c,n)=>c.g+c.a>=n},
+  w:{e:'🏆',t:()=>'Gana el partido',ok:c=>c.res==='V'},
+  nl:{e:'🛡️',t:()=>'Que tu equipo no pierda',ok:c=>c.res!=='D'},
+  wg:{e:'🚀',t:n=>n===1?'Gana y marca':`Gana y marca ${n}`,ok:(c,n)=>c.res==='V'&&c.g>=n},
+  c:{e:'🧱',t:n=>n===0?'Portería a cero':`Que tu equipo encaje ${n} o menos`,ok:(c,n)=>c.conc<=n},
+  wc:{e:'🛡️',t:n=>`Gana encajando ${n} o menos`,ok:(c,n)=>c.res==='V'&&c.conc<=n}};
+const objParse=k=>{if(!k)return null;if(OBJ[k])return{legacy:1,lv:OBJ[k].lv};const r=/^([a-z]+)(\d*)@([012])(?:!(\d+))?$/.exec(k);if(!r||!OBJT[r[1]])return null;return{t:r[1],n:+r[2]||0,lv:+r[3],dr:+r[4]||0}};
+const objTxt=k=>{const p=objParse(k);if(!p)return'';if(p.legacy){const o=OBJ[k];return !astOn()&&o.tNo?o.tNo:o.t}
+  const x=OBJT[p.t].t(p.n);return p.dr&&p.t==='g'&&p.n===1?'Rompe la sequía: marca':x};
+const objEmo=k=>{const p=objParse(k);return !p?'':p.legacy?OBJ[k].e:p.dr?'🌧️':OBJT[p.t].e};
+const objPts=k=>OBJ_LV[objParse(k)?.lv??0].p;
+const OBJ_N=10,OBJ_K=3;
+const poisGE=(l,n)=>{let c=0,t=Math.exp(-l);for(let k=0;k<n;k++){c+=t;t*=l/(k+1)}return Math.max(0,1-c)};
+const poisLE=(l,n)=>1-poisGE(l,n+1);
+function objNums(m,pid){const st=computeStats();let pg=0,pa=0,pj=0,pc=0;Object.values(st).forEach(x=>{pg+=x.g||0;pa+=x.a||0;pj+=x.pj||0});
+  const H0=(st[pid]?.hist||[]).filter(h=>h.m&&teamOf(h.m,pid)).sort((a,b)=>mdt(b.m)-mdt(a.m));const same=H0.filter(h=>(h.m.format||'')===(m.format||''));
+  const H=(same.length>=4?same:H0).slice(0,OBJ_N),n=H.length;
+  const played=Object.values(S.matches).filter(x=>x.status==='played'&&(m.format?x.format===m.format:1));pc=played.length?played.reduce((t,x)=>t+(+x.scoreA||0)+(+x.scoreB||0),0)/(2*played.length):5;
+  const gp=pj?pg/pj:.8,ap=pj?pa/pj:.4;let g=0,a=0,w=0,e=0,c=0,dr=0,run=true;
+  H.forEach(h=>{g+=h.g||0;a+=h.a||0;if(h.res==='V')w++;if(h.res==='E')e++;const t=teamOf(h.m,pid);c+=+h.m['score'+(t==='A'?'B':'A')]||0;if(run&&!(h.g>0))dr++;else run=false});
+  const sh=(x,pr)=>(x+OBJ_K*pr)/(n+OBJ_K);
+  return{n,lg:sh(g,gp),la:astOn()?sh(a,ap):0,pw:sh(w,.45),pnl:sh(w+e,.55),lc:sh(c,pc),dr:n>=2&&dr>=2?dr:0,same:same.length>=4}}
+function objCands(m,pid,N){const pos=objPos(m,pid),ast=astOn(),C=[];const add=(t,n,p)=>C.push({t,n,p});const lga=N.lg+N.la;
+  const G=(a,b)=>{for(let n=a;n<=b;n++)add('g',n,poisGE(N.lg,n))},GA=(a,b)=>{if(ast)for(let n=a;n<=b;n++)add('ga',n,poisGE(lga,n))};
+  const A=(a,b)=>{if(ast)for(let n=a;n<=b;n++)add('a',n,poisGE(N.la,n))},WG=(a,b)=>{for(let n=a;n<=b;n++)add('wg',n,N.pw*poisGE(N.lg,n))};
+  const CC=(a,b)=>{for(let n=a;n<=b;n++)add('c',n,poisLE(N.lc,n))},WC=(a,b)=>{for(let n=a;n<=b;n++)add('wc',n,N.pw*poisLE(N.lc,n)*1.15)};
+  if(pos==='DEL'){G(1,5);GA(2,5);WG(1,3)}
+  else if(pos==='MED'){GA(1,5);A(1,3);G(1,3);WG(1,2);add('w',0,N.pw)}
+  else if(pos==='DEF'){add('w',0,N.pw);add('nl',0,N.pnl);WC(0,10);WG(1,2);ast?GA(1,2):G(1,2)}
+  else{add('nl',0,N.pnl);add('w',0,N.pw);CC(0,12);WC(0,10)}
+  if(pos!=='POR'){add('nl',0,N.pnl);add('w',0,N.pw);ast?GA(1,2):G(1,2)} // comodines por si a alguien no le cuadra lo de su línea
+  const seen=new Set();return C.filter(x=>{const id=x.t+x.n;if(seen.has(id))return false;seen.add(id);return x.p>=.05}).map(x=>({...x,p:Math.min(.97,x.p)}))}
+function objsFor(m,pid){const N=objNums(m,pid),C=objCands(m,pid,N),T=[[.65,.5,.88],[.4,.25,.55],[.17,.05,.3]],out=[];
+  for(let lv=0;lv<3;lv++){const[tg,lo,hi]=T[lv],prev=out[lv-1];
+    const ok=C.filter(c=>!out.some(o=>o.t===c.t&&o.n===c.n)&&(!prev||c.p<prev.p-.08));
+    const pool=ok.filter(c=>c.p>=lo&&c.p<=hi),fresh=pool.filter(c=>!out.some(o=>o.t===c.t));
+    const pick=(fresh.length?fresh:pool.length?pool:ok).sort((a,b)=>Math.abs(a.p-tg)-Math.abs(b.p-tg))[0];if(pick)out.push({...pick,lv})}
+  return{N,list:out.map(o=>({...o,k:`${o.t}${o.t==='w'||o.t==='nl'?'':o.n}@${o.lv}${N.dr&&o.t==='g'&&o.n===1?'!'+N.dr:''}`}))}}
 function objPos(m,pid){const KP=(m.teamA||[]).length?keepersOf(m):null;if(KP&&['A','B'].some(k=>KP[k].mode==='fixed'&&KP[k].pid===pid))return'POR';const p=P(pid)?.pos;return['POR','DEF','MED','DEL'].includes(p)?p:'MED'}
-const objsFor=(m,pid)=>{const b=objPos(m,pid).toLowerCase();return[b+'1',b+'2',b+'3']};
-const myObj=(mid,pid)=>{const k=S.signups[`${mid}__${pid}`]?.obj;return OBJ[k]?k:null};
+const myObj=(mid,pid)=>{const k=S.signups[`${mid}__${pid}`]?.obj;return objParse(k)?k:null};
 // null = sin objetivo · 'pend' = aún no se sabe · true/false
 function objState(m,pid){const k=myObj(m.id,pid);if(!k)return null;if(m.status!=='played'||!matchClosed(m))return'pend';const t=teamOf(m,pid);if(!t||(m.noShow||[]).includes(pid))return false;
   const u=t==='A'?'B':'A',sf=+m['score'+t]||0,sa=+m['score'+u]||0,aw=matchAwards(m);
-  return !!OBJ[k].ok({pid,g:+goalsOf(m)[pid]||0,a:+assistsOf(m)[pid]||0,res:sf>sa?'V':sf<sa?'D':'E',conc:sa,nota:aw.avg[pid],win:aw.win})}
+  const p=objParse(k),c={pid,g:+goalsOf(m)[pid]||0,a:+assistsOf(m)[pid]||0,res:sf>sa?'V':sf<sa?'D':'E',conc:sa,nota:aw.avg[pid],win:aw.win};return !!(p.legacy?OBJ[k].ok(c):OBJT[p.t].ok(c,p.n))}
 function objPick(mid){const m=S.matches[mid];if(!m||!me)return;if(hoursTo(m)<=0){toast('🔒 El partido ya ha empezado: objetivo cerrado');return}
   if(!lineup(m).in.includes(me)){toast('Solo para los que están dentro de la lista');return}
-  const cur=myObj(mid,me),ks=objsFor(m,me),pos=objPos(m,me);
+  const cur=myObj(mid,me),R=objsFor(m,me),N=R.N,pos=objPos(m,me);const f1=x=>x.toFixed(1).replace('.',',');
+  const ks=R.list.map(o=>o.k);if(cur&&!ks.includes(cur))ks.unshift(cur);const pr=Object.fromEntries(R.list.map(o=>[o.k,o.p]));
   modal(`${mh('🎯 Tu objetivo')}
     <p class="muted small">Elige uno para el ${esc(day2(m))}. Si lo cumples, suma puntos; si no, no pasa nada. Lo ve todo el mundo y puedes cambiarlo hasta la hora del partido.</p>
-    <p class="small" style="margin:6px 0 10px">Según tu posición: <b>${esc(POS[pos])}</b>${pos==='POR'&&P(me)?.pos!=='POR'?' (te toca portería)':''}</p>
-    <div class="objl">${ks.map(k=>{const o=OBJ[k],L=OBJ_LV[o.lv];return `<button class="objo ${cur===k?'on':''}" data-k="${k}"><span class="oe">${o.e}</span><span class="sp"><b>${esc(objTxt(k))}</b><small class="lv${o.lv}">${L.n}</small></span><span class="op">+${L.p}</span></button>`}).join('')}
+    <div class="objnum"><b>Hechos a tu medida</b> · posición: ${esc(POS[pos])}${pos==='POR'&&P(me)?.pos!=='POR'?' (te toca portería)':''}<br>
+      <span>${N.n?`Tus últimos ${N.n} partidos${N.same?` de ${esc(m.format)}`:''}`:'Aún sin partidos: usamos la media del grupo'}: ⚽ ${f1(N.lg)} · ${astOn()?`🎯 ${f1(N.la)} · `:''}🏆 ${Math.round(N.pw*100)}% · 🥅 encajáis ${f1(N.lc)}</span>${N.dr?`<br><span>🌧️ Llevas ${N.dr} partidos sin marcar</span>`:''}</div>
+    <div class="objl">${ks.map(k=>{const lv=objParse(k).lv,L=OBJ_LV[lv];return `<button class="objo ${cur===k?'on':''}" data-k="${k}"><span class="oe">${objEmo(k)}</span><span class="sp"><b>${esc(objTxt(k))}</b><small class="lv${lv}">${L.n}${pr[k]!=null?` · ≈${Math.round(pr[k]*100)}%`:' · el que elegiste'}</small></span><span class="op">+${L.p}</span></button>`}).join('')}
       <button class="objo none ${cur?'':'on'}" data-k=""><span class="oe">🙅</span><span class="sp"><b>Sin objetivo</b><small>Juego tranquilo</small></span></button></div>`,
   md=>md.querySelectorAll('.objo').forEach(b=>b.onclick=async()=>{const k=b.dataset.k||null;try{await store.doc(`signups/${mid}__${me}`).update({obj:k,objAt:Date.now()});close();toast(k?`🎯 A por ello: ${objTxt(k)}`:'Sin objetivo 👍')}catch(x){err(x)}}))}
 const atTxt=t=>{const d=new Date(+t),n=new Date(),hm=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;const dd=Math.round((dayStart(+n)-dayStart(+d))/864e5);return dd===0?`hoy a las ${hm}`:dd===1?`ayer a las ${hm}`:`el ${d.getDate()}/${d.getMonth()+1} a las ${hm}`};
@@ -1947,7 +1991,7 @@ function matchDetail(m,st){
       x+=`<h3>🎯 Objetivos${ids.length?` · ${ids.length}`:''}</h3>`;
       if(mineIn&&!myObj(m.id,me))x+=`<button class="objline pend" style="margin:0 0 8px" data-act="objPick" data-id="${esc(m.id)}">🎯 <b>Elige tu objetivo del partido</b><span class="chev">›</span></button>`;
       x+=`<div class="objs">${ids.map(p=>{const k=myObj(m.id,p),os=objState(m,p),mineR=mineIn&&p===me;
-        return `<${mineR?`button data-act="objPick" data-id="${esc(m.id)}"`:'div'} class="r ${mineR?'mine':''}"><span class="av">${face(p)}</span><span class="sp"><b>${esc(pname(p))}</b> · ${OBJ[k].e} ${esc(objTxt(k))}${mineR?' <span class="small muted">· cambiar</span>':''}</span><span class="st">${os===true?`✅ <span class="op">+${objPts(k)}</span>`:os===false?'<span style="opacity:.6">❌</span>':`<span class="op">+${objPts(k)}</span>`}</span></${mineR?'button':'div'}>`}).join('')}</div>`;
+        return `<${mineR?`button data-act="objPick" data-id="${esc(m.id)}"`:'div'} class="r ${mineR?'mine':''}"><span class="av">${face(p)}</span><span class="sp"><b>${esc(pname(p))}</b> · ${objEmo(k)} ${esc(objTxt(k))}${mineR?' <span class="small muted">· cambiar</span>':''}</span><span class="st">${os===true?`✅ <span class="op">+${objPts(k)}</span>`:os===false?'<span style="opacity:.6">❌</span>':`<span class="op">+${objPts(k)}</span>`}</span></${mineR?'button':'div'}>`}).join('')}</div>`;
       if(played&&ids.length&&!matchClosed(m))x+=`<p class="small muted" style="margin-top:6px">Se resuelven cuando se cierre la votación (ahí quedan fijos los goles).</p>`;
       else if(!played)x+=`<p class="small muted" style="margin-top:6px">Cada uno elige el suyo hasta la hora del partido. Fácil +1 · medio +2 · difícil +4. Fallar no resta.</p>`}}
   // 🔧 Jugadores borrados que siguen en el partido (salen como ???)
