@@ -277,6 +277,9 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 .objs .r{display:flex;align-items:center;gap:8px;font-size:13.5px}.objs .r .av{width:24px;height:24px;flex:none}.objs .r .st{margin-left:auto;font-weight:800}
 .colpk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.colpk button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,255,255,.04);color:inherit;font-size:10.5px;font-weight:700}
 .colpk i{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}.colpk button.on{border-color:#f3dc5c;background:rgba(243,220,92,.12)}
+.colvote{margin-top:8px}.cvh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cvh b{font-family:'Anton';font-weight:400;font-size:17px;text-transform:uppercase}.cvh span{margin-left:auto}
+.cvo{display:flex;flex-wrap:wrap;gap:6px}.cvc{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font-size:13px;font-weight:700}
+.cvc i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}.cvc b{color:#f3dc5c}.cvc.win{border-color:rgba(243,220,92,.55)}.cvc.on{background:rgba(243,220,92,.18);border-color:#f3dc5c}span.cvc{opacity:.75}
 .dpool{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .dpk{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card2,rgba(255,255,255,.06));border:1px solid var(--line,rgba(255,255,255,.12));color:inherit;font-weight:700;font-size:14px;text-align:left;min-width:0}
 .dpk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpk b{font-family:'Barlow Condensed';opacity:.7}.dpk .av{width:28px;height:28px;flex:none}
@@ -675,7 +678,7 @@ const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
   {at:'2026-11-29T20:00:00+01:00', e:'😴', t:'Inactividad', d:'Desde el 30 de noviembre, cada 14 días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en que el grupo jugó. Si estás de vacaciones (🧳 ausencia) o lesionado (✚ parte médico), avísalo y no cuenta.'},
-  {at:'2026-11-29T20:00:00+01:00', e:'🎨', t:'Más colores', d:'Quien convoca puede cambiar los colores de cada partido (🎨 Colores, junto a los equipos): rojos, azules, petos fosforito… A cada uno le sale qué camiseta le toca.'},
+  {at:'2026-11-29T20:00:00+01:00', e:'🎨', t:'Más colores', d:'Quien convoca marca qué colores hay (petos, segundas camisetas…) en 🎨 Colores, junto a los equipos. Con los equipos hechos, cada uno vota el color de su equipo hasta 2 h antes y gana el más votado. También puede elegirlos él directamente.'},
   {at:'2026-11-29T20:00:00+01:00', e:'🕒', t:'Equipos actualizados', d:'En el partido sale a qué hora se tocaron los equipos por última vez, y te llega aviso cuando cambian.'},
   {at:'2026-11-29T20:00:00+01:00', e:'💵', t:'Cómo se paga cada pista', d:'En la lista de campos y en cada partido sale cómo se paga la pista. En Vallesequillo, solo efectivo en la puerta: que alguien lleve suelto.'},
   {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Como en el modo carrera: si estás dentro de la lista, elige 1 de 3 objetivos según tu posición (fácil +1, medio +2, difícil +4). Se ve quién va a por qué, se puede cambiar hasta la hora del partido y fallar no resta. Se resuelve al cerrarse la votación.'},
@@ -819,8 +822,23 @@ const KITC={w:{n:'Blancos',s:'blanca',bg:'#ffffff',fg:'#0a0a0a',e:'⚪',l:1},b:{
   o:{n:'Naranjas',s:'naranja',bg:'#f07a12',fg:'#141414',e:'🟠',l:1},m:{n:'Morados',s:'morada',bg:'#7b3fc4',fg:'#ffffff',e:'🟣'},
   c:{n:'Celestes',s:'celeste',bg:'#7cc4f2',fg:'#0a0a0a',e:'🩵',l:1},f:{n:'Fosforitos',s:'fosforito (peto)',bg:'#c6f31c',fg:'#141414',e:'🟩',l:1}};
 const kitT=c=>{const K=KITC[c]||KITC.w;return{...K,c,cls:(K.l?'w':'b')+(c==='w'||c==='b'?'':' kc-'+c)}};
-const TM=m=>{const x=m?.colors||{};return{A:kitT(KITC[x.A]?x.A:'w'),B:kitT(KITC[x.B]?x.B:'b')}};
-const TEAM=TM(null);
+const TM0=x=>({A:kitT(KITC[x?.A]?x.A:'w'),B:kitT(KITC[x?.B]?x.B:'b')});
+// 🗳️ Votación de colores: el organizador marca qué colores hay (además de blanco y negro); con los equipos hechos, cada uno vota
+// el de su equipo hasta 2 h antes. Gana el más votado de cada equipo. Si los dos eligen el mismo, se lo queda el que tenga más votos
+// (empate: el blanco para el equipo 1 y el negro para el 2) y el otro pasa a su siguiente opción. Sin votos: blanco y negro.
+const COL_CLOSE_H=2;
+const colOpts=m=>['w','b',...(m?.colorAvail||[]).filter(c=>KITC[c]&&c!=='w'&&c!=='b')];
+const colVoteOn=m=>!!(m&&(m.colorAvail||[]).length&&!m.colorsManual&&m.colorsBy!=='vote'&&m.status!=='played'&&!isCanc(m)&&(m.teamA||[]).length&&(m.teamB||[]).length&&!isDraft(m));
+function colorVoteRes(m){const op=colOpts(m),T={A:{},B:{}};
+  for(const k of ['A','B'])(m['team'+k]||[]).forEach(p=>{const v=S.signups[`${m.id}__${p}`]?.col;if(op.includes(v))T[k][v]=(T[k][v]||0)+1});
+  const dflt={A:'w',B:'b'},rank=k=>op.filter(c=>T[k][c]).sort((x,y)=>T[k][y]-T[k][x]||(x===dflt[k]?-1:y===dflt[k]?1:0));
+  const RA=rank('A'),RB=rank('B');let a=RA[0]||'w',b=RB[0]||'b';
+  if(a===b){const ca=T.A[a]||0,cb=T.B[b]||0;const keepA=ca>cb||(ca===cb&&a!=='b');
+    const next=(R,k,taken)=>R.find(c=>c!==taken)||(dflt[k]!==taken?dflt[k]:dflt[k==='A'?'B':'A']);
+    if(keepA)b=next(RB,'B',a);else a=next(RA,'A',b)}
+  return{win:{A:a,B:b},T}}
+const TM=m=>{if(!m)return TM0(null);if(m.colors&&(m.colorsManual||m.colorsBy==='vote'||!(m.colorAvail||[]).length))return TM0(m.colors);if(colVoteOn(m))return TM0(colorVoteRes(m).win);return TM0(m.colors)};
+const TEAM=TM0(null);
 (()=>{const st=document.createElement('style');st.textContent=Object.entries(KITC).filter(([k])=>k!=='w'&&k!=='b').map(([k,K])=>`.team.kc-${k},.pv-col.kc-${k}{background:${K.bg};color:${K.fg};border:0}.sq.kc-${k}{background:${K.bg};border:0}`).join('');document.head.appendChild(st)})();
 const SIZES=['XS','S','M','L','XL','XXL','3XL'];
 const kitOn=()=>!!S.config?.app?.kit;
@@ -1809,8 +1827,9 @@ function matchCard(m,st,isNext){
       else if(me&&pendingVote(me))x+=`<button class="btn wht" data-act="vote" data-id="${esc(pendingVote(me).id)}">🗳️ Puntúa el último para apuntarte</button>`;
       else x+=`<button class="btn ${cnt>=n?'wht':'pri'}" data-act="join" data-id="${esc(m.id)}">${cnt>=n?'Apuntarme a reserva':'¡Me apunto!'}</button>`;
       x+=`<button class="iconbtn" data-act="copy" data-id="${esc(m.id)}" aria-label="Copiar lista">📋</button></div>`;
+      if(inList&&colVoteOn(m)&&teamOf(m,me)&&hoursTo(m)>COL_CLOSE_H&&!S.signups[`${m.id}__${me}`]?.col)x+=`<button class="objline pend" data-act="open" data-id="${esc(m.id)}">🗳️ <b>Vota el color de tu equipo</b><span class="chev">›</span></button>`;
       if(inList){const k=myObj(m.id,me);x+=`<button class="objline ${k?'':'pend'}" data-act="objPick" data-id="${esc(m.id)}">🎯 ${k?`Tu objetivo: <b>${esc(objTxt(k))}</b> <span class="op">+${objPts(k)}</span>`:'<b>Elige tu objetivo del partido</b>'}<span class="chev">›</span></button>`}
-      if(inList&&(m.teamA||[]).length){const k=m.teamA.includes(me)?'A':'B';x+=`<div class="small" style="margin-top:10px;display:flex;align-items:center;gap:8px">${shirtSVG(TM(m)[k].c,{size:22})}<span>Te toca la <b>${TM(m)[k].s}</b>${m.teamsAt?` <span class="muted">· equipos de ${esc(atTxt(m.teamsAt).replace(/^el /,''))}</span>`:''}</span></div>`}
+      if(inList&&(m.teamA||[]).length){const k=m.teamA.includes(me)?'A':'B';x+=`<div class="small" style="margin-top:10px;display:flex;align-items:center;gap:8px">${shirtSVG(TM(m)[k].c,{size:22})}<span>Te toca la <b>${TM(m)[k].s}</b>${colVoteOn(m)&&hoursTo(m)>COL_CLOSE_H?' (de momento)':''}${m.teamsAt?` <span class="muted">· equipos de ${esc(atTxt(m.teamsAt).replace(/^el /,''))}</span>`:''}</span></div>`}
     }else x+=canManage(m)?`<div class="cta"><button class="btn pri" data-act="result" data-id="${esc(m.id)}">📝 Apuntar resultado</button></div>`:`<div class="t2" style="margin-top:12px">⏳ Esperando el resultado de ${esc(orgName(m))}</div>`;
   }
   return x+`</div>`;
@@ -1869,7 +1888,7 @@ function matchDetail(m,st){
     x+=`<div class="banner" style="margin-top:14px"><span class="e">⬆️</span><span class="sp"><b>${esc(pname(up))} ha subido de la reserva</b><br><span class="small">Asegúrate de que lo sabe.</span></span>${wl?`<a class="btn sm" style="background:#25d366;border-color:#25d366;color:#fff;text-decoration:none" href="${wl}" target="_blank" rel="noopener">💬 Avisar</a>`:`<button class="btn sm" data-act="promoCopy" data-id="${esc(m.id)}">📋 Copiar</button>`}</div>`}
   // Reparto
   if(me&&(hasTeams||suggest)&&!played){const T0=suggest?balance(L.in,st):{A:m.teamA,B:m.teamB};const k=T0.A.includes(me)?'A':T0.B.includes(me)?'B':null;
-    if(k)x+=`<div class="banner ${TM(m)[k].c==='w'?'wht':''}" style="margin-top:14px"><span class="e">${shirtSVG(TM(m)[k].c,{size:34})}</span><span><b>Te toca la ${TM(m)[k].s.toUpperCase()}</b>${suggest?' (de momento)':''}${kitOn()?`<br><span class="small" style="opacity:.75">Ven equipado: +${PTS.kit} punto y cuenta para el logro Uniformado.</span>`:''}</span></div>`}
+    if(k)x+=`<div class="banner ${TM(m)[k].c==='w'?'wht':''}" style="margin-top:14px"><span class="e">${shirtSVG(TM(m)[k].c,{size:34})}</span><span><b>Te toca la ${TM(m)[k].s.toUpperCase()}</b>${suggest||(colVoteOn(m)&&hoursTo(m)>COL_CLOSE_H)?' (de momento)':''}${kitOn()?`<br><span class="small" style="opacity:.75">Ven equipado: +${PTS.kit} punto y cuenta para el logro Uniformado.</span>`:''}</span></div>`}
   if(!played&&isDraft(m)){const d=m.draft,pool=draftPool(m).sort((a,b)=>(st[b]?.ovr||0)-(st[a]?.ovr||0)),i=(d.picks||[]).length,tc=draftCap(d,i),can=me===tc||canManage(m);
     const col=k=>{const c=k==='A'?d.capA:d.capB,ps=(d.picks||[]).filter(q=>q.t===k).map(q=>q.p);const row=(p,j)=>`<div class="p"><span class="fc">${face(p)}</span><span class="pm"><span class="pn">${esc(pname(p))}</span><span class="ic">${j<0?'<span class="cap">C</span>':`<span class="dn">${j}º</span>`}</span></span><span class="o">${st[p]?.ovr||'—'}</span></div>`;
       return `<div class="team ${TM(m)[k].cls} ${draftSide(d,i)===k?'turn':''}"><div class="h"><b>${TM(m)[k].n}</b><span>${draftSide(d,i)===k?'👉 elige':''}</span></div>${row(c,-1)}${ps.map(p=>row(p,(d.picks||[]).findIndex(q=>q.p===p)+1)).join('')}</div>`};
@@ -1917,6 +1936,11 @@ function matchDetail(m,st){
     }
   }
 
+  // 🗳️ Votación de colores
+  if(colVoteOn(m)){const R=colorVoteRes(m),mk=me&&teamOf(m,me),open=hoursTo(m)>COL_CLOSE_H,mv=me&&S.signups[`${m.id}__${me}`]?.col,op=colOpts(m),TT=TM(m);
+    x+=`<h3>🗳️ ¿De qué color jugáis?</h3>`+['A','B'].map(k=>`<div class="colvote"><div class="cvh"><i class="sq ${TT[k].cls}"></i><b>${TT[k].n}</b><span class="small muted">${k===mk?'tu equipo':'el otro equipo'}</span></div>
+      <div class="cvo">${op.map(c=>{const n=R.T[k][c]||0,can=k===mk&&open;return `<${can?`button data-act="colVote" data-id="${esc(m.id)}" data-c="${c}"`:'span'} class="cvc ${k===mk&&mv===c?'on':''} ${R.win[k]===c?'win':''}"><i style="background:${KITC[c].bg}"></i>${esc(KITC[c].n)}${n?` <b>${n}</b>`:''}</${can?'button':'span'}>`}).join('')}</div></div>`).join('');
+    x+=`<p class="small muted" style="margin-top:6px">${open?`${mk?(mv?'Toca otra vez para quitar tu voto. ':'👆 Vota el color de tu equipo. '):''}Se vota hasta ${COL_CLOSE_H} h antes. Si los dos equipos eligen el mismo, se lo queda el que tenga más votos y el otro va con su segunda opción.`:'🔒 Votación cerrada: se juega con estos colores.'}</p>`}
   // 🎯 Objetivos del partido
   if(!isCanc(m)){const pool=played?attendees(m):L.in;const ids=pool.filter(p=>myObj(m.id,p));const mineIn=!played&&h>0&&me&&L.in.includes(me);
     if(ids.length||mineIn){const rk=p=>{const o=objState(m,p);return o===true?0:o===false?2:1};ids.sort((a,b)=>rk(a)-rk(b)||objPts(myObj(m.id,b))-objPts(myObj(m.id,a)));
@@ -2466,11 +2490,23 @@ async function makeTeams(mid,shuffle){
   try{await store.doc('matches/'+mid).update({teamsAt:Date.now(),teamA:T.A,teamB:T.B});toast(`Reparto hecho ⚖️ ★${(T.sa/(T.A.length||1)).toFixed(2)} vs ${(T.sb/(T.B.length||1)).toFixed(2)}`)}catch(e){err(e)}
 }
 // Reparto automático: con la lista completa queda fijado; si se libera una plaza, vuelve a ser provisional.
-function colorForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;let c={A:TM(m).A.c,B:TM(m).B.c};
+function colorForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;let c={A:TM(m).A.c,B:TM(m).B.c},mode=m.colorsManual?'hand':'vote',av=new Set(m.colorAvail||[]);
   const row=k=>`<label>Equipo ${k==='A'?'1':'2'}</label><div class="colpk" data-k="${k}">${Object.entries(KITC).map(([v,K])=>`<button class="${c[k]===v?'on':''}" data-v="${v}" title="${K.n}"><i style="background:${K.bg}"></i><span>${K.n}</span></button>`).join('')}</div>`;
-  modal(`${mh('🎨 Colores del partido')}<p class="muted small">Si alguien trae petos o camisetas de otro color. A todos les sale "Te toca la roja", etc.</p>${row('A')}${row('B')}<button class="btn pri full" id="sv" style="margin-top:18px">Guardar colores</button>`,
-  md=>{md.querySelectorAll('.colpk').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,o=k==='A'?'B':'A';if(b.dataset.v===c[o]){toast('Los dos equipos no pueden ir del mismo color 😅');return}c[k]=b.dataset.v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
-    md.querySelector('#sv').onclick=async e=>{e.target.disabled=true;try{await store.doc('matches/'+mid).update({colors:c,teamsAt:(m.teamA||[]).length?Date.now():(m.teamsAt||null)});close();toast(`🎨 ${TM({colors:c}).A.n} contra ${TM({colors:c}).B.n}`)}catch(x){e.target.disabled=false;err(x)}}})}
+  modal(`${mh('🎨 Colores del partido')}
+    <div class="opts" id="cmode"><button class="opt ${mode==='vote'?'on':''}" data-v="vote">🗳️ Que voten</button><button class="opt ${mode==='hand'?'on':''}" data-v="hand">✋ Elijo yo</button></div>
+    <div id="cvote" style="display:${mode==='vote'?'':'none'}"><p class="muted small" style="margin-top:10px">Marca qué colores hay además de blanco y negro (petos, segundas camisetas…). Con los equipos hechos, cada uno vota el de su equipo hasta ${COL_CLOSE_H} h antes.</p>
+      <div class="colpk" id="cav">${Object.entries(KITC).filter(([v])=>v!=='w'&&v!=='b').map(([v,K])=>`<button class="${av.has(v)?'on':''}" data-v="${v}"><i style="background:${K.bg}"></i><span>${K.n}</span></button>`).join('')}</div></div>
+    <div id="chand" style="display:${mode==='hand'?'':'none'}"><p class="muted small" style="margin-top:10px">Eliges tú y no hay votación. A todos les sale "Te toca la roja", etc.</p>${row('A')}${row('B')}</div>
+    <button class="btn pri full" id="sv" style="margin-top:18px">Guardar</button>`,
+  md=>{const q=x=>md.querySelector(x);
+    md.querySelectorAll('#cmode .opt').forEach(b=>b.onclick=()=>{mode=b.dataset.v;md.querySelectorAll('#cmode .opt').forEach(x=>x.classList.toggle('on',x===b));q('#cvote').style.display=mode==='vote'?'':'none';q('#chand').style.display=mode==='hand'?'':'none'});
+    md.querySelectorAll('#cav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;av.has(v)?av.delete(v):av.add(v);b.classList.toggle('on',av.has(v))});
+    md.querySelectorAll('#chand .colpk').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,o=k==='A'?'B':'A';if(b.dataset.v===c[o]){toast('Los dos equipos no pueden ir del mismo color 😅');return}c[k]=b.dataset.v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+    q('#sv').onclick=async e=>{e.target.disabled=true;const up=mode==='hand'?{colors:c,colorsManual:true,colorsBy:'hand'}:{colorAvail:[...av],colorsManual:false,colors:null,colorsBy:null};
+      try{await store.doc('matches/'+mid).update(up);close();toast(mode==='hand'?`🎨 ${TM0(c).A.n} contra ${TM0(c).B.n}`:av.size?'🗳️ Votación de colores abierta':'Blancos contra Negros')}catch(x){e.target.disabled=false;err(x)}}})}
+async function colVote(mid,c){const m=S.matches[mid];if(!colVoteOn(m)||!me)return;if(hoursTo(m)<=COL_CLOSE_H){toast('🔒 La votación de colores ya está cerrada');return}
+  if(!teamOf(m,me)){toast('Solo votan los que tienen equipo');return}
+  try{await store.doc(`signups/${mid}__${me}`).update({col:S.signups[`${mid}__${me}`]?.col===c?null:c})}catch(x){err(x)}}
 function draftForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;const st=computeStats();const ids=lineup(m).in.slice().sort((a,b)=>(st[b]?.ovr||0)-(st[a]?.ovr||0));
   if(ids.length<4){toast('Hacen falta al menos 4 apuntados');return}
   const opt=sel=>ids.map(p=>`<option value="${esc(p)}" ${p===sel?'selected':''}>${esc(pname(p))} · ${st[p]?.ovr||'—'}</option>`).join('');
@@ -4295,6 +4331,7 @@ document.addEventListener('click',e=>{
     case'draftStart':draftForm(id);break;
     case'objPick':objPick(id);break;
     case'colors':colorForm(id);break;
+    case'colVote':colVote(id,a.dataset.c);break;
     case'draftPick':draftPick(id,a.dataset.p);break;
     case'draftCancel':confirmBox('Cancelar draft','Se borran las elecciones hechas y la app vuelve a repartir por media.','Cancelar draft',async()=>{await store.doc('matches/'+id).update({teamMode:'auto',draft:null,teamA:[],teamB:[],teamsBy:null});await autoTeams(id)});break;
     case'duelNew':duelForm(id,a.dataset.rival);break;
