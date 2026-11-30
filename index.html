@@ -59,6 +59,13 @@ body.nohdr header{display:none}
 body.vice header{background:rgba(18,8,34,.82)}
 body.elec{--bg:#15130f;--s1:#1f1c16;--s2:#29251d;--line:#3a3428;--line2:#4d4535;--mut:#b5a88c;--red:#d9b26f;--red2:#ecd29c;--redbg:rgba(217,178,111,.14)}
 body.elec header{background:rgba(21,19,15,.86)}body.elec .banner{border-color:rgba(217,178,111,.4)}body.elec{background:radial-gradient(120% 50% at 50% -12%,rgba(217,178,111,.16) 0%,transparent 60%),var(--bg)}body.elec nav.tabs{background:rgba(21,19,15,.95)}
+body.xmas .logo .vc{display:inline-block;margin-left:6px;font-size:16px;vertical-align:4px}body.xmas .logo small{color:#e8c66a}
+body.xmas{background:radial-gradient(120% 45% at 50% -12%,rgba(214,38,43,.16) 0%,transparent 60%),radial-gradient(90% 40% at 100% 0%,rgba(29,154,72,.12) 0%,transparent 60%),var(--bg)}
+#snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+.fut .face .xh{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.35))}.fut .face .xh svg{display:block;width:100%;height:auto}
+.fut .face .xh-santa,.fut .face .xh-elf{width:46cqw;left:-3cqw;top:-17cqw;transform:rotate(-12deg)}
+.fut .face .xh-reno{width:58cqw;left:-4cqw;top:-21cqw}
+.fut .face .xnose{position:absolute;left:50%;top:56%;width:8cqw;height:8cqw;margin-left:-4cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a80,#d50000 60%);box-shadow:0 0 3cqw #ff1744;z-index:3}
 body.elec .logo{color:#f4ecd8}body.elec .logo b{color:#d9b26f}body.elec .logo small{color:#b5a88c}body.elec .logo .vc{display:inline-block;margin-left:6px;font-size:16px;vertical-align:4px}
 body.elec .btn.pri{background:#d9b26f;border-color:#d9b26f;color:#15130f}body.elec .pill.red{background:#d9b26f;color:#15130f;border-color:#d9b26f}
 body.elec::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.06;background:repeating-linear-gradient(0deg,#f4ecd8 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#f4ecd8 0 1px,transparent 1px 28px)}
@@ -678,6 +685,8 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-11-30T19:00:00+01:00', e:'🎄', t:'Edición Navidad', d:'Hasta Reyes: nieve en la app y gorros en las cartas. El número 1 de media va de Papá Noel y el Rey del Vaya día, de Rudolph. Si la nieve te molesta, se quita en Info.'},
+  {at:'2026-11-30T20:00:00+01:00', e:'🎯', t:'Objetivos renovados', d:'Más retos y más justos: 👑 Pichichi del partido, 🐐 Partido completo (marca, asiste y gana), 🦁 Tira del carro, 💥 Goleada y 🧨 Da la sorpresa. La dificultad sale de tus números y de quién juega ese día, y cambian de un partido a otro.'},
   {at:'2026-11-29T20:00:00+01:00', e:'😴', t:'Inactividad', d:'Desde el 30 de noviembre, cada 14 días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en que el grupo jugó. Si estás de vacaciones (🧳 ausencia) o lesionado (✚ parte médico), avísalo y no cuenta.'},
   {at:'2026-11-29T20:00:00+01:00', e:'🎨', t:'Más colores', d:'Quien convoca marca qué colores hay (petos, segundas camisetas…) en 🎨 Colores, junto a los equipos. Con los equipos hechos, cada uno vota el color de su equipo hasta 2 h antes y gana el más votado. También puede elegirlos él directamente.'},
   {at:'2026-11-29T20:00:00+01:00', e:'🕒', t:'Equipos actualizados', d:'En el partido sale a qué hora se tocaron los equipos por última vez, y te llega aviso cuando cambian.'},
@@ -850,8 +859,18 @@ const VICE_FROM='2026-11-19T17:00:00+01:00',VICE_TO='2026-11-28T00:00:00+01:00';
 const ELEC_FROM='2026-11-28T00:00:00+01:00',ELEC_TO='2026-11-30T14:00:00+01:00';
 const elecOn=()=>{const v=S.config?.app?.elec;if(v===true)return true;if(v===false)return false;const n=Date.now();return n>=Date.parse(ELEC_FROM)&&n<Date.parse(ELEC_TO)};
 const viceOn=()=>{if(elecOn())return false;const v=S.config?.app?.vice;if(v===true)return true;if(v===false)return false;const n=Date.now();return n>=Date.parse(VICE_FROM)&&n<Date.parse(VICE_TO)};
-function applyTheme(){const on=viceOn(),el=elecOn();const k=on?'vice':el?'elec':'';if(document.body.dataset.th!==k){document.body.dataset.th=k;document.body.classList.toggle('vice',on);document.body.classList.toggle('elec',el);
-  $('#logo').innerHTML=`${esc(APP_NAME[0])}<b>${esc(APP_NAME[1])}</b>${on?'<span class="vc">🌴</span>':el?'<span class="vc">🗳️</span>':''}${BETA?'<span class="beta">BETA</span>':''}<small>${esc(on?'Edición Vice':el?'Jornada electoral · 29-N':SLOGAN)}</small>`;
+// 🎄 Tema de Navidad: hasta Reyes. Nieve (se puede quitar en Info) y gorros en las cartas.
+const XMAS_FROM='2026-11-30T18:00:00+01:00',XMAS_TO='2027-01-07T00:00:00+01:00';
+const xmasOn=()=>{if(elecOn()||viceOn())return false;const v=S.config?.app?.xmas;if(v===true)return true;if(v===false)return false;const n=Date.now();return n>=Date.parse(XMAS_FROM)&&n<Date.parse(XMAS_TO)};
+const snowOn=()=>{try{return localStorage.getItem('f07snow')!=='0'}catch(e){return true}};
+let _snow=null;
+function snowStart(){if(_snow||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='snow';document.body.appendChild(c);const g=c.getContext('2d');let W,H,F=[];
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+  for(let i=0;i<55;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28,o:.35+Math.random()*.55});
+  const tick=()=>{if(!_snow)return;if(!document.hidden){g.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.45;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}g.globalAlpha=f.o;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle='#fff';g.fill()}}_snow=requestAnimationFrame(tick)};_snow=requestAnimationFrame(tick)}
+function snowStop(){if(_snow)cancelAnimationFrame(_snow);_snow=null;document.getElementById('snow')?.remove()}
+function applyTheme(){const on=viceOn(),el=elecOn(),xm=xmasOn();if(xm&&snowOn())snowStart();else snowStop();const k=on?'vice':el?'elec':xm?'xmas':'';if(document.body.dataset.th!==k){document.body.dataset.th=k;document.body.classList.toggle('vice',on);document.body.classList.toggle('elec',el);document.body.classList.toggle('xmas',xm);
+  $('#logo').innerHTML=`${esc(APP_NAME[0])}<b>${esc(APP_NAME[1])}</b>${on?'<span class="vc">🌴</span>':el?'<span class="vc">🗳️</span>':xm?'<span class="vc">🎄</span>':''}${BETA?'<span class="beta">BETA</span>':''}<small>${esc(on?'Edición Vice':el?'Jornada electoral · 29-N':xm?'Edición Navidad':SLOGAN)}</small>`;
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=on?'#120822':el?'#15130f':'#0a0a0a'}}
 const promoCfg=()=>S.config?.app?.promo||null;
 // Anuncio (p. ej. Memorial Alberto Lucena): ventana emergente al abrir la app desde 'days' días antes hasta que acaba el día del evento.
@@ -1787,7 +1806,14 @@ const OBJT={
   nl:{e:'🛡️',t:()=>'Que tu equipo no pierda',ok:c=>c.res!=='D'},
   wg:{e:'🚀',t:n=>n===1?'Gana y marca':`Gana y marca ${n}`,ok:(c,n)=>c.res==='V'&&c.g>=n},
   c:{e:'🧱',t:n=>n===0?'Portería a cero':`Que tu equipo encaje ${n} o menos`,ok:(c,n)=>c.conc<=n},
-  wc:{e:'🛡️',t:n=>`Gana encajando ${n} o menos`,ok:(c,n)=>c.res==='V'&&c.conc<=n}};
+  wc:{e:'🛡️',t:n=>`Gana encajando ${n} o menos`,ok:(c,n)=>c.res==='V'&&c.conc<=n},
+  full:{e:'🐐',t:()=>'Partido completo: marca, asiste y gana',ok:c=>c.g>=1&&c.a>=1&&c.res==='V'},
+  pich:{e:'👑',t:()=>'Pichichi del partido (el que más marca)',ok:c=>c.g>=1&&c.g>=c.maxG},
+  half:{e:'🦁',t:()=>'Tira del carro: mete la mitad de los goles de tu equipo',ok:c=>c.tf>=2&&c.g*2>=c.tf},
+  gol:{e:'💥',t:n=>`Goleada: gana por ${n} o más`,ok:(c,n)=>c.tf-c.conc>=n},
+  sorp:{e:'🧨',t:()=>'Da la sorpresa: gana sin ser favoritos',ok:c=>c.res==='V'},
+  tf:{e:'⚡',t:n=>`Que tu equipo marque ${n} o más`,ok:(c,n)=>c.tf>=n}};
+const OBJ_IND=new Set(['g','a','ga','wg','full','pich','half']);
 const objParse=k=>{if(!k)return null;if(OBJ[k])return{legacy:1,lv:OBJ[k].lv};const r=/^([a-z]+)(\d*)@([012])(?:!(\d+))?$/.exec(k);if(!r||!OBJT[r[1]])return null;return{t:r[1],n:+r[2]||0,lv:+r[3],dr:+r[4]||0}};
 const objTxt=k=>{const p=objParse(k);if(!p)return'';if(p.legacy){const o=OBJ[k];return !astOn()&&o.tNo?o.tNo:o.t}
   const x=OBJT[p.t].t(p.n);return p.dr&&p.t==='g'&&p.n===1?'Rompe la sequía: marca':x};
@@ -1797,44 +1823,63 @@ const OBJ_N=10,OBJ_K=3;
 const OBJ_FAV={DEL:['g','wg','ga'],MED:['ga','a','w'],DEF:['wc','w','nl','c'],POR:['c','wc','nl']};
 const poisGE=(l,n)=>{let c=0,t=Math.exp(-l);for(let k=0;k<n;k++){c+=t;t*=l/(k+1)}return Math.max(0,1-c)};
 const poisLE=(l,n)=>1-poisGE(l,n+1);
-function objNums(m,pid){const st=computeStats(),fam=isFutsal(m);
-  // Ritmo del grupo en este tipo de partido (futsal o fútbol): goles por jugador y partido; asistencias solo donde se apuntaron
-  let gS=0,gN=0,aS=0,aN=0,cS=0,cN=0;
+// Ritmo del grupo en este tipo de partido (futsal o fútbol). f = goles reales / goles apuntados (no todos se apuntan)
+function objGroup(fam){return memo('objG'+fam,()=>{let gS=0,gN=0,aS=0,aN=0,sS=0,tN=0;
   Object.values(S.matches).forEach(x=>{if(x.status!=='played'||isFutsal(x)!==fam||!(x.teamA||[]).length)return;const np=(x.teamA||[]).length+(x.teamB||[]).length;
-    gS+=Object.values(goalsOf(x)).reduce((t,v)=>t+(+v||0),0);gN+=np;cS+=(+x.scoreA||0)+(+x.scoreB||0);cN+=2;
+    const rec=Object.values(goalsOf(x)).reduce((t,v)=>t+(+v||0),0);gS+=rec;gN+=np;sS+=(+x.scoreA||0)+(+x.scoreB||0);tN+=2;
     const AA=Object.values(assistsOf(x));if(AA.some(v=>+v>0)){aS+=AA.reduce((t,v)=>t+(+v||0),0);aN+=np}});
-  const gp=gN?gS/gN:.8,ap=Math.max(aN?aS/aN:0,.6*gp),pc=cN?cS/cN:5;
+  const gp=gN?gS/gN:.8;return{gp,ap:Math.max(aN?aS/aN:0,.6*gp),pc:tN?sS/tN:5,f:Math.max(1,gS?sS/gS:1.3)}})}
+function objNums(m,pid){const st=computeStats(),G=objGroup(isFutsal(m));
   const H0=(st[pid]?.hist||[]).filter(h=>h.m&&teamOf(h.m,pid)).sort((a,b)=>mdt(b.m)-mdt(a.m));const same=H0.filter(h=>(h.m.format||'')===(m.format||''));
-  const H=(same.length>=4?same:H0).slice(0,OBJ_N),n=H.length;let g=0,a=0,nA=0,w=0,e=0,c=0,dr=0,run=true;
-  H.forEach(h=>{g+=h.g||0;if(h.res==='V')w++;if(h.res==='E')e++;const t=teamOf(h.m,pid);c+=+h.m['score'+(t==='A'?'B':'A')]||0;if(run&&!(h.g>0))dr++;else run=false;
+  const H=(same.length>=4?same:H0).slice(0,OBJ_N),n=H.length;let g=0,a=0,nA=0,w=0,c=0,dr=0,run=true;
+  H.forEach(h=>{g+=h.g||0;if(h.res==='V')w++;const t=teamOf(h.m,pid);c+=+h.m['score'+(t==='A'?'B':'A')]||0;if(run&&!(h.g>0))dr++;else run=false;
     if(Object.values(assistsOf(h.m)).some(v=>+v>0)){a+=h.a||0;nA++}});
-  // Tus números mandan; la media del grupo solo pesa como "1 partido" (o 2 en ganar), para no fiarse de una racha de un día
-  const sh=(x,k,pr,K)=>(x+K*pr)/(k+K);
-  const lg=sh(g,n,gp,1);
-  // Una asistencia nunca es mucho más difícil que un gol: muchas no se apuntan, así que el que marca también "asiste" (mínimo 75% de su ritmo de gol)
-  return{n,g,a,nA,w,c,lg,la:astOn()?Math.max(sh(a,nA,ap,1),.75*lg):0,pw:sh(w,n,.45,2),pnl:sh(w+e,n,.55,2),lc:sh(c,n,pc,1),dr:n>=2&&dr>=2?dr:0,same:same.length>=4}}
-function objCands(m,pid,N){const pos=objPos(m,pid),ast=astOn(),C=[];const add=(t,n,p)=>C.push({t,n,p});const lga=N.lg+N.la;
-  const G=(a,b)=>{for(let n=a;n<=b;n++)add('g',n,poisGE(N.lg,n))},GA=(a,b)=>{if(ast)for(let n=a;n<=b;n++)add('ga',n,poisGE(lga,n))};
-  const A=(a,b)=>{if(ast)for(let n=a;n<=b;n++)add('a',n,poisGE(N.la,n))},WG=(a,b)=>{for(let n=a;n<=b;n++)add('wg',n,N.pw*poisGE(N.lg,n))};
-  const CC=(a,b)=>{for(let n=a;n<=b;n++)add('c',n,poisLE(N.lc,n))},WC=(a,b)=>{for(let n=a;n<=b;n++)add('wc',n,N.pw*poisLE(N.lc,n)*1.15)};
-  // Todos los retos están abiertos a todos: mandan TUS números. La posición solo desempata (sus retos típicos tienen un poco de ventaja).
-  G(1,6);GA(1,6);A(1,4);WG(1,3);add('w',0,N.pw);add('nl',0,N.pnl);CC(0,12);WC(0,10);
-  const seen=new Set();return C.filter(x=>{const id=x.t+x.n;if(seen.has(id))return false;seen.add(id);return x.p>=.05}).map(x=>({...x,p:Math.min(.97,x.p)}))}
-function objsFor(m,pid){const N=objNums(m,pid),C=objCands(m,pid,N),T=[[.65,.5,.88],[.4,.25,.55],[.17,.05,.3]],out=[];
-  for(let lv=0;lv<3;lv++){const[tg,lo,hi]=T[lv],prev=out[lv-1];
-    const ok=C.filter(c=>!out.some(o=>o.t===c.t&&o.n===c.n)&&(!prev||c.p<prev.p-.08));
-    const pool=ok.filter(c=>c.p>=lo&&c.p<=hi),fresh=pool.filter(c=>!out.some(o=>o.t===c.t));
-    const ps=objPos(m,pid),fav=OBJ_FAV[ps]||[],ind=['g','a','ga','wg'].includes.bind(['g','a','ga','wg']),gk=ps==='POR'||ps==='DEF';
-    // prima lo individual (tus goles y asistencias); los de equipo, sobre todo para porteros y defensas
-    const sc=c=>Math.abs(c.p-tg)-(fav.includes(c.t)?.03:0)-(ps==='POR'?(ind(c.t)?0:.05):ps==='DEF'?(ind(c.t)?.03:.02):(ind(c.t)?.06:-.08))-(N.dr&&c.t==='g'&&c.n===1?.1:0);
-    const pick=(fresh.length?fresh:pool.length?pool:ok).sort((a,b)=>sc(a)-sc(b))[0];if(pick)out.push({...pick,lv})}
-  return{N,list:out.map(o=>({...o,k:`${o.t}${o.t==='w'||o.t==='nl'?'':o.n}@${o.lv}${N.dr&&o.t==='g'&&o.n===1?'!'+N.dr:''}`}))}}
+  // Tus números mandan; la media del grupo solo pesa como "1 partido"
+  const sh=(x,k,pr,K)=>(x+K*pr)/(k+K),lg=sh(g,n,G.gp,1);
+  // una asistencia nunca es mucho más difícil que un gol (muchas no se apuntan)
+  return{n,g,a,nA,w,c,lg,la:astOn()?Math.max(sh(a,nA,G.ap,1),.75*lg):0,dr:n>=2&&dr>=2?dr:0,same:same.length>=4}}
+// Poisson rápido
+const rPois=(l,r)=>{if(l<=0)return 0;let L=Math.exp(-l),k=0,p=1;do{k++;p*=r()}while(p>L);return k-1};
+const seedRnd=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+// Simula el partido 1500 veces con los números de todos los apuntados: así cada reto tiene su probabilidad real para TI
+function objSim(m,pid){const L=lineup(m).in.includes(pid)?lineup(m).in:[...lineup(m).in,pid],N={};L.forEach(p=>N[p]=objNums(m,p));const G=objGroup(isFutsal(m));
+  const fixed=(m.teamA||[]).length&&(m.teamB||[]).length&&teamOf(m,pid)&&!isDraft(m),r=seedRnd(m.id+'|'+pid),R=1500,out=[];
+  for(let i=0;i<R;i++){let my,op;if(fixed){const t=teamOf(m,pid);my=m['team'+t];op=m['team'+(t==='A'?'B':'A')]}
+    else{const o=L.filter(p=>p!==pid).sort(()=>r()-.5),h=Math.floor(L.length/2)-1;my=[pid,...o.slice(0,h)];op=o.slice(h)}
+    let maxG=0,tf=0,ta=0,g=0,a=0;
+    for(const p of my){const x=rPois(N[p]?.lg||G.gp,r);tf+=x;if(p===pid)g=x;else maxG=Math.max(maxG,x)}
+    for(const p of op){const x=rPois(N[p]?.lg||G.gp,r);ta+=x;maxG=Math.max(maxG,x)}
+    const lgS=my.reduce((t,p)=>t+(N[p]?.lg||G.gp),0),lgO=op.reduce((t,p)=>t+(N[p]?.lg||G.gp),0);
+    tf+=rPois(lgS*(G.f-1),r);ta+=rPois(lgO*(G.f-1),r);a=Math.min(rPois(N[pid].la,r),Math.max(0,tf-g));
+    out.push({g,a,tf,ta,maxG})}
+  return{N:N[pid],S:out,fixed}}
+function objCands(m,pid,X){const S0=X.S,R=S0.length,ast=astOn(),pos=objPos(m,pid),def=pos==='POR'||pos==='DEF',C=[];
+  const P=f=>S0.reduce((t,x)=>t+(f(x)?1:0),0)/R,add=(t,n,f)=>C.push({t,n,p:P(f)});
+  for(let n=1;n<=6;n++){add('g',n,x=>x.g>=n);if(ast){add('ga',n,x=>x.g+x.a>=n);if(n<=4)add('a',n,x=>x.a>=n)}if(n<=3)add('wg',n,x=>x.tf>x.ta&&x.g>=n)}
+  if(ast)add('full',0,x=>x.g>=1&&x.a>=1&&x.tf>x.ta);
+  add('pich',0,x=>x.g>=1&&x.g>=x.maxG);add('half',0,x=>x.tf>=2&&x.g*2>=x.tf);
+  add('w',0,x=>x.tf>x.ta);add('nl',0,x=>x.tf>=x.ta);for(let n=3;n<=5;n++)add('gol',n,x=>x.tf-x.ta>=n);
+  if(X.fixed){const lv=p=>computeStats()[p]?.level||2,av=t=>t.reduce((q,p)=>q+lv(p),0)/t.length,t=teamOf(m,pid);
+    const eA=1/(1+Math.pow(10,(av(m['team'+(t==='A'?'B':'A')])-av(m['team'+t]))/LV.SCALE));if(eA<.45)add('sorp',0,x=>x.tf>x.ta)}
+  if(def){for(let n=0;n<=12;n++){add('c',n,x=>x.ta<=n);add('wc',n,x=>x.tf>x.ta&&x.ta<=n)}}
+  const seen=new Set();return C.filter(x=>{const id=x.t+x.n;if(seen.has(id))return false;seen.add(id);return x.p>=.05&&x.p<=.95})}
+function objsFor(m,pid){const X=objSim(m,pid),N=X.N,C=objCands(m,pid,X),T=[[.65,.5,.88],[.4,.25,.55],[.17,.05,.3]],out=[];
+  const ps=objPos(m,pid),fav=OBJ_FAV[ps]||[],maxTeam=ps==='POR'?2:1,r=seedRnd('pick|'+m.id+'|'+pid);
+  // el tipo que elegiste en tu último partido sale con algo menos de prioridad (para que vaya cambiando)
+  const lastK=(computeStats()[pid]?.hist||[]).slice().sort((a,b)=>mdt(b.m)-mdt(a.m)).map(h=>myObj(h.m.id,pid)).find(Boolean),lastT=objParse(lastK)?.t;
+  for(let lv=0;lv<3;lv++){const[tg,lo,hi]=T[lv],prev=out[lv-1],nTeam=out.filter(o=>!OBJ_IND.has(o.t)).length;
+    const ok=C.filter(c=>!out.some(o=>o.t===c.t)&&(!prev||c.p<prev.p-.08)&&(OBJ_IND.has(c.t)||nTeam<maxTeam));
+    const pool=ok.filter(c=>c.p>=lo&&c.p<=hi);
+    const sc=c=>Math.abs(c.p-tg)-(fav.includes(c.t)?.03:0)-(OBJ_IND.has(c.t)?(ps==='POR'?0:.05):(ps==='POR'?.05:0))-(N.dr&&c.t==='g'&&c.n===1?.1:0)+(c.t===lastT?.05:0)-(['pich','half','full','gol','sorp'].includes(c.t)?.05:0); // los retos especiales, con un empujón para que salgan
+    const L=(pool.length?pool:ok).map(c=>({...c,s:sc(c)})).sort((a,b)=>a.s-b.s);if(!L.length)continue;
+    const near=L.filter(c=>c.s<=L[0].s+.06),pick=near[Math.floor(r()*near.length)];out.push({...pick,lv})}
+  return{N,list:out.map(o=>({...o,k:`${o.t}${['w','nl','full','pich','half','sorp'].includes(o.t)?'':o.n}@${o.lv}${N.dr&&o.t==='g'&&o.n===1?'!'+N.dr:''}`}))}}
 function objPos(m,pid){const KP=(m.teamA||[]).length?keepersOf(m):null;if(KP&&['A','B'].some(k=>KP[k].mode==='fixed'&&KP[k].pid===pid))return'POR';const p=P(pid)?.pos;return['POR','DEF','MED','DEL'].includes(p)?p:'MED'}
 const myObj=(mid,pid)=>{const k=S.signups[`${mid}__${pid}`]?.obj;return objParse(k)?k:null};
 // null = sin objetivo · 'pend' = aún no se sabe · true/false
 function objState(m,pid){const k=myObj(m.id,pid);if(!k)return null;if(m.status!=='played'||!matchClosed(m))return'pend';const t=teamOf(m,pid);if(!t||(m.noShow||[]).includes(pid))return false;
   const u=t==='A'?'B':'A',sf=+m['score'+t]||0,sa=+m['score'+u]||0,aw=matchAwards(m);
-  const p=objParse(k),c={pid,g:+goalsOf(m)[pid]||0,a:+assistsOf(m)[pid]||0,res:sf>sa?'V':sf<sa?'D':'E',conc:sa,nota:aw.avg[pid],win:aw.win};return !!(p.legacy?OBJ[k].ok(c):OBJT[p.t].ok(c,p.n))}
+  const GG=goalsOf(m),p=objParse(k),c={pid,g:+GG[pid]||0,a:+assistsOf(m)[pid]||0,res:sf>sa?'V':sf<sa?'D':'E',conc:sa,tf:sf,maxG:Math.max(0,...Object.values(GG).map(v=>+v||0)),nota:aw.avg[pid],win:aw.win};return !!(p.legacy?OBJ[k].ok(c):OBJT[p.t].ok(c,p.n))}
 function objPick(mid){const m=S.matches[mid];if(!m||!me)return;if(hoursTo(m)<=0){toast('🔒 El partido ya ha empezado: objetivo cerrado');return}
   if(!lineup(m).in.includes(me)){toast('Solo para los que están dentro de la lista');return}
   const cur=myObj(mid,me),R=objsFor(m,me),N=R.N,pos=objPos(m,me);const f1=x=>x.toFixed(1).replace('.',',');
@@ -2114,6 +2159,14 @@ function viewRanking(st){
 function vayaKingId(){return memo('vayaK',()=>{const st=computeStats();const c=Object.keys(st).filter(id=>st[id].aw.vaya>0&&P(id));if(!c.length)return null;
   const last=id=>Math.max(0,...st[id].hist.filter(h=>h.aws.includes('🤦')).map(h=>+mdt(h.m)));
   c.sort((a,b)=>st[b].aw.vaya-st[a].aw.vaya||st[b].aw.vaya/st[b].pj-st[a].aw.vaya/st[a].pj||(st[a].avg??9)-(st[b].avg??9)||last(b)-last(a));return c[0]})}
+const XH={
+  santa:`<svg viewBox="0 0 100 80"><path d="M12 62C18 30 44 8 70 10c14 1 22 12 25 28-7-8-15-11-21-8-8 6-12 20-14 32z" fill="#d6262b"/><path d="M60 62c2-12 6-26 14-32" stroke="#9e161b" stroke-width="3" fill="none"/><rect x="6" y="55" width="64" height="17" rx="8.5" fill="#fff"/><circle cx="94" cy="42" r="8.5" fill="#fff"/></svg>`,
+  elf:`<svg viewBox="0 0 100 80"><path d="M14 60C22 34 40 12 58 6c12-4 24 2 32 14-10-4-18 0-22 8-6 12-8 22-6 32z" fill="#1d9a48"/><path d="M62 60c-2-10 0-20 6-32" stroke="#137036" stroke-width="3" fill="none"/><rect x="8" y="53" width="60" height="15" rx="4" fill="#d6262b"/><path d="M14 53l6 15M27 53l6 15M40 53l6 15M53 53l6 15" stroke="#fff" stroke-width="4"/><circle cx="91" cy="22" r="6.5" fill="#f3c623" stroke="#b88a00" stroke-width="1.5"/></svg>`,
+  reno:`<svg viewBox="0 0 120 70"><g stroke="#8a5a2b" stroke-width="7" stroke-linecap="round" fill="none"><path d="M40 68C36 48 28 36 15 28M31 46c-8-2-16 0-22 6M28 38c1-12-3-22-9-30"/><path d="M80 68c4-20 12-32 25-40M89 46c8-2 16 0 22 6M92 38c-1-12 3-22 9-30"/></g></svg>`};
+// Gorro de cada uno: el número 1 de media va de Papá Noel, el Rey del Vaya día de Rudolph (con nariz roja) y el resto, sorteado
+function xmasHat(id,st,vk){if(!xmasOn())return'';const top=memo('xtop',()=>Object.keys(st).filter(p=>P(p)&&st[p].pj).sort((a,b)=>st[b].ovr-st[a].ovr)[0]);
+  let k;if(id===top)k='santa';else if(vk)k='reno';else{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;k=['santa','elf','reno','elf','santa'][h%5]}
+  return `<span class="xh xh-${k}">${XH[k]}</span>${vk?'<span class="xnose"></span>':''}`}
 function futCard(id,st,big=false,opt={}){
   const p=P(id),s=st[id];if(!p)return'';
   const vayaKing=!opt.noVaya&&vayaKingId()===id;
@@ -2128,7 +2181,7 @@ function futCard(id,st,big=false,opt={}){
     ${ij?`<div class="injb">✚ ${esc(ij.label)}</div>`:aw?`<div class="awyb">${esc(aw.e)} ${esc(aw.label)}</div>`:''}
     ${badge?`<div class="badge">${badge}</div>`:''}
     <div class="fl"><div class="ovr">${s.ovr}</div><div class="pos">${esc(opt.pos??posTxt(p.pos))}${kitOn()&&p.dorsal?` ${+p.dorsal}`:''}</div><i></i></div>
-    <div class="face ${okPhoto(p.photo)?'hasph':''}">${face(id)}</div>
+    <div class="face ${okPhoto(p.photo)?'hasph':''}">${face(id)}${opt.noHat?'':xmasHat(id,st,vayaKing)}</div>
     <div class="nm">${esc(p.name)}</div>${opt.extra?'':'<div class="sep"></div>'}
     ${opt.extra?opt.extra:`<div class="st"><div class="col">${L.map(row).join('')}</div><div class="dv"></div><div class="col">${R.map(row).join('')}</div></div>`}
     ${opt.extra?'':`<div class="flagb">${sk?`<span class="strk" title="${esc(sk.t||'')}">${sk.e}${sk.n}</span>`:''}<span class="fg">${flagHTML(natOf(id))}</span></div>`}
@@ -2162,6 +2215,7 @@ function viewSquad(st){
 /* ---- Info ---- */
 function viewInfo(){
   let h=`<button class="banner" style="width:100%;text-align:left;background:var(--s1);border-color:var(--line2)" data-act="install"><span class="e">📲</span><span class="sp"><b>Instalar la app</b><br><span class="small muted">Instrucciones para iPhone y Android</span></span><span>›</span></button>`;
+  if(xmasOn())h+=`<button class="banner" style="width:100%;text-align:left;background:var(--s1);border-color:var(--line2)" data-act="snowT"><span class="e">❄️</span><span class="sp"><b>Nieve: ${snowOn()?'activada':'quitada'}</b><br><span class="small muted">Toca para ${snowOn()?'quitarla (si te molesta o va lento)':'volver a ponerla'}</span></span></button>`;
   h+=kitOn()?kitSection():'';
   h+=`<h2>Normas</h2><div class="box"><ul class="rules">
     <li><b>Grupo privado:</b> se entra con aprobación del admin o con invitación. No pases el enlace sin hablarlo.</li>
@@ -2543,6 +2597,20 @@ async function makeTeams(mid,shuffle){
   try{await store.doc('matches/'+mid).update({teamsAt:Date.now(),teamA:T.A,teamB:T.B});toast(`Reparto hecho ⚖️ ★${(T.sa/(T.A.length||1)).toFixed(2)} vs ${(T.sb/(T.B.length||1)).toFixed(2)}`)}catch(e){err(e)}
 }
 // Reparto automático: con la lista completa queda fijado; si se libera una plaza, vuelve a ser provisional.
+// 🔔 Admin: quién tiene los avisos activos (según los móviles guardados en tokens). Un móvil que no abre la app en 30 días, dudoso.
+async function pushWho(){let T=[];try{T=await store.collection('tokens').get()}catch(e){toast('No se pudo leer: '+(e.message||e));return}
+  const by={};T.forEach(t=>{if(!t.pid)return;(by[t.pid]=by[t.pid]||[]).push(t)});
+  const act=Object.values(S.players).filter(p=>p.status!=='pending'&&!p.guest).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+  const ok=[],old=[],no=[];act.forEach(p=>{const t=by[p.id];if(!t)no.push(p);else if(Date.now()-Math.max(...t.map(x=>+x.at||0))>30*864e5)old.push(p);else ok.push(p)});
+  const dev=t=>/iPhone|iPad/.test(t.ua||'')?'iPhone':/Android/.test(t.ua||'')?'Android':'Ordenador';
+  const row=p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}${by[p.id]?`<br><span class="small muted" style="font-weight:500">${by[p.id].map(dev).join(' + ')} · ${esc(atTxt(Math.max(...by[p.id].map(x=>+x.at||0))))}</span>`:''}</span></div>`;
+  const msg=`🔔 Activad los avisos de la app de las pachangas, que si no os perdéis cuando sube alguien de la reserva, os retan o falta gente:\n\n📱 iPhone: abre ${APP_URL} en Safari → botón Compartir → "Añadir a pantalla de inicio". Abre la app desde ese icono → toca tu nombre arriba a la derecha → "🔕 Activar avisos en el móvil" → Permitir.\n🤖 Android: abre la app en Chrome → toca tu nombre arriba a la derecha → "🔕 Activar avisos en el móvil" → Permitir.`;
+  modal(`${mh('🔔 Quién tiene avisos')}<p class="muted small">Según los móviles registrados. En iPhone solo funcionan si la app está en la pantalla de inicio y se abre desde ahí.</p>
+    <h3>✅ Activos · ${ok.length}</h3>${ok.map(row).join('')||'<p class="small muted">Nadie</p>'}
+    ${old.length?`<h3>⚠️ Dudosos · ${old.length}</h3><p class="small muted">Hace más de 30 días que no abren la app en ese móvil: puede que ya no les lleguen.</p>${old.map(row).join('')}`:''}
+    <h3>🔕 Sin avisos · ${no.length}</h3>${no.map(row).join('')||'<p class="small muted">Nadie 🎉</p>'}
+    <button class="btn pri full" id="wa" style="margin-top:16px">💬 Copiar instrucciones para WhatsApp</button>`,
+  md=>{md.querySelector('#wa').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('Copiado: pégalo en el grupo 👍')}catch(e){toast('No se pudo copiar')}}})}
 function colorForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;let c={A:TM(m).A.c,B:TM(m).B.c},mode=m.colorsManual?'hand':'vote',av=new Set(m.colorAvail||[]);
   const row=k=>`<label>Equipo ${k==='A'?'1':'2'}</label><div class="colpk" data-k="${k}">${Object.entries(KITC).map(([v,K])=>`<button class="${c[k]===v?'on':''}" data-v="${v}" title="${K.n}"><i style="background:${K.bg}"></i><span>${K.n}</span></button>`).join('')}</div>`;
   modal(`${mh('🎨 Colores del partido')}
@@ -4250,7 +4318,7 @@ function adminSection(){
   const pend=Object.values(S.players).filter(p=>p.status==='pending').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   return `<h2 id="admin" style="scroll-margin-top:90px">Panel de admin</h2>
     <div class="box" style="margin-bottom:10px"><b>✏️ Contenido de la app</b><div class="small muted" style="margin-top:2px">Cámbialo aquí y se actualiza para todos al momento, sin tocar el HTML.</div>
-      <div class="cgrid"><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
+      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
     <div class="box" style="margin-bottom:10px"><b>🙋 Solicitudes para entrar · ${pend.length}</b>
     ${pend.map(p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}<br><span class="small muted" style="font-weight:500">${esc(POS[p.pos]||'')}</span></span><button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar</button><button class="tog" data-act="reject" data-id="${esc(p.id)}">✕</button></div>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguna pendiente. Para meter a alguien directamente: Jugadores → "Fichar e invitar".</p>'}</div>
     <div class="box" style="margin-bottom:10px"><div class="row"><span class="sp"><b>💾 Copia de seguridad</b><br><span class="small muted">${S.config.app?.lastBackup?`Última: ${new Date(S.config.app.lastBackup).toLocaleDateString('es-ES')}${(Date.now()-S.config.app.lastBackup)>30*864e5?' · ⚠️ hace más de un mes':''}`:'Nunca se ha hecho'}</span></span><button class="btn sm wht" data-act="backup">Descargar</button></div></div>
@@ -4383,6 +4451,8 @@ document.addEventListener('click',e=>{
     case'teamEdit':teamEditor(id);break;
     case'draftStart':draftForm(id);break;
     case'objPick':objPick(id);break;
+    case'pushWho':pushWho();break;
+    case'snowT':try{localStorage.setItem('f07snow',snowOn()?'0':'1')}catch(x){}applyTheme();document.querySelector('#main')._h=null;render();break;
     case'colors':colorForm(id);break;
     case'colVote':colVote(id,a.dataset.c);break;
     case'draftPick':draftPick(id,a.dataset.p);break;
@@ -4494,7 +4564,8 @@ async function firebaseStore(cfg){
   const api=fdb=>({mode:'live',app:fb,
     doc:p=>{const r=fs.doc(fdb,p);return{set:(d,o)=>withTimeout(o?fs.setDoc(r,d,o):fs.setDoc(r,d)),update:d=>withTimeout(fs.updateDoc(r,d)),delete:()=>withTimeout(fs.deleteDoc(r))}},
     collection:c=>({onSnapshot:(cb,er)=>{let first=true;return fs.onSnapshot(fs.collection(fdb,c),{includeMetadataChanges:true},s=>{const meta=!first&&s.docChanges().length===0;first=false;
-      cb({docs:meta?[]:s.docs.map(d=>({id:d.id,data:()=>d.data()})),fromCache:s.metadata.fromCache,metaOnly:meta})},er)}})});
+      cb({docs:meta?[]:s.docs.map(d=>({id:d.id,data:()=>d.data()})),fromCache:s.metadata.fromCache,metaOnly:meta})},er)},
+      get:()=>withTimeout(fs.getDocs(fs.collection(fdb,c))).then(s=>s.docs.map(d=>({id:d.id,...d.data()})))})});
   if(FIREBASE_DB){
     // Base de datos conocida: sin pruebas previas, se suscribe ya. La comprobación de conexión va en segundo plano.
     const fdb=mk(FIREBASE_DB,true);
@@ -4532,7 +4603,7 @@ function demoStore(){
       set:async(d,o)=>{data[c]=data[c]||{};data[c][id]=o&&o.merge&&data[c][id]?Object.assign(data[c][id],clean(d)):clean(d);save();emit(c)},
       update:async d=>{if(!data[c]?.[id])throw new Error('no existe');Object.assign(data[c][id],clean(d));save();emit(c)},
       delete:async()=>{if(data[c])delete data[c][id];save();emit(c)}}},
-    collection:c=>({onSnapshot:cb=>{(subs[c]=subs[c]||[]).push(cb);setTimeout(()=>cb(snap(c)),0);return()=>{}}}),
+    collection:c=>({onSnapshot:cb=>{(subs[c]=subs[c]||[]).push(cb);setTimeout(()=>cb(snap(c)),0);return()=>{}},get:async()=>Object.entries(data[c]||{}).map(([id,d])=>({id,...d}))}),
     reset:()=>{data=seed();save();Object.keys(subs).forEach(emit)}};
 }
 function seed(){
