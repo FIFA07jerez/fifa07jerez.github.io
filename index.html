@@ -291,6 +291,7 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 .colvote{margin-top:8px}.cvh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cvh b{font-family:'Anton';font-weight:400;font-size:17px;text-transform:uppercase}.cvh span{margin-left:auto}
 .cvo{display:flex;flex-wrap:wrap;gap:6px}.cvc{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font-size:13px;font-weight:700}
 .cvc i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}.cvc b{color:#f3dc5c}.cvc.win{border-color:rgba(243,220,92,.55)}.cvc.on{background:rgba(243,220,92,.18);border-color:#f3dc5c}span.cvc{opacity:.75}
+.tpub{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.25);font-size:13px}.tpub.on{border:1px solid #4ade80;background:rgba(74,222,128,.08)}
 .tcard{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:10px;border-radius:18px;background:linear-gradient(135deg,rgba(243,220,92,.12),rgba(255,255,255,.03));border:1px solid rgba(243,220,92,.35);color:inherit;text-align:left}
 .tcard.retro{background:linear-gradient(135deg,rgba(64,120,255,.18),rgba(255,255,255,.03));border-color:rgba(100,150,255,.45)}.tcard .chev{margin-left:auto;opacity:.5;font-size:20px}
 .thero{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#3a2c05,#1a1404);border:1px solid rgba(243,220,92,.4)}.thero.retro{background:linear-gradient(135deg,#0c2a7a,#08143d);border-color:#4f7cff}
@@ -896,7 +897,7 @@ function snowStart(){if(_snow||matchMedia('(prefers-reduced-motion: reduce)').ma
   for(let i=0;i<55;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28,o:.35+Math.random()*.55});
   const tick=()=>{if(!_snow)return;if(!document.hidden){g.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.45;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}g.globalAlpha=f.o;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle='#fff';g.fill()}}_snow=requestAnimationFrame(tick)};_snow=requestAnimationFrame(tick)}
 function snowStop(){if(_snow)cancelAnimationFrame(_snow);_snow=null;document.getElementById('snow')?.remove()}
-const retroOn=()=>!!((S.tab==='partidos'&&S.tourId&&S.tours?.[S.tourId]?.type==='retro')||Object.values(S.tours||{}).some(t=>t.type==='retro'&&t.live&&!t.done&&toursOn()));
+const retroOn=()=>!!((S.tourId&&S.tours?.[S.tourId]?.type==='retro')||Object.values(S.tours||{}).some(t=>t.type==='retro'&&t.live&&!t.done&&t.pub));
 function applyTheme(){const rt=retroOn(),on=!rt&&viceOn(),el=!rt&&elecOn(),xm=!rt&&xmasOn();if(xm&&snowOn())snowStart();else snowStop();document.body.classList.toggle('retro',rt);const k=rt?'retro':on?'vice':el?'elec':xm?'xmas':'';if(document.body.dataset.th!==k){document.body.dataset.th=k;document.body.classList.toggle('vice',on);document.body.classList.toggle('elec',el);document.body.classList.toggle('xmas',xm);
   $('#logo').innerHTML=`${esc(APP_NAME[0])}<b>${esc(APP_NAME[1])}</b>${rt?'<span class="vc">📼</span>':on?'<span class="vc">🌴</span>':el?'<span class="vc">🗳️</span>':xm?'<span class="vc">🎄</span>':''}${BETA?'<span class="beta">BETA</span>':''}<small>${esc(rt?'Jornada retro · insert coin':on?'Edición Vice':el?'Jornada electoral · 29-N':xm?'Edición Navidad':SLOGAN)}</small>`;
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=on?'#120822':el?'#15130f':'#0a0a0a'}}
@@ -1383,7 +1384,7 @@ function boardItems(days){
   const names=ids=>ids.length<=3?ids.map(nm).join(ids.length===2?' y ':', ').replace(/, ([^,]*)$/,' y $1'):`${ids.slice(0,3).map(nm).join(', ')} y ${ids.length-3} más`;
   const day=m=>{const d=mdt(m);return `${DIA[d.getDay()]} ${d.getDate()}`};const wel=[];
   // 🏆 Torneos
-  if(toursOn())tourList().forEach(t=>{const T=TOUR_T[t.type]||TOUR_T.rey;
+  tourList().forEach(t=>{if(!t.pub)return;const T=TOUR_T[t.type]||TOUR_T.rey;
     if(t.done&&t.endAt&&(t.champ!=null||t.champP))it.push({t:+t.endAt,e:T.e,x:`<b>${esc(t.name||T.n)}</b>: ${t.type==='americano'?`gana ${nm(t.champP)}`:`campeones ${(t.teams?.[t.champ]||[]).map(p=>nm(p)).join(', ')}`}${t.sponsor?.prize?` · 🎁 ${esc(t.sponsor.prize)}`:''}`});
     else if(t.at&&!t.live)it.push({t:+t.at,e:T.e,x:`Nuevo torneo: <b>${esc(t.name||T.n)}</b> el ${esc(day(t))}. ¡Apúntate!`})});
   // ⚽ Resultados, ⬆️ reservas que suben, 📅 partidos nuevos y 🔥 casi llenos
@@ -1725,7 +1726,7 @@ function _render(){applyContent();
   S._inf=informSet();
   const st=computeStats();
   let h='';
-  if(S.tab==='partidos'&&S.tourId)h=viewTour(st);
+  if(S.tourId)h=viewTour(st);
   else if(S.tab==='partidos')h=viewMatches(st);
   else if(S.tab==='ranking')h=viewRanking(st);
   else if(S.tab==='plantilla')h=viewSquad(st);
@@ -2711,21 +2712,23 @@ function tourStateAm(t){const ps=(t.players||[]).filter(p=>P(p)),G=t.games||[],p
   const rank=Object.values(st).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.w-a.w);
   return{st,next,queue:[],rank,champ:null,champP:G.length&&rank.length?rank[0].pid:null,label:`PARTIDO ${G.length+1}`,rounds:[],am:true}}
 // Partiditos como "partidos virtuales" para el motor de la media
-function tourGames(){if(!S.config?.app?.tours)return[]; // mientras estén ocultos (pruebas de admins), no tocan la media de nadie
-  const out=[];tourList().forEach(t=>{const T=t.teams||[];(t.games||[]).forEach((g,k)=>{const A=g.A||T[g.a],B=g.B||T[g.b];if(!A?.length||!B?.length)return;
+function tourGames(){const out=[];tourList().forEach(t=>{if(!t.pub)return; // ocultos (pruebas de admins): no tocan la media de nadie
+  const T=t.teams||[];(t.games||[]).forEach((g,k)=>{const A=g.A||T[g.a],B=g.B||T[g.b];if(!A?.length||!B?.length)return;
   out.push({id:`${t.id}#${k}`,_tour:1,status:'played',date:t.date,time:t.time,teamA:A,teamB:B,scoreA:g.ga,scoreB:g.gb,_k:k})})});return out}
 function tourTitles(pid){const o={};tourList().forEach(t=>{if(!t.done)return;const won=t.type==='americano'?t.champP===pid:t.champ!=null&&(t.teams?.[t.champ]||[]).includes(pid);if(won)o[t.type]=(o[t.type]||0)+1});return o}
 function tourMoney(t){const n=(t.players||[]).length,fee=+t.fee||0,cost=+t.cost||0,prize=+t.prize||0,paid=Object.values(t.paid||{}).filter(Boolean).length;
   return{n,fee,cost,prize,inT:n*fee,paidT:paid*fee,paid,left:n*fee-cost-prize}}
 const eur=x=>(Math.round(x*100)/100).toLocaleString('es-ES')+' €';
 
-function tourCards(){if(!toursOn())return'';const L=tourList().filter(t=>!t.done||Date.now()-(+t.endAt||0)<3*864e5);
-  let h=`<h2>🏆 Torneos ${!S.config?.app?.tours?'<span class="pill" style="font-size:10px">OCULTO PARA EL GRUPO</span>':''}${isAdmin()?`<span class="row"><button class="btn sm" data-act="tourNew">＋ Torneo</button></span>`:''}</h2>`;
-  if(!L.length)return isAdmin()?h+`<p class="small muted" style="margin:-4px 0 14px">Aún no hay torneos. Crea un 👑 Rey de pista o una 📼 Jornada retro.</p>`:'';
+// Cada torneo nace OCULTO (solo admins). Al publicarlo sale en Partidos para todos.
+function tourCards(adm){if(adm&&!isAdmin())return'';const L=tourList().filter(t=>(adm||t.pub)&&(!t.done||Date.now()-(+t.endAt||0)<(adm?30:3)*864e5));
+  if(!adm&&!L.length)return'';
+  let h=adm?`<div class="box" style="margin-bottom:10px"><div class="row"><b class="sp">🏆 Torneos <span class="small muted">· nacen ocultos; publícalos y salen en Partidos</span></b><button class="btn sm" data-act="tourNew">＋ Torneo</button></div>`:`<h2>🏆 Torneos</h2>`;
+  if(!L.length)return adm?h+`<p class="small muted" style="margin:6px 0 0">Aún no hay torneos: Rey de pista, Liguilla, Mundialito, Copa, Americano o Jornada retro.</p></div>`:'';
   h+=L.map(t=>{const T=TOUR_T[t.type]||TOUR_T.rey,d=mdt(t),n=(t.players||[]).length,inn=me&&(t.players||[]).includes(me);
     const stt=t.done?`🏁 Campeón: <b>${esc(tChampTxt(t))}</b>`:t.live?'<span class="pill live"><i></i>EN JUEGO</span>':`${n}/${+t.max||20} apuntados${inn?' · <b>estás dentro</b>':''}`;
-    return `<button class="tcard ${t.type}" data-act="tourOpen" data-id="${esc(t.id)}">${dateBlock(t)}<span class="sp"><b>${T.e} ${esc(t.name||T.n)}</b><br><span class="small muted">${esc(t.time||'')}h · ${esc(t.venue||'Por decidir')}${t.sponsor?.name?` · patrocina ${esc(t.sponsor.name)}`:''}</span><br><span class="small">${stt}</span></span><span class="chev">›</span></button>`}).join('');
-  return h}
+    return `<button class="tcard ${t.type}" style="${adm?'margin:10px 0 0':''}" data-act="tourOpen" data-id="${esc(t.id)}">${dateBlock(t)}<span class="sp"><b>${T.e} ${esc(t.name||T.n)}</b><br><span class="small muted">${esc(t.time||'')}h · ${esc(t.venue||'Por decidir')}${t.sponsor?.name?` · patrocina ${esc(t.sponsor.name)}`:''}</span><br><span class="small">${stt}${adm?` · ${t.pub?'👀 <b>publicado</b>':'🔒 oculto'}`:''}</span></span><span class="chev">›</span></button>`}).join('');
+  return adm?h+'</div>':h}
 
 function tourForm(id){const t=id?S.tours[id]:null;if(t&&!tourCan(t))return;let ty=t?.type||'rey',logo=t?.sponsor?.logo||'';
   const d0=new Date(Date.now()+7*864e5);const dv=t?.date||ymd(d0);
@@ -2776,9 +2779,10 @@ function tourTeamsForm(id){const t=S.tours[id];if(!tourCan(t))return;const ps=(t
 
 function viewTour(st){const t=S.tours?.[S.tourId];if(!t)return `<button class="btn sm" data-act="tourBack">← Volver</button><p class="muted" style="margin-top:20px">Este torneo ya no existe.</p>`;
   const T=TOUR_T[t.type]||TOUR_T.rey,can=tourCan(t),ps=t.players||[],inn=me&&ps.includes(me),S0=tourState(t),M=tourMoney(t),teams=t.teams||[];
-  let h=`<button class="btn sm" data-act="tourBack" style="margin-bottom:12px">← Partidos</button>
+  let h=`<button class="btn sm" data-act="tourBack" style="margin-bottom:12px">← Volver</button>
     <div class="thero ${t.type}"><div class="te">${T.e}</div><div class="sp"><h1>${esc(t.name||T.n)}</h1><div class="small">${esc(day2(t))} · ${esc(t.time)}h · ${esc(t.venue||'Campo por decidir')}</div></div>${can?`<button class="btn sm" data-act="tourEdit" data-id="${esc(t.id)}">✏️</button>`:''}</div>`;
   if(t.sponsor?.name)h+=`<div class="tspon">${t.sponsor.logo?`<img src="${esc(t.sponsor.logo)}" alt="">`:''}<span class="sp"><span class="small muted">Patrocina</span><br><b>${esc(t.sponsor.name)}</b>${t.sponsor.prize?`<br><span class="small">🎁 ${esc(t.sponsor.prize)}</span>`:''}</span></div>`;
+  if(isAdmin())h+=`<div class="tpub ${t.pub?'on':''}"><span class="sp">${t.pub?'👀 <b>Publicado</b>: sale en Partidos para todo el grupo.':'🔒 <b>Oculto</b>: solo lo veis los admins. Prueba lo que quieras, no toca medias.'}</span><button class="btn sm ${t.pub?'':'pri'}" data-act="tourPub" data-id="${esc(t.id)}">${t.pub?'🙈 Ocultar':'📣 Publicar'}</button></div>`;
   h+=`<p class="small muted" style="margin:10px 0">${esc(T.d)}</p>`;
   // 🏁 Terminado
   if(t.done){const ch=t.champ;h+=`<div class="tchamp"><div class="small">🏆 CAMPEÓN</div><div class="big">${esc(tChampTxt(t))}</div>${t.type==='americano'?'':`<div class="small">${(teams[ch]||[]).map(p=>esc(pname(p))).join(' · ')}</div>`}</div>`}
@@ -4553,10 +4557,11 @@ function adminSection(){
   const nfb=Object.keys(S.feedback).length;const admins=Object.values(S.players).filter(p=>p.admin&&p.status!=='pending').map(p=>p.name);
   const pend=Object.values(S.players).filter(p=>p.status==='pending').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   return `<h2 id="admin" style="scroll-margin-top:90px">Panel de admin</h2>
-    <div class="box" style="margin-bottom:10px"><b>✏️ Contenido de la app</b><div class="small muted" style="margin-top:2px">Cámbialo aquí y se actualiza para todos al momento, sin tocar el HTML.</div>
-      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
     <div class="box" style="margin-bottom:10px"><b>🙋 Solicitudes para entrar · ${pend.length}</b>
     ${pend.map(p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}<br><span class="small muted" style="font-weight:500">${esc(POS[p.pos]||'')}</span></span><button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar</button><button class="tog" data-act="reject" data-id="${esc(p.id)}">✕</button></div>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguna pendiente. Para meter a alguien directamente: Jugadores → "Fichar e invitar".</p>'}</div>
+    ${tourCards(true)}
+    <div class="box" style="margin-bottom:10px"><b>✏️ Contenido de la app</b><div class="small muted" style="margin-top:2px">Cámbialo aquí y se actualiza para todos al momento, sin tocar el HTML.</div>
+      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
     <div class="box" style="margin-bottom:10px"><div class="row"><span class="sp"><b>💾 Copia de seguridad</b><br><span class="small muted">${S.config.app?.lastBackup?`Última: ${new Date(S.config.app.lastBackup).toLocaleDateString('es-ES')}${(Date.now()-S.config.app.lastBackup)>30*864e5?' · ⚠️ hace más de un mes':''}`:'Nunca se ha hecho'}</span></span><button class="btn sm wht" data-act="backup">Descargar</button></div></div>
     <div class="box" style="margin-bottom:10px"><b>🔁 Partidos fijos</b>
     ${recRules().map((r,i)=>{const occ=nextOcc(r),oa=openAt(r,occ);return `<button class="pay" style="width:100%;text-align:left" data-act="recEdit" data-i="${i}"><span class="sp"><b>${WD[r.wd]}s ${esc(r.time)}</b> · ${esc(r.venue)}<br><span class="small muted" style="font-weight:500">${r.active?`Se abre el ${DIA[r.openWd]} a las ${esc(r.openTime)} · próximo ${occ.getDate()}/${occ.getMonth()+1}`:'Pausado'}</span></span><span class="muted">›</span></button>`}).join('')||'<p class="small muted" style="margin-top:6px">Ninguno todavía.</p>'}
@@ -4565,7 +4570,6 @@ function adminSection(){
     ${(()=>{const pr=promoCfg();const st=!pr?.on?'Apagado':promoLive()?'<b style="color:#4ade80">Saliendo ahora</b>':`Programado · sale ${+pr.days||30} días antes`;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>📣 Anuncio al abrir la app</b><br><span class="small muted">${pr?.title?esc(pr.title)+' · ':''}${st}</span></span><button class="btn sm wht" data-act="promoEdit">Editar</button></div>`})()}
     ${(()=>{const v=S.config?.app?.vice;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>🌴 Modo Vice</b><br><span class="small muted">Colores neón por el GTA 6. ${v===undefined||v===null?'Automático: del 19 al 30 de noviembre':v?'Forzado: encendido':'Forzado: apagado'}</span></span><button class="tog ${viceOn()?'on':''}" data-act="viceToggle">${viceOn()?'Activado':'Apagado'}</button></div>`})()}
     ${row('🎬','Tu temporada','El resumen tipo Spotify de cada jugador (botón en su carta y en la temporada).',wrapOn(),'wrapToggle')}
-    ${row('👑','Torneos','Rey de pista, Liguilla, Mundialito, Copa, Americano y Jornada retro. Mientras estén ocultos, solo los ven los admins.',!!S.config?.app?.tours,'toursToggle')}
     ${row('🏆','Gala de la temporada','Premios de la temporada y votación del Balón de Oro y el de Plomo.',galaOn(),'galaToggle')}
     ${row('🎯','Asistencias',`Que cada uno apunte también sus asistencias (suman +${PTS.assist} y tienen ranking).`,astOn(),'astToggle')}
     ${row('👕','Equipación oficial','Diseño de las camisetas, pedido conjunto, dorsales y +1 por venir equipado.',kitOn(),'kitToggle')}
@@ -4691,7 +4695,8 @@ document.addEventListener('click',e=>{
     case'tourNew':tourForm(null);break;
     case'tourEdit':tourForm(id);break;
     case'tourOpen':S.tourId=id;scrollTo(0,0);render();break;
-    case'tourBack':S.tourId=null;render();break;
+    case'tourPub':{const t=S.tours[id];if(!t)break;confirmBox(t.pub?'Ocultar torneo':'Publicar torneo',t.pub?'Deja de verse en Partidos (sus partidos dejan de contar para la media).':'Saldrá en Partidos y en el tablón para todo el grupo, que podrá apuntarse. Sus partidos contarán para la media.',t.pub?'🙈 Ocultar':'📣 Publicar',async()=>{await store.doc('tours/'+id).update({pub:!t.pub,...(t.pub?{}:{at:Date.now()})})});break}
+    case'tourBack':S.tourId=null;render();if(S.tab==='info')setTimeout(()=>document.getElementById('admin')?.scrollIntoView({block:'start'}),50);break;
     case'tourTeams':tourTeamsForm(id);break;
     case'tourJoin':case'tourStart':case'tourGoal':case'tourClock':case'tourEnd':case'tourUndo':case'tourPaid':case'tourFinish':tourAct(act,id,a);break;
     case'toursToggle':confirmBox(S.config?.app?.tours?'Ocultar torneos':'Activar torneos',S.config?.app?.tours?'Los torneos dejan de verse para el grupo (los admins siguen viéndolos).':'Todo el grupo verá los torneos en Partidos y podrá apuntarse.',S.config?.app?.tours?'Ocultar':'🏆 Activar',async()=>{await store.doc('config/app').set({...(S.config.app||{}),tours:!S.config?.app?.tours})});break;
