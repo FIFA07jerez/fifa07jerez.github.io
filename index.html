@@ -2022,13 +2022,13 @@ function matchDetail(m,st){
   // Reparto
   if(me&&(hasTeams||suggest)&&!played){const T0=suggest?balance(L.in,st):{A:m.teamA,B:m.teamB};const k=T0.A.includes(me)?'A':T0.B.includes(me)?'B':null;
     if(k)x+=`<div class="banner ${TM(m)[k].c==='w'?'wht':''}" style="margin-top:14px"><span class="e">${shirtSVG(TM(m)[k].c,{size:34})}</span><span><b>Te toca la ${TM(m)[k].s.toUpperCase()}</b>${suggest||(colVoteOn(m)&&hoursTo(m)>COL_CLOSE_H)?' (de momento)':''}${kitOn()?`<br><span class="small" style="opacity:.75">Ven equipado: +${PTS.kit} punto y cuenta para el logro Uniformado.</span>`:''}</span></div>`}
-  if(!played&&isDraft(m)){const d=m.draft,pool=draftPool(m).sort((a,b)=>(st[b]?.ovr||0)-(st[a]?.ovr||0)),i=(d.picks||[]).length,tc=draftCap(d,i),can=me===tc||canManage(m);
+  if(!played&&isDraft(m)){const d=m.draft,pool=draftPool(m).sort((a,b)=>(st[b]?.ovr||0)-(st[a]?.ovr||0)),i=(d.picks||[]).length,tc=draftCap(d,i),can=me===tc; // solo elige el capitán al que le toca (ni admin ni organizador)
     const col=k=>{const c=k==='A'?d.capA:d.capB,ps=(d.picks||[]).filter(q=>q.t===k).map(q=>q.p);const row=(p,j)=>`<div class="p"><span class="fc">${face(p)}</span><span class="pm"><span class="pn">${esc(pname(p))}</span><span class="ic">${j<0?'<span class="cap">C</span>':`<span class="dn">${j}º</span>`}</span></span><span class="o">${st[p]?.ovr||'—'}</span></div>`;
       return `<div class="team ${TM(m)[k].cls} ${draftSide(d,i)===k?'turn':''}"><div class="h"><b>${TM(m)[k].n}</b><span>${draftSide(d,i)===k?'👉 elige':''}</span></div>${row(c,-1)}${ps.map(p=>row(p,(d.picks||[]).findIndex(q=>q.p===p)+1)).join('')}</div>`};
     x+=`<h3>🎯 Draft de capitanes · elección ${i+1}</h3><div class="banner ${me===tc?'':'wht'}" style="margin-bottom:10px"><span class="e">${me===tc?'🫵':'⏳'}</span><span class="sp"><b>${me===tc?'¡Te toca elegir!':`Elige ${esc(pname(tc))}`}</b><br><span class="small">Quedan ${pool.length} por elegir.</span></span></div>
       <div class="teams">${col('A')}${col('B')}</div>
       <div class="dpool">${pool.map(p=>`<button class="dpk" ${can?`data-act="draftPick" data-id="${esc(m.id)}" data-p="${esc(p)}"`:'disabled'}><span class="av">${face(p)}</span><span class="nm">${esc(pname(p))}</span><b>${st[p]?.ovr||'—'}</b></button>`).join('')||'<p class="small muted">No queda nadie en la lista.</p>'}</div>
-      <p class="small muted" style="margin-top:8px">${can&&me!==tc?'Puedes elegir por el capitán (eres quien convocó o admin). ':''}Orden en serpiente: 1-2-2-2…${m.draft.first?` Empezó ${esc(pname(m.draft.first==='A'?m.draft.capA:m.draft.capB))} (🪙 moneda).`:''}</p>
+      <p class="small muted" style="margin-top:8px">Orden en serpiente: 1-2-2-2…${m.draft.first?` Empezó ${esc(pname(m.draft.first==='A'?m.draft.capA:m.draft.capB))} (🪙 moneda).`:''}</p>
       ${canManage(m)?`<button class="btn sm ghost" style="margin-top:8px" data-act="draftCancel" data-id="${esc(m.id)}">✕ Cancelar draft</button>`:''}`}
   if(!played&&manual&&!hasTeams&&canManage(m))x+=`<h3>✋ Equipos a mano</h3><button class="btn wht full" data-act="teamEdit" data-id="${esc(m.id)}">Hacer los equipos</button>`;
   if(hasTeams||suggest){
@@ -2887,7 +2887,7 @@ function draftForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;const
     e.target.disabled=true;try{await store.doc('matches/'+mid).update({teamMode:'draft',teamA:[],teamB:[],teamsBy:null,draft:{capA:a,capB:b,first,picks:[],on:true,at:Date.now(),by:me,turn:fc}});coinFlip(fc)}catch(x){e.target.disabled=false;err(x)}}})}
 function coinFlip(pid){modal(`<div class="coinw"><div class="coin">🪙</div><p class="small muted" id="cf">Moneda al aire…</p></div>`,md=>{setTimeout(()=>{const t=md.querySelector('#cf');if(t){t.innerHTML=`Empieza eligiendo<br><b style="font-size:22px;color:var(--txt)">${esc(pname(pid))}</b>`;md.querySelector('.coin').classList.add('done')}},1400);setTimeout(()=>{if(document.querySelector('.coinw'))close()},3600)})}
 async function draftPick(mid,p){const m=S.matches[mid];if(!isDraft(m))return;const d=m.draft,picks=[...(d.picks||[])],i=picks.length;
-  if(me!==draftCap(d,i)&&!canManage(m)){toast(`Le toca elegir a ${pname(draftCap(d,i))}`);return}
+  if(me!==draftCap(d,i)){toast(`Le toca elegir a ${pname(draftCap(d,i))}`);return}
   const pool=draftPool(m);if(!pool.includes(p))return;
   picks.push({p,t:draftSide(d,i)});let rest=pool.filter(q=>q!==p),last=null;
   if(rest.length===1){last=rest[0];picks.push({p:last,t:draftSide(d,picks.length)});rest=[]}
