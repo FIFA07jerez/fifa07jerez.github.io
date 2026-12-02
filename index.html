@@ -292,6 +292,20 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 .cvo{display:flex;flex-wrap:wrap;gap:6px}.cvc{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font-size:13px;font-weight:700}
 .cvc i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}.cvc b{color:#f3dc5c}.cvc.win{border-color:rgba(243,220,92,.55)}.cvc.on{background:rgba(243,220,92,.18);border-color:#f3dc5c}span.cvc{opacity:.75}
 .tpub{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.25);font-size:13px}.tpub.on{border:1px solid #4ade80;background:rgba(74,222,128,.08)}
+.cambar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin:8px 0 6px;overflow:hidden}.cambar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#f3dc5c)}
+.fut.champ{background:linear-gradient(160deg,#6e4f10,#f8e49a 28%,#8a6514 52%,#f2d77f 78%,#6e4f10)}
+.fut.champ .fi{background:radial-gradient(110% 60% at 30% 10%,#3a6fe8 0%,transparent 60%),linear-gradient(172deg,#1442b0 0%,#0a2266 60%,#04102e 100%);color:#f6dc84}
+.fut.champ .fi::after{background:linear-gradient(115deg,transparent 25%,rgba(246,220,132,.4) 45%,transparent 60%);background-size:250% 100%;animation:shine 2.6s linear infinite}
+.hoyh{margin:4px 0 14px}.hoyh h1{font-family:'Anton';font-weight:400;font-size:30px;line-height:1.05;margin:2px 0 0;text-transform:uppercase}
+.hlink{display:flex;width:100%;align-items:center;gap:8px;padding:12px 14px;margin:10px 0;border-radius:14px;background:var(--s1);border:1px solid var(--line2);color:inherit;font-weight:700;font-size:14px;text-align:left}.hlink span{margin-left:auto;opacity:.5}
+.spby{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--mut);font-size:12px}.spby b{color:var(--txt)}
+.splogo{width:22px;height:22px;border-radius:6px;object-fit:contain;background:#fff;flex:none}.splogo.txt{display:inline-grid;place-items:center;background:#333;color:#fff;font-size:10px;font-weight:800}
+.splogo.big{width:54px;height:54px;border-radius:12px}.splogo.huge{width:96px;height:96px;border-radius:20px}.splogo.big.txt,.splogo.huge.txt{font-size:20px}
+.spfoot{margin:28px 0 6px;padding-top:14px;border-top:1px solid var(--line);text-align:center}.spl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px}
+.spl button{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mut);font-size:11px;max-width:80px}
+.spad{text-align:center;padding:10px 0}.spslots{display:grid;gap:6px}.spslots .opt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;border-radius:12px}.spslots .opt span{font-size:11px;opacity:.7;font-weight:500}
+.sprow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left}
+.spst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.spst div{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:10px;background:rgba(255,255,255,.05)}.spst b{font-family:'Anton';font-size:24px;font-weight:400}.spst span{font-size:11px;opacity:.7}
 .tcard{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:10px;border-radius:18px;background:linear-gradient(135deg,rgba(243,220,92,.12),rgba(255,255,255,.03));border:1px solid rgba(243,220,92,.35);color:inherit;text-align:left}
 .tcard.retro{background:linear-gradient(135deg,rgba(64,120,255,.18),rgba(255,255,255,.03));border-color:rgba(100,150,255,.45)}.tcard .chev{margin-left:auto;opacity:.5;font-size:20px}
 .thero{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#3a2c05,#1a1404);border:1px solid rgba(243,220,92,.4)}.thero.retro{background:linear-gradient(135deg,#0c2a7a,#08143d);border-color:#4f7cff}
@@ -674,10 +688,11 @@ td.pts{font-family:'Anton';font-size:18px}
 <main class="wrap" id="main"><div class="loading"><div class="ball">⚽</div><p>Calentando en la banda…</p></div></main>
 
 <nav class="tabs"><div class="in">
-  <button data-tab="partidos" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Partidos</button>
+  <button data-tab="hoy" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Hoy</button>
+  <button data-tab="partidos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Partidos</button>
   <button data-tab="ranking"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Ranking</button>
   <button data-tab="plantilla"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 0 0 2-2V8"/></svg>Jugadores</button>
-  <button data-tab="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
+  <button data-tab="info"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
 </div></nav>
 
 <div id="modalRoot"></div>
@@ -713,13 +728,17 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-02T20:00:00+01:00', e:'🏠', t:'Nueva pantalla Hoy', d:'Al abrir la app ves solo lo importante: lo que tienes pendiente, tu próximo partido y el tablón. La lista completa de partidos está en Partidos, y lo demás (campos, normas…) en Más.'},
+  {at:'2026-12-02T20:00:00+01:00', e:'📨', t:'Comprueba tus avisos', d:'Toca tu nombre arriba a la derecha → Avisos → "Mándame un aviso de prueba". Si no te llega, el Diagnóstico te dice qué falla. En iPhone, la app tiene que estar en la pantalla de inicio.'},
+  {at:'2026-12-02T12:30:00+01:00', e:'🎯', t:'Objetivos: ahora fallar resta', d:'Si eliges un objetivo y no lo cumples, −1 punto. Piensa bien cuál coges… o juega tranquilo sin objetivo.'},
+  {at:'2026-12-02T12:00:00+01:00', e:'🏆', t:'Carrera por el título', d:'Ahora hay 4 temporadas al año: 🍂 Otoño, ❄️ Invierno, 🌸 Primavera y ☀️ Verano. Cada una tiene campeón: el que más puntos saca por partido, jugando al menos el 30% de los partidos. Lo ves en Ranking → Temporada. El campeón lleva carta especial azul toda la estación siguiente y su 🏆 para siempre. ¡Ya está decidido el de Otoño!'},
   {at:'2026-11-30T19:00:00+01:00', e:'🎄', t:'Edición Navidad', d:'Hasta Reyes: nieve en la app y gorros en las cartas. El número 1 de media va de Papá Noel y el Rey del Vaya día, de Rudolph. Si la nieve te molesta, se quita en Info.'},
   {at:'2026-11-30T20:00:00+01:00', e:'🎯', t:'Objetivos renovados', d:'Más retos y más justos: 👑 Pichichi del partido, 🐐 Partido completo (marca, asiste y gana), 🦁 Tira del carro, 💥 Goleada y 🧨 Da la sorpresa. La dificultad sale de tus números y de quién juega ese día, y cambian de un partido a otro.'},
   {at:'2026-11-29T20:00:00+01:00', e:'😴', t:'Inactividad', d:'Desde el 30 de noviembre, cada 14 días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en que el grupo jugó. Si estás de vacaciones (🧳 ausencia) o lesionado (✚ parte médico), avísalo y no cuenta.'},
   {at:'2026-11-29T20:00:00+01:00', e:'🎨', t:'Más colores', d:'Quien convoca marca qué colores hay (petos, segundas camisetas…) en 🎨 Colores, junto a los equipos. Con los equipos hechos, cada uno vota el color de su equipo hasta 2 h antes y gana el más votado. También puede elegirlos él directamente.'},
   {at:'2026-11-29T20:00:00+01:00', e:'🕒', t:'Equipos actualizados', d:'En el partido sale a qué hora se tocaron los equipos por última vez, y te llega aviso cuando cambian.'},
   {at:'2026-11-29T20:00:00+01:00', e:'💵', t:'Cómo se paga cada pista', d:'En la lista de campos y en cada partido sale cómo se paga la pista. En Vallesequillo, solo efectivo en la puerta: que alguien lleve suelto.'},
-  {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Como en el modo carrera: si estás dentro de la lista, elige 1 de 3 objetivos hechos a tu medida con tus últimos partidos y tu posición (fácil +1, medio +2, difícil +4). Si no marcas desde hace tiempo, marcar ya es un reto. Se ve quién va a por qué, se puede cambiar hasta la hora del partido y fallar no resta. Se resuelve al cerrarse la votación.'},
+  {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Como en el modo carrera: si estás dentro de la lista, elige 1 de 3 objetivos hechos a tu medida con tus últimos partidos y tu posición (fácil +1, medio +2, difícil +4). Si no marcas desde hace tiempo, marcar ya es un reto. Se ve quién va a por qué, se puede cambiar hasta la hora del partido y fallarlo resta 1. Se resuelve al cerrarse la votación.'},
   {at:'2026-11-27T21:00:00+01:00', e:'🎯', t:'Draft con capitanes', d:'Además del reparto por media, quien convoca puede montar un draft: los capitanes salen al azar (o los de más o menos media, y se pueden cambiar) y eligen por turnos 1-2-2-2… Una moneda al aire decide quién empieza y al capitán le llega aviso cuando le toca.'},
   {at:'2026-11-27T21:00:00+01:00', e:'🙈', t:'Goles en propia', d:'Al votar ya puedes apuntar tus goles en propia: suben al marcador del rival, restan 1 punto y salen en el tablón. Mejor confesar que te pillen.'},
   {at:'2026-11-27T21:00:00+01:00', e:'🧤', t:'El Muro, para cualquiera', d:'En El Muro ya sale todo el mundo: el que no es portero también puede hartarse de parar. Y si nadie se lo merece, vota 🚫 Nadie.'},
@@ -909,7 +928,7 @@ const astOn=()=>S.config?.app?.assists!==false; // activadas salvo que un admin 
 const wrapOn=()=>!!S.config?.app?.wrapped; // "Tu temporada" (estilo Spotify): oculto hasta que lo active un admin // asistencias ocultas hasta que un admin las active // la Gala está oculta hasta que un admin la active // la equipación está oculta hasta que un admin la active
 
 /* ============ ESTADO ============ */
-const S={tours:{},tourId:null,tab:'partidos',month:ym(new Date()),season:null,players:{},matches:{},signups:{},votes:{},voted:{},galaVotes:{},galaVoted:{},config:{},polls:{},pollVotes:{},feedback:{},stats:{},duels:{},interviews:{},ready:{},sheet:null};
+const S={tours:{},tourId:null,tab:'hoy',month:ym(new Date()),season:null,players:{},matches:{},signups:{},votes:{},voted:{},galaVotes:{},galaVoted:{},config:{},polls:{},pollVotes:{},feedback:{},stats:{},duels:{},interviews:{},ready:{},sheet:null};
 // Caché por versión de datos: cada vez que llega algo de la base de datos sube S.ver y se recalcula lo necesario.
 S.ver=0;S.seen={};const _memo=new Map();
 function memo(k,f){const c=_memo.get(k);if(c&&c.v===S.ver)return c.r;const r=f();_memo.set(k,{v:S.ver,r});return r}
@@ -1234,7 +1253,7 @@ function computeStatsRaw(flt){
         if(aw.gkAvg[pid]!=null){s.gkRs.push(aw.gkAvg[pid]);pts+=Math.round((aw.gkAvg[pid]-3)*2)}
         if(aw.win.colad.includes(pid)){s.aw.colad++;pts+=GK_COLAD.pts;aws.push(GK_COLAD.e)}}
       if(aw.win.muro.includes(pid)){s.aw.muro++;pts+=GK_AWARD.pts;aws.push(GK_AWARD.e)}
-      {const os=objState(m,pid);if(os===true||os===false){s.objN++;if(os){s.objOk++;pts+=objPts(myObj(m.id,pid));aws.push('🎯')}}}
+      {const os=objState(m,pid);if(os===true||os===false){s.objN++;if(os){s.objOk++;pts+=objPts(myObj(m.id,pid));aws.push('🎯')}else pts+=OBJ_FAIL}}
       s.pts+=pts;s.hist.push({m,res,g,a,aws,avg:aw.avg[pid],pts,dl:LVL[pid]?.d[m.id]});
       {const f=m.format||'Fut7',c=isFutsal(m)?'futsal':'futbol';for(const[o,k]of[[s.byF,f],[s.byC,c]]){const x=o[k]=o[k]||{pj:0,v:0,pts:0};x.pj++;x.pts+=pts;if(res==='V')x.v++}}
     }
@@ -1493,9 +1512,13 @@ async function pushDisable(){let tok='';try{tok=localStorage.getItem('fifa07_pto
   try{if(tok)await store.doc('tokens/'+tok).delete();const {msg,m}=await pushToken();await msg.deleteToken(m)}catch(e){}
   toast('🔕 Avisos desactivados');close();render()}
 // Al abrir la app, si los avisos están activados, se refresca el token (caducan de vez en cuando)
-async function pushRefresh(){if(pushState()!=='on'||S._pushRef)return;S._pushRef=1;
+// 🔁 Para que los avisos no se pierdan: si el móvil ya dio permiso pero la app "lo olvidó" (reinstalada, caché borrada…),
+// se reactiva sola sin preguntar; y cada 12 h se vuelve a guardar el código del móvil por si el servidor lo borró.
+async function pushRefresh(){if(S._pushRef||!pushReady()||!me||!P(me))return;
+  try{if(pushSupported()&&Notification.permission==='granted'&&(!isIOS()||isStandalone())&&localStorage.getItem('fifa07_push')!==me)localStorage.setItem('fifa07_push',me)}catch(e){}
+  if(pushState()!=='on')return;S._pushRef=1;
   try{const {tok}=await pushToken();let old='';try{old=localStorage.getItem('fifa07_ptok')||''}catch(e){}
-    if(tok&&(tok!==old||Date.now()-(+localStorage.getItem('fifa07_ptat')||0)>7*864e5)){await store.doc('tokens/'+tok).set({pid:me,at:Date.now(),ua:navigator.userAgent.slice(0,140)});
+    if(tok&&(tok!==old||Date.now()-(+localStorage.getItem('fifa07_ptat')||0)>12*36e5)){await store.doc('tokens/'+tok).set({pid:me,at:Date.now(),ua:navigator.userAgent.slice(0,140)});
       if(old&&old!==tok)store.doc('tokens/'+old).delete().catch(()=>{});try{localStorage.setItem('fifa07_ptok',tok);localStorage.setItem('fifa07_ptat',String(Date.now()))}catch(e){}}}catch(e){console.warn('push',e)}}
 // 🩺 Diagnóstico de avisos (se puede hacer desde el propio móvil)
 async function pushDiag(){const rows=[];const add=(ok,t,d)=>rows.push(`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start;gap:10px"><span>${ok===true?'✅':ok===false?'❌':'⚠️'}</span><span class="sp"><b>${t}</b>${d?`<br><span class="small muted" style="word-break:break-all">${d}</span>`:''}</span></div>`);
@@ -1519,9 +1542,12 @@ function pushModal(){const st=pushState();
     install:'En iPhone los avisos solo funcionan con la app <b>añadida a la pantalla de inicio</b> (el icono de FIFA07). Ábrela desde ese icono y vuelve aquí.',denied:'Los avisos están bloqueados en los ajustes del móvil.',nosupport:'Este navegador no admite avisos.'}[st]||'';
   modal(`${mh('🔔 Avisos')}<p>${txt}</p>
     <ul class="small muted" style="margin:10px 0 0 18px;line-height:1.6"><li>⬆️ Has subido de la reserva</li><li>⚔️ Alguien te reta (o acepta tu reto)</li><li>📅 Se abre un partido nuevo</li><li>🗳️ Te falta votar</li><li>🔥 Quedan las últimas plazas</li></ul>
-    <button class="btn full" style="margin-top:16px" id="pdg">🩺 Diagnóstico</button>
+    ${st==='on'?`<button class="btn pri full" style="margin-top:16px" id="ptest">📨 Mándame un aviso de prueba</button>`:''}
+    <button class="btn full" style="margin-top:${st==='on'?8:16}px" id="pdg">🩺 Diagnóstico</button>
     ${st==='on'?`<button class="btn full" style="margin-top:8px" id="poff">🔕 Desactivar en este móvil</button>`:st==='install'?`<button class="btn pri full" style="margin-top:16px" id="pins">📲 Cómo añadirla a la pantalla de inicio</button>`:st==='ask'||st==='denied'?`<button class="btn pri full" style="margin-top:16px" id="pon">🔔 Activar avisos</button>`:''}`,
-  md=>{const q=s=>md.querySelector(s);q('#pdg').onclick=pushDiag;q('#poff')&&(q('#poff').onclick=pushDisable);q('#pins')&&(q('#pins').onclick=()=>{close();installModal()});q('#pon')&&(q('#pon').onclick=e=>pushEnable(e.target))})}
+  md=>{const q=s=>md.querySelector(s);q('#pdg').onclick=pushDiag;
+    q('#ptest')&&(q('#ptest').onclick=async e=>{e.target.disabled=true;e.target.textContent='Enviando…';let tok='';try{tok=localStorage.getItem('fifa07_ptok')||''}catch(x){}
+      try{await store.doc('pushTests/'+Date.now().toString(36)+me).set({pid:me,tok,at:Date.now()});e.target.textContent='✅ Enviado';toast('📨 Te debería llegar en unos segundos. Si no llega en 1 minuto, toca 🩺 Diagnóstico.')}catch(x){e.target.disabled=false;e.target.textContent='📨 Mándame un aviso de prueba';err(x)}});q('#poff')&&(q('#poff').onclick=pushDisable);q('#pins')&&(q('#pins').onclick=()=>{close();installModal()});q('#pon')&&(q('#pon').onclick=e=>pushEnable(e.target))})}
 /* ============ 📰 EL PERIÓDICO DEL DÍA ============
    Una portada al día, cada día de una cabecera distinta (todas inventadas, en clave de humor).
    Se escribe sola con lo que hay en la app: resultados, goleadores, lesiones, viajes, próximos partidos… */
@@ -1727,16 +1753,19 @@ function _render(){applyContent();
   const st=computeStats();
   let h='';
   if(S.tourId)h=viewTour(st);
-  else if(S.tab==='partidos')h=viewMatches(st);
+  else if(S.tab==='hoy')h=viewMatches(st,'hoy');
+  else if(S.tab==='partidos')h=viewMatches(st,'list');
   else if(S.tab==='ranking')h=viewRanking(st);
   else if(S.tab==='plantilla')h=viewSquad(st);
   else h=viewInfo();
+  if(!S.tourId)h+=sponFooter();
   const fbKeep=$('#fbt')?.value,fbFocus=document.activeElement?.id==='fbt';
   // Solo se toca la pantalla si algo ha cambiado: evita parpadeos de fotos, saltos y desplegables que se cierran solos.
   if(main._h!==h){const op=[...main.querySelectorAll('details')].map(d=>d.open);main.innerHTML=h;main._h=h;const ds=main.querySelectorAll('details');if(ds.length===op.length)ds.forEach((d,i)=>{if(op[i])d.open=true})}
   fillBoard();
   applyTheme();
   maybePromo();
+  maybeSponAd();
   maybePaper();
   maybeInterview();
   if(fbKeep&&$('#fbt')){$('#fbt').value=fbKeep;if(fbFocus)$('#fbt').focus()}
@@ -1748,18 +1777,21 @@ function _render(){applyContent();
 }
 
 /* ---- Partidos ---- */
-function viewMatches(st){
+// 🏠 HOY: solo lo importante (pendientes, tu próximo partido, novedades y el tablón). 📅 PARTIDOS: la lista completa.
+function viewMatches(st,mode='list'){
   const all=Object.values(S.matches);
   const up=all.filter(m=>m.status!=='played'&&hoursTo(m)>-3).sort((a,b)=>mdt(a)-mdt(b));
   const pend=all.filter(m=>m.status!=='played'&&!isCanc(m)&&hoursTo(m)<=-3).sort((a,b)=>mdt(b)-mdt(a));
   const played=all.filter(m=>m.status==='played'||(isCanc(m)&&hoursTo(m)<=-3)).sort((a,b)=>mdt(b)-mdt(a));
   let h='';
+  if(mode==='hoy'){
+  h+=hoyHead();
   {const ms=me&&st[me];const away=P(me)?.away;const offNow=injOf(me)||(away&&away.mode!=='days'&&awayCfg(me)&&away.from<=ymd(new Date()));
     if(ms&&!offNow&&ms.idleN%IDLE_DAYS>=7){const left=IDLE_DAYS-ms.idleN%IDLE_DAYS;h+=`<div class="banner" style="border-color:#f3dc5c;background:rgba(243,220,92,.08)"><span class="e">😴</span><span class="sp"><b>Llevas ${ms.idleN} días sin jugar</b><br><span class="small">Si no juegas en ${left} ${left===1?'día':'días'}, bajas 1 de media (y no vuelve sola). ¿Vacaciones o lesión? Avísalo y no cuenta.</span>
       <span style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-act="awayOn" data-id="${esc(me)}">🧳 Vacaciones</button><button class="btn sm" data-act="injOn" data-id="${esc(me)}">✚ Lesionado</button></span></span></div>`}}
   if(S.conn&&!S.conn.ok)h+=`<div class="banner" style="border-color:#ffd400;background:rgba(255,212,0,.1)"><span class="e">⚠️</span><span><b>Sin conexión con la base de datos</b><br><span class="small">${S.conn.code==='reglas'?'Las reglas de Firebase no dejan leer ni escribir. Revisa la pestaña Seguridad.':`Lo que hagas no se guardará (${esc(S.conn.code)}). Recarga en un rato.`}</span></span></div>`;
-  if(pushReady()&&me&&P(me)&&['ask','install'].includes(pushState())){let hid=0;try{hid=+localStorage.getItem('fifa07_pushask')||0}catch(e){}
-    if(Date.now()-hid>14*864e5)h+=`<div class="banner"><span class="e">🔔</span><span class="sp"><b>Activa los avisos</b><br><span class="small">Para enterarte al momento si subes de la reserva, te retan o se abre partido.</span></span><button class="btn sm pri" data-act="push">Activar</button><button class="x" data-act="pushHide" style="width:28px;height:28px;font-size:14px;margin-left:6px" aria-label="Ahora no">✕</button></div>`}
+  if(pushReady()&&me&&P(me)&&['ask','install','denied'].includes(pushState())){let hid=0;try{hid=+localStorage.getItem('fifa07_pushask')||0}catch(e){}
+    if(Date.now()-hid>(pushState()==='install'?3:7)*864e5)h+=`<div class="banner" style="border-color:#f3dc5c"><span class="e">🔔</span><span class="sp"><b>${pushState()==='install'?'Añade la app a tu pantalla de inicio':pushState()==='denied'?'Tienes los avisos bloqueados':'Activa los avisos'}</b><br><span class="small">${pushState()==='install'?'En iPhone es la única forma de recibir avisos: subir de la reserva, que falta gente, tu turno en el draft…':pushState()==='denied'?'Te estás perdiendo los avisos del grupo. Toca y te digo cómo desbloquearlos.':'Para enterarte al momento si subes de la reserva, falta gente o te toca elegir en el draft.'}</span></span><button class="btn sm pri" data-act="push">Activar</button><button class="x" data-act="pushHide" style="width:28px;height:28px;font-size:14px;margin-left:6px" aria-label="Ahora no">✕</button></div>`}
   if(me&&P(me)&&bannedFor(me))h+=`<div class="banner" style="border-color:#e10600;background:rgba(225,6,0,.16)"><span class="e">🟥</span><span class="sp"><b>Estás sancionado</b><br><span class="small">Por la roja no puedes apuntarte hasta el ${esc(fmtBan(me))}. A reflexionar 🙃</span></span></div>`;
   {const U=liveUpdates();const card=u=>`<div class="banner upd"><span class="e">${u.e}</span><span class="sp"><b>${esc(u.t)}</b><br><span class="small">${esc(u.d)}</span></span><button class="x" data-act="updHide" data-id="${esc(updKey(u))}" style="width:28px;height:28px;font-size:14px" aria-label="Cerrar">✕</button></div>`;
    if(U.length===1)h+=card(U[0]);
@@ -1767,7 +1799,6 @@ function viewMatches(st){
   const npend=Object.values(S.players).filter(p=>p.status==='pending').length;
   if(isAdmin()&&npend)h+=`<button class="banner" style="width:100%;text-align:left" data-act="goAdmin"><span class="e">🙋</span><span><b>${npend} ${npend===1?'persona quiere':'personas quieren'} entrar</b><br>Toca para aprobar o rechazar.</span></button>`;
   if(!isStandalone()&&!S.instHidden&&store?.mode!=='demo')h+=`<div class="banner" style="background:var(--s1);border-color:var(--line2)"><span class="e">📲</span><span class="sp"><b>Instálala en tu móvil</b><br><span class="small muted">Para tenerla como una app más.</span></span><button class="btn sm wht" data-act="install">Cómo</button><button class="x" data-act="instHide" style="width:28px;height:28px;font-size:14px">✕</button></div>`;
-  if(isAdmin())h+=`<button class="adminbar" data-act="goAdmin"><span style="font-size:22px">⚙️</span><span class="sp"><b>Eres admin</b><br><span class="small" style="opacity:.7">Panel: solicitudes, partidos fijos, ajustes y buzón</span></span><span>›</span></button>`;
   if(store?.mode==='demo')h+=`<div class="demo"><span>🧪 <b>Modo demo:</b> datos de prueba, solo en este móvil.</span><button class="btn sm" data-act="resetDemo">Reiniciar</button></div>`;
   if(me&&P(me)){
     up.forEach(m=>{const pr=m.promoted;if(pr&&pr.pid===me&&lineup(m).in.includes(me))h+=`<button class="banner wht" style="width:100%;text-align:left" data-act="open" data-id="${esc(m.id)}"><span class="e">⬆️</span><span><b>¡Entras en la lista del ${esc(fmtShort(m))}!</b><br>Alguien se ha bajado y has subido de la reserva.</span></button>`});
@@ -1781,23 +1812,27 @@ function viewMatches(st){
      if(gm)h+=`<button class="banner" style="width:100%;text-align:left;border-color:#f3dc5c" data-act="myStats" data-id="${esc(gm.m.id)}"><span class="e">⚠️</span><span class="sp"><b>A ${TM(gm.m)[gm.k].n} ${gm.n===1?'le falta 1 gol':`le faltan ${gm.n} goles`} por apuntar</b><br><span class="small muted">${esc(fmtShort(gm.m))}. ¿Alguno es tuyo? Toca para revisar tus goles.</span></span><span>›</span></button>`}
     if(toVote.length)h+=`<button class="banner" style="width:100%;text-align:left" data-act="vote" data-id="${esc(toVote[0].id)}"><span class="e">🗳️</span><span><b>Tienes ${toVote.length} ${toVote.length===1?'partido':'partidos'} por puntuar</b><br>Reparte estrellas y premios. Es anónimo.</span></button>`;
     const owe=[...up,...played.slice(0,6)].filter(m=>m.price&&attendees(m).includes(me)&&!(m.paid||{})[me]);
-    if(owe.length)h+=`<button class="banner" style="width:100%;text-align:left" data-act="pay" data-id="${esc(owe[0].id)}"><span class="e">💶</span><span><b>Debes ${esc(owe[0].price)}€ del ${esc(fmtShort(owe[0]))}</b><br>${owe[0].bizum?`Bizum a ${esc(owe[0].bizum)}`:'Toca para marcarlo como pagado'}</span></button>`;
-    const s=st[me];
-    h+=`<button class="hero" data-act="profile" data-id="${esc(me)}"><div><div class="big">${s.pts}</div><div class="t">PUNTOS</div></div><div class="sp"><b>${esc(pname(me))}</b>${cardsHtml(s.y,s.r)}<div class="t" style="margin-top:2px">Media <b style="color:var(--txt)">${s.ovr}</b> · ${s.pj} PJ · ${s.g} goles</div></div><span class="muted">›</span></button>`;
+    if(owe.length)h+=`<button class="banner" style="width:100%;text-align:left" data-act="pay" data-id="${esc(owe[0].id)}"><span class="e">💶</span><span><b>Debes ${eur2(priceFor(owe[0],me))} del ${esc(fmtShort(owe[0]))}</b><br>${owe[0].bizum?`Bizum a ${esc(owe[0].bizum)}`:'Toca para marcarlo como pagado'}</span></button>`;
   }
   if(kitOn()&&me&&P(me)&&!P(me).kit&&!S.kitPromoHidden)h+=`<div class="kitpromo"><div class="ks">${shirtSVG('w',{size:54})}${shirtSVG('b',{size:54})}</div><div class="sp"><b>¿Ya tienes la equipación?</b><div class="small" style="opacity:.75;margin-top:2px">Blanca y negra con tu nombre y dorsal. Pedido conjunto del grupo.</div><button class="btn pri sm" style="margin-top:10px" data-act="kitOrder">👕 Pedir la mía</button></div><button class="x" data-act="kitHide" style="align-self:flex-start">✕</button></div>`;
+  h+=hoyNext(up,st);
+  if(me&&st[me]){const s=st[me];
+    h+=`<button class="hero" data-act="profile" data-id="${esc(me)}"><div><div class="big">${s.pts}</div><div class="t">PUNTOS</div></div><div class="sp"><b>${esc(pname(me))}</b>${cardsHtml(s.y,s.r)}<div class="t" style="margin-top:2px">Media <b style="color:var(--txt)">${s.ovr}</b> · ${s.pj} PJ · ${s.g} goles</div></div><span class="muted">›</span></button>`;}
   if(me){
     const mine=Object.values(S.duels).filter(d=>(d.from===me||d.to===me)&&d.status!=='rejected'&&d.status!=='cancelled').filter(d=>{const r=duelResult(d);return ['pending','upcoming','nores','live','nutwait','nutclaim'].includes(r.state)||(r.state==='final'&&!d.settled)}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     const toMe=mine.filter(d=>d.status==='pending'&&d.to===me&&duelResult(d).state==='pending');
     if(toMe.length)h+=`<div class="banner" style="margin-top:14px"><span class="e">⚔️</span><span><b>${esc(pname(toMe[0].from))} te ha retado</b><br>${DUEL_KINDS[toMe[0].kind].n} · ${stakeTxt(toMe[0])}. ¿Aceptas o te escondes? 🐔</span></div>`;
-    if(mine.length){h+=`<h2>Tus duelos <span class="sub">${mine.length}</span></h2>`;mine.forEach(d=>h+=duelLine(d))}
+    if(mine.length)h+=`<button class="hlink" data-act="goTab" data-v="partidos">⚔️ Tienes ${mine.length} ${mine.length===1?'duelo':'duelos'} en marcha <span>›</span></button>`;
   }
   // El tablón se calcula después de pintar la pantalla (y solo cuando ya ha llegado todo), para que la app abra rápido
   // Mientras se recalcula, se deja el tablón anterior en su sitio (así la pantalla no pega saltos).
   h+=`<div id="boardSlot"></div>`;
   if(boardCache[10]?.k===boardKey(10))setBoard(boardBlock(boardCache[10].v));
   else if(allReady())setTimeout(()=>{if(document.getElementById('boardSlot'))setBoard(boardBlock(boardItems(10)))},40);
+  return h}
   recTeasers().forEach(({r,occ,oa})=>{h+=`<div class="banner" style="background:var(--s1);border-color:var(--line2)"><span class="e">🔁</span><span class="sp"><b>${WD[r.wd]} ${occ.getDate()}/${occ.getMonth()+1} · ${esc(r.time)} · ${esc(r.venue)}</b><br><span class="small muted">Las inscripciones se abren el ${DIA[oa.getDay()]} a las ${esc(r.openTime)}</span></span></div>`});
+  if(me){const mine=Object.values(S.duels).filter(d=>(d.from===me||d.to===me)&&d.status!=='rejected'&&d.status!=='cancelled').filter(d=>{const r=duelResult(d);return ['pending','upcoming','nores','live','nutwait','nutclaim'].includes(r.state)||(r.state==='final'&&!d.settled)}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    if(mine.length){h+=`<h2>Tus duelos <span class="sub">${mine.length}</span></h2>`;mine.forEach(d=>h+=duelLine(d))}}
   const pls=openPolls();
   if(pls.length){h+=`<h2>¿Qué día? <span class="sub">${pls.length} ${pls.length===1?'encuesta':'encuestas'}</span></h2>`;pls.forEach(p=>h+=pollCard(p))}
   h+=tourCards();
@@ -1815,8 +1850,8 @@ function viewMatches(st){
 // 🟢 Partido en juego: desde la hora de inicio hasta que se apunta el resultado
 const isLive=m=>!!m&&m.status!=='played'&&!isCanc(m)&&hoursTo(m)<=0;
 // 🎯 Objetivos del partido (como en el modo carrera): 3 según tu posición, eliges 1 (o ninguno) hasta la hora del partido.
-// Solo datos (goles, asistencias, resultado, encajados): nada que dependa de votos, para que nadie pueda boicotearlo. Se resuelven al cerrarse la votación. Cumplido: fácil +1 · medio +2 · difícil +4. Fallar no resta.
-const OBJ_LV=[{n:'Fácil',p:1},{n:'Medio',p:2},{n:'Difícil',p:4}];
+// Solo datos (goles, asistencias, resultado, encajados): nada que dependa de votos, para que nadie pueda boicotearlo. Se resuelven al cerrarse la votación. Cumplido: fácil +1 · medio +2 · difícil +4. Fallar resta 1.
+const OBJ_LV=[{n:'Fácil',p:1},{n:'Medio',p:2},{n:'Difícil',p:4}],OBJ_FAIL=-1; // no cumplirlo resta 1
 const OBJ={
   por1:{lv:0,e:'🛡️',t:'Que tu equipo no pierda',ok:c=>c.res!=='D'},
   por2:{lv:1,e:'🧱',t:'Encaja 3 goles o menos',ok:c=>c.conc<=3},
@@ -1920,7 +1955,7 @@ function objPick(mid){const m=S.matches[mid];if(!m||!me)return;if(hoursTo(m)<=0)
   const cur=myObj(mid,me),R=objsFor(m,me),N=R.N,pos=objPos(m,me);const f1=x=>x.toFixed(1).replace('.',',');
   const ks=R.list.map(o=>o.k);if(cur&&!ks.includes(cur))ks.unshift(cur);const pr=Object.fromEntries(R.list.map(o=>[o.k,o.p]));
   modal(`${mh('🎯 Tu objetivo')}
-    <p class="muted small">Elige uno para el ${esc(day2(m))}. Si lo cumples, suma puntos; si no, no pasa nada. Lo ve todo el mundo y puedes cambiarlo hasta la hora del partido.</p>
+    <p class="muted small">Elige uno para el ${esc(day2(m))}. Si lo cumples, suma puntos; si no, <b>resta 1</b>. Lo ve todo el mundo y puedes cambiarlo hasta la hora del partido.</p>
     <div class="objnum"><b>Hechos a tu medida</b> con tus números<br>
       <span>${N.n?`Tus últimos ${N.n} partidos${N.same?` de ${esc(m.format)}`:''}: ⚽ ${N.g} ${N.g===1?'gol':'goles'}${astOn()?` · 🎯 ${N.nA?`${N.a} ${N.a===1?'asist.':'asist.'}`:'asist. sin apuntar'}`:''} · 🏆 ${N.w} ${N.w===1?'ganado':'ganados'} · 🥅 encajáis ${f1(N.c/N.n)} de media`:'Aún sin partidos: retos con la media del grupo'}</span>${N.dr?`<br><span>🌧️ Llevas ${N.dr} partidos sin marcar</span>`:''}</div>
     <div class="objl">${ks.map(k=>{const lv=objParse(k).lv,L=OBJ_LV[lv];return `<button class="objo ${cur===k?'on':''}" data-k="${k}"><span class="oe">${objEmo(k)}</span><span class="sp"><b>${esc(objTxt(k))}</b><small class="lv${lv}">${L.n}${pr[k]!=null?` · ≈${Math.round(pr[k]*100)}%`:' · el que elegiste'}</small></span><span class="op">+${L.p}</span></button>`}).join('')}
@@ -1928,6 +1963,17 @@ function objPick(mid){const m=S.matches[mid];if(!m||!me)return;if(hoursTo(m)<=0)
   md=>md.querySelectorAll('.objo').forEach(b=>b.onclick=async()=>{const k=b.dataset.k||null;try{await store.doc(`signups/${mid}__${me}`).update({obj:k,objAt:Date.now()});close();toast(k?`🎯 A por ello: ${objTxt(k)}`:'Sin objetivo 👍')}catch(x){err(x)}}))}
 const atTxt=t=>{const d=new Date(+t),n=new Date(),hm=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;const dd=Math.round((dayStart(+n)-dayStart(+d))/864e5);return dd===0?`hoy a las ${hm}`:dd===1?`ayer a las ${hm}`:`el ${d.getDate()}/${d.getMonth()+1} a las ${hm}`};
 const day2=m=>{const d=mdt(m);return `${DIA[d.getDay()]} ${d.getDate()}`};
+// 📹 Suscripción a vídeos: quien la activa paga 0,50 € más en cada partido que se graba (m.rec) y ve el enlace del vídeo.
+// Al guardar el resultado se congela la lista de suscritos de ese partido (m.recSubs) para que no cambie lo que debía cada uno.
+const VID_FEE=.5;
+const vidOn=()=>!!S.config?.app?.video; // oculto hasta activarlo en Panel → Interruptores
+const vidSub=p=>!!P(p)?.vid;
+const recSubsOf=m=>m.rec&&vidOn()?(Array.isArray(m.recSubs)?m.recSubs:attendees(m).filter(vidSub)):[];
+const priceFor=(m,p)=>(+m.price||0)+(recSubsOf(m).includes(p)?VID_FEE:0);
+const eur2=x=>(Math.round(x*100)/100).toFixed(2).replace('.00','').replace('.',',')+'€';
+function camStats(){const cost=+S.config?.app?.camCost||430;let got=0,owed=0,n=0;
+  Object.values(S.matches).forEach(m=>{if(!m.rec||m.status!=='played')return;n++;recSubsOf(m).forEach(p=>{if((m.paid||{})[p])got+=VID_FEE;else owed+=VID_FEE})});
+  return{cost,got,owed,n,subs:Object.values(S.players).filter(p=>p.vid&&!p.guest).length}}
 const LIVE_PILL='<span class="pill live"><i></i>EN JUEGO</span>';
 function dateBlock(m){const d=mdt(m);return `<div class="date"><div class="m">${MES[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="w">${DIA[d.getDay()].slice(0,3)}</div></div>`}
 function matchCard(m,st,isNext){
@@ -1997,7 +2043,7 @@ function matchDetail(m,st){
     x+=`<div class="chron"><div class="ck">📰 La crónica</div><div class="ct">${esc(ch.title)}</div>${ch.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
     {const cr=matchClosed(m)&&matchAwards(m).win.crack[0];x+=`<div class="row" style="margin-top:12px;gap:8px"><button class="btn wht" style="flex:1" data-act="share" data-kind="result" data-id="${esc(m.id)}">📸 Resultado</button>${cr&&P(cr)?`<button class="btn" style="flex:1" data-act="share" data-kind="crack" data-id="${esc(m.id)}">⭐ El Crack</button>`:''}</div>`}
     const aw=matchAwards(m);
-    {const elig=att.filter(p=>P(p)&&!P(p).guest),nv=elig.filter(p=>hasVoted(m.id,p)).length;x+=`<h3>${elecOn()?'🗳️ Escrutinio del vestuario':'Premios del partido'} · ${aw.nVotes} ${aw.nVotes===1?'voto':'votos'}</h3><p class="small muted" style="margin:-4px 0 8px">${matchClosed(m)?'🔒 Votación cerrada':`🗳️ Han votado ${nv} de ${elig.length} · se cierra cuando voten todos o a las ${GOALS_EDIT_HOURS} h`}</p>`}
+    {const elig=att.filter(p=>P(p)&&!P(p).guest),nv=elig.filter(p=>hasVoted(m.id,p)).length;x+=`<h3>${elecOn()?'🗳️ Escrutinio del vestuario':'Premios del partido'} · ${aw.nVotes} ${aw.nVotes===1?'voto':'votos'}</h3>${sponBy('premios',m.id)}<p class="small muted" style="margin:-4px 0 8px">${matchClosed(m)?'🔒 Votación cerrada':`🗳️ Han votado ${nv} de ${elig.length} · se cierra cuando voten todos o a las ${GOALS_EDIT_HOURS} h`}</p>`}
     if(aw.nVotes)x+=`<div class="awards">${AWARDS.map(A=>{const i=aw.info[A.k];return `<div class="aw ${A.pts<0?'neg':''}"><div class="ae">${A.e}</div><div class="an">${A.n}</div><b>${aw.win[A.k].map(pname).map(esc).join(', ')||'—'}</b>${i?`<div class="small muted" style="font-size:11px">${i.votes} ${i.votes===1?'voto':'votos'}${i.tie?' · desempate':''}${i.moved&&i.moved.length?` · pasa de ${esc(pname(i.moved[0]))}`:''}</div>`:''}</div>`}).join('')}${aw.win.muro&&aw.win.muro.length?`<div class="aw"><div class="ae">${GK_AWARD.e}</div><div class="an">${GK_AWARD.n}</div><b>${esc(pname(aw.win.muro[0]))}</b>${aw.info.muro?`<div class="small muted" style="font-size:11px">${aw.info.muro.votes} ${aw.info.muro.votes===1?'voto':'votos'}</div>`:''}</div>`:''}${aw.win.colad&&aw.win.colad.length?`<div class="aw neg"><div class="ae">${GK_COLAD.e}</div><div class="an">${GK_COLAD.n}</div><b>${esc(pname(aw.win.colad[0]))}</b>${aw.info.colad?`<div class="small muted" style="font-size:11px">${aw.info.colad.votes} ${aw.info.colad.votes===1?'voto':'votos'}</div>`:''}</div>`:''}</div>
       <p class="small muted" style="margin-top:6px">Un ganador por premio y <b>un premio por jugador</b>: si alguien gana varios, se queda el que más votos tiene y el otro pasa al siguiente más votado. Si hay empate a votos, gana quien tenga mejor nota del partido (en Vaya día, peor), y luego más goles (en Vaya día, menos).</p>`;
     else x+=`<p class="muted small">Todavía nadie ha votado.</p>`;
@@ -2080,9 +2126,9 @@ function matchDetail(m,st){
       x+=`<h3>🎯 Objetivos${ids.length?` · ${ids.length}`:''}</h3>`;
       if(mineIn&&!myObj(m.id,me))x+=`<button class="objline pend" style="margin:0 0 8px" data-act="objPick" data-id="${esc(m.id)}">🎯 <b>Elige tu objetivo del partido</b><span class="chev">›</span></button>`;
       x+=`<div class="objs">${ids.map(p=>{const k=myObj(m.id,p),os=objState(m,p),mineR=mineIn&&p===me;
-        return `<${mineR?`button data-act="objPick" data-id="${esc(m.id)}"`:'div'} class="r ${mineR?'mine':''}"><span class="av">${face(p)}</span><span class="sp"><b>${esc(pname(p))}</b> · ${objEmo(k)} ${esc(objTxt(k))}${mineR?' <span class="small muted">· cambiar</span>':''}</span><span class="st">${os===true?`✅ <span class="op">+${objPts(k)}</span>`:os===false?'<span style="opacity:.6">❌</span>':`<span class="op">+${objPts(k)}</span>`}</span></${mineR?'button':'div'}>`}).join('')}</div>`;
+        return `<${mineR?`button data-act="objPick" data-id="${esc(m.id)}"`:'div'} class="r ${mineR?'mine':''}"><span class="av">${face(p)}</span><span class="sp"><b>${esc(pname(p))}</b> · ${objEmo(k)} ${esc(objTxt(k))}${mineR?' <span class="small muted">· cambiar</span>':''}</span><span class="st">${os===true?`✅ <span class="op">+${objPts(k)}</span>`:os===false?`<span style="opacity:.75">❌ <span class="op" style="color:#ff6b5e">${OBJ_FAIL}</span></span>`:`<span class="op">+${objPts(k)}</span>`}</span></${mineR?'button':'div'}>`}).join('')}</div>`;
       if(played&&ids.length&&!matchClosed(m))x+=`<p class="small muted" style="margin-top:6px">Se resuelven cuando se cierre la votación (ahí quedan fijos los goles).</p>`;
-      else if(!played)x+=`<p class="small muted" style="margin-top:6px">Cada uno elige el suyo hasta la hora del partido. Fácil +1 · medio +2 · difícil +4. Fallar no resta.</p>`}}
+      else if(!played)x+=`<p class="small muted" style="margin-top:6px">Cada uno elige el suyo hasta la hora del partido. Fácil +1 · medio +2 · difícil +4. Fallar resta 1.</p>`}}
   // 🔧 Jugadores borrados que siguen en el partido (salen como ???)
   if(isAdmin()){const gh=ghostIds(m);if(gh.length)x+=`<div class="banner" style="margin-top:12px;border-color:rgba(225,6,0,.5);background:rgba(225,6,0,.12)"><span class="e">⚠️</span><span class="sp"><b>Hay ${gh.length===1?'un jugador borrado':gh.length+' jugadores borrados'} en este partido</b><br><span class="small">Sale como “???”. Sustitúyelo por su usuario real o quítalo.</span></span><button class="btn sm pri" data-act="fixGhost" data-id="${esc(m.id)}">🔧 Arreglar</button></div>`}
   // Lista
@@ -2105,9 +2151,16 @@ function matchDetail(m,st){
     if(ds.length||(!played&&h>0&&iIn)){x+=`<h3>⚔️ Duelos de este partido</h3>`;ds.forEach(d=>x+=duelLine(d));
       if(!played&&h>0&&iIn)x+=`<button class="btn full" style="margin-top:8px" data-act="duelNew" data-id="${esc(m.id)}">⚔️ Retar a alguien</button>`}}
   // Pagos
+  // 📹 Grabación
+  if(vidOn()&&!isCanc(m)&&(m.rec||canManage(m))){const subs=recSubsOf(m),mineS=me&&vidSub(me),mine=me&&subs.includes(me);
+    x+=`<h3>📹 Vídeo${m.rec?' · se graba':''}</h3>`;
+    if(m.rec){if(m.video&&(mine||isAdmin()))x+=`<a class="box row" style="text-decoration:none;color:inherit" href="${esc(m.video)}" target="_blank" rel="noopener"><span class="e" style="font-size:26px">▶️</span><span class="sp"><b>Ver el vídeo del partido</b><br><span class="small muted">Solo para suscritos</span></span><span class="muted">›</span></a>`;
+      else if(m.video)x+=`<div class="box small">📹 Ya está el vídeo. Es para los suscritos: <b>${eur2(VID_FEE)}</b> más por partido grabado. Actívalo en tu perfil.</div>`;
+      else x+=`<div class="box small">${mineS?`✅ Estás suscrito: este partido te cuesta <b>${eur2(VID_FEE)}</b> más y tendrás el vídeo.`:`¿Quieres el vídeo? Suscríbete en tu perfil: <b>${eur2(VID_FEE)}</b> más por partido grabado.`}<br><span class="muted">${subs.length} ${subs.length===1?'suscrito':'suscritos'} en este partido.</span></div>`}
+    if(canManage(m))x+=`<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm ${m.rec?'':'pri'}" data-act="recT" data-id="${esc(m.id)}">${m.rec?'🚫 No se graba':'📹 Este partido se graba'}</button>${m.rec?`<button class="btn sm" data-act="recLink" data-id="${esc(m.id)}">🔗 ${m.video?'Cambiar':'Poner'} enlace del vídeo</button>`:''}</div>`}
   if(m.price){
     const paid=att.filter(p=>(m.paid||{})[p]).length;
-    x+=`<h3>💶 Pagos</h3><button class="box row" style="width:100%;text-align:left" data-act="pay" data-id="${esc(m.id)}"><span class="sp"><b>${paid}/${att.length} han pagado</b><br><span class="small muted">${m.bizum?`Bizum a ${esc(m.bizum)}`:'Sin Bizum indicado'} · ${esc(m.price)}€ por cabeza</span></span><span class="muted">›</span></button>`;
+    x+=`<h3>💶 Pagos</h3><button class="box row" style="width:100%;text-align:left" data-act="pay" data-id="${esc(m.id)}"><span class="sp"><b>${paid}/${att.length} han pagado</b><br><span class="small muted">${m.bizum?`Bizum a ${esc(m.bizum)}`:'Sin Bizum indicado'} · ${esc(m.price)}€ por cabeza${m.rec&&vidOn()?` (+${eur2(VID_FEE)} los suscritos al vídeo)`:''}</span></span><span class="muted">›</span></button>`;
   }
 
   // Acciones
@@ -2133,7 +2186,7 @@ function monthView(st){
   const ranked=Object.keys(stM).filter(id=>stM[id].pj>0).sort((a,b)=>stM[b].pts-stM[a].pts||st[b].level-st[a].level);
   if(!ranked.length)return h+`<div class="empty" style="margin-top:12px"><div class="big">📆</div>No hay partidos jugados este mes.</div>`;
   const top=ranked[0],t=stM[top];
-  h+=`<h2>Jugador del mes <span class="sub">${nM} ${nM===1?'partido':'partidos'}</span></h2>
+  h+=`<h2>Jugador del mes <span class="sub">${nM} ${nM===1?'partido':'partidos'}</span></h2>${sponBy('premios',S.month)}
   <div class="box potm">${futCard(top,st,false,{noVaya:true,badge:'🏆 Jugador del mes'})}
     <div><div style="font-family:Anton;font-size:26px;text-transform:uppercase;line-height:1">${esc(pname(top))}</div>
     <div style="font-family:Anton;font-size:30px;color:var(--red2);margin-top:6px">${t.pts} <span style="font-size:14px;font-family:Archivo;color:var(--mut)">pts</span></div>
@@ -2153,15 +2206,20 @@ function monthView(st){
   return h;
 }
 function seasonView(stAll){
-  const y=S.season;const[t0,t1]=seasonRange(y);
-  const ff=fmtF();const st=computeStats(m=>seasonOf(m)===y&&ff(m));
-  for(const id in st){const log=(P(id).cardLog||[]).filter(c=>c.at>=t0&&c.at<t1);st[id].y=log.filter(c=>c.type!=='red').length;st[id].r=log.filter(c=>c.type==='red').length;st[id].pts+=st[id].y*PTS.yellow+st[id].r*PTS.red}
-  const ids=Object.keys(S.players).filter(id=>st[id].pj>0||st[id].y||st[id].r);
-  let h=`<div class="monthnav"><button class="iconbtn" data-act="season" data-d="-1">‹</button><div class="t">Temporada ${seasonLabel(y)}</div><button class="iconbtn" data-act="season" data-d="1">›</button></div>`;
-  if(!ids.length)return h+`<div class="empty" style="margin-top:12px"><div class="big">🏆</div>Aún no hay partidos esta temporada.</div>`;
-  const rows=ids.map(id=>({id,...st[id]})).sort((a,b)=>b.pts-a.pts||b.level-a.level);
-  h+=`<h2>Liga fantasy</h2><div class="box" style="padding:4px 10px;overflow-x:auto"><table><thead><tr><th>#</th><th>Jugador</th><th>PJ</th><th>G</th><th>⭐</th><th>Med</th><th>Pts</th></tr></thead><tbody>`;
-  rows.forEach((r,i)=>{h+=`<tr class="${r.id===me?'mine':''}" data-act="profile" data-id="${esc(r.id)}"><td>${i+1}</td><td>${face(r.id)} ${esc(pname(r.id))}${cardsHtml(r.y,r.r)}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.aw.crack}</td><td>${r.ovr}</td><td class="pts">${r.pts}</td></tr>`});
+  if(S.split==null)S.split=splitOfDate(new Date());const k=S.split,y=Math.floor(k/4);
+  const ff=fmtF();const T=seasonTable(k,ff),st=T.st;
+  const ids=T.rows.map(r=>r.id);const cur=k===splitOfDate(new Date());
+  let h=`<div class="monthnav"><button class="iconbtn" data-act="split" data-d="-1">‹</button><div class="t">${SPLITS[k%4].e} ${esc(splitLabel(k))}</div><button class="iconbtn" data-act="split" data-d="1">›</button></div>
+  <p class="small muted" style="text-align:center;margin:-4px 0 10px">${(()=>{const[a,b]=splitRange(k),f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});return `${f(a)} – ${f(b-864e5)}${cur?` · quedan ${Math.max(0,Math.ceil((b-Date.now())/864e5))} días`:''}`})()}</p>`;
+  if(!ids.length)return h+`<div class="empty" style="margin-top:12px"><div class="big">🏆</div>${cur?`La carrera por el título de ${esc(splitLabel(k))} empieza ahora. ¡Todos a cero!${seasonChamp(k-1)?`<br><br>Defiende la corona: <b>${esc(pname(seasonChamp(k-1)))}</b>, campeón de ${esc(splitLabel(k-1))}.`:''}`:'No hubo partidos en esta estación.'}</div>`;
+  const rows=T.rows;const ch=!cur?rows.find(r=>r.q):null;
+  if(ch)h+=`<div class="tchamp" data-act="profile" data-id="${esc(ch.id)}"><div class="small">🏆 CAMPEÓN ${esc(splitLabel(k)).toUpperCase()}</div><div class="big">${esc(pname(ch.id))}</div><div class="small">${ch.ppm.toFixed(1).replace('.',',')} puntos por partido · ${ch.pj} PJ</div></div>${sponBy('premios','s'+k)}`;
+  h+=`<h2>${cur?'Carrera por el título':'Clasificación final'}</h2>
+    <p class="small muted" style="margin:-6px 0 8px">Cada estación hay campeón: el que más puntos saca por partido entre los que juegan al menos el 30% de los partidos (ahora ${T.min} de ${T.N}). Lleva carta especial toda la estación siguiente.</p>
+    <div class="box" style="padding:4px 10px;overflow-x:auto"><table><thead><tr><th>#</th><th>Jugador</th><th>PJ</th><th>G</th><th>Pts</th><th>Pts/PJ</th></tr></thead><tbody>`;
+  let qi=0,cut=false;
+  rows.forEach((r,i)=>{if(!r.q&&!cut){cut=true;h+=`<tr><td colspan="6" class="small muted" style="text-align:center;padding:8px 0">— Aún sin el mínimo de ${T.min} partidos —</td></tr>`}
+    h+=`<tr class="${r.id===me?'mine':''}" data-act="profile" data-id="${esc(r.id)}"><td>${r.q?++qi:''}</td><td>${face(r.id)} ${esc(pname(r.id))}${cardsHtml(r.y,r.r)}${r.q?'':` <span class="small muted">· le ${T.min-r.pj===1?'falta 1':`faltan ${T.min-r.pj}`}</span>`}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.pts}</td><td><b>${r.ppm.toFixed(1).replace('.',',')}</b></td></tr>`;});
   h+=`</tbody></table></div>`;
   const top=(f,fmt=v=>v,flt=()=>true)=>rows.filter(flt).sort((a,b)=>f(b)-f(a)).filter(r=>f(r)>0).slice(0,5).map(r=>`<div class="l">${face(r.id)} ${esc(pname(r.id))}<b>${fmt(f(r))}</b></div>`).join('')||'<div class="muted small">Nadie aún</div>';
   h+=`<h2>Premios</h2><div class="lb">
@@ -2177,7 +2235,7 @@ function seasonView(stAll){
   {const{R}=recordsData();const dt=m=>m?`<span class="small muted" style="font-weight:500"> · ${esc(fmtShort(m))}</span>`:'';
     const rows=[R.g1&&['⚽','Más goles en un partido',R.g1.id,`${R.g1.v}`,R.g1.m],R.streak&&['🔥','Racha de victorias',R.streak.id,`${R.streak.v} seguidas`,R.streak.m],R.rout&&['💥','Mayor goleada',null,`${Math.max(+R.rout.m.scoreA,+R.rout.m.scoreB)}–${Math.min(+R.rout.m.scoreA,+R.rout.m.scoreB)}`,R.rout.m],R.tot&&['🎢','Partido con más goles',null,`${+R.tot.m.scoreA}–${+R.tot.m.scoreB}`,R.tot.m],R.crack&&['⭐','Más veces Crack',R.crack.id,`${R.crack.v}`,null],R.pj&&['🏃','Más partidos jugados',R.pj.id,`${R.pj.v}`,null]].filter(Boolean);
     if(rows.length)h+=`<h2>🏛️ Récords históricos <span class="sub">de todas las temporadas</span></h2><div class="box">${rows.map(([e,t,id,v,m])=>`<div class="recr" ${id?`data-act="profile" data-id="${esc(id)}"`:m?`data-act="open" data-id="${esc(m.id)}"`:''}><span class="re">${e}</span><span class="sp"><b>${t}</b><br>${id?`${face(id)} ${esc(pname(id))}`:`<span class="muted">${esc(m.venue||'')}</span>`}${dt(m)}</span><b class="rv">${v}</b></div>`).join('')}</div>`}
-  if(y===seasonOfDate(new Date())){const K=kings();const ks=[...Object.keys(KINGS).filter(f=>K[f]).map(f=>K[f]),...(K.todo?[K.todo]:[])];
+  if(cur){const K=kings();const ks=[...Object.keys(KINGS).filter(f=>K[f]).map(f=>K[f]),...(K.todo?[K.todo]:[])];
     h+=`<h2>Reyes de cada pista <span class="sub">más puntos por partido · mín. ${KING_MIN}</span></h2><div class="lb">${ks.length?ks.map(k=>`<div class="lbc" data-act="profile" data-id="${esc(k.id)}"><div class="tt">${k.e} ${esc(k.n)}</div><div class="l">${face(k.id)} ${esc(pname(k.id))}<b>${k.v.toFixed(1)} pts/p</b></div></div>`).join(''):'<div class="muted small">Aún nadie tiene 3 partidos en una categoría.</div>'}</div>
     <p class="small muted" style="margin-top:6px">🚙 <b>Todoterreno</b>: el que mejor rinde en futsal <i>y</i> en fútbol a la vez (3+ partidos en cada uno).</p>`}
   return h;
@@ -2210,11 +2268,11 @@ function futCard0(id,st,big=false,opt={}){
   const p=P(id),s=st[id];if(!p)return'';
   const vayaKing=!opt.noVaya&&vayaKingId()===id;
   const inf=!opt.noInform&&S._inf&&S._inf.has(id);
-  const t=inf?'inform':vayaKing?'vaya':tier(s.ovr);const sk=streak(s);
+  const reign=!opt.noVaya&&isReigning(id),t=inf?'inform':vayaKing?'vaya':reign?'champ':tier(s.ovr);const sk=streak(s);const cs=champSeasons(id);
   const at=attrs(s,id),L=at.slice(0,3),R=at.slice(3);
   const row=([k,v])=>`<div class="r"><b>${v}</b><span>${k}</span></div>`;
   const kt=opt.noVaya?null:titlesOf(id)[0];
-  const badge=opt.badge||(inf?'⭐ Crack de la jornada':vayaKing?'🤦 Rey del Vaya día':kt?`${kt.e} ${kt.n}`:s.aw.crack>=3?'⭐ Leyenda':'');
+  const badge=opt.badge||(inf?'⭐ Crack de la jornada':vayaKing?'🤦 Rey del Vaya día':reign?`🏆 Campeón ${splitLabel(splitOfDate(new Date())-1)}`:kt?`${kt.e} ${kt.n}`:s.aw.crack>=3?'⭐ Leyenda':'');
   const ij=injOf(id),aw=!ij&&awayOn(id)?awayCfg(id):null;
   return `<button class="fut ${t} ${big?'big':''} ${ij?'injd':''} ${aw?'awyd':''}" ${big?'':`data-act="profile" data-id="${esc(id)}"`}><div class="fi">
     ${ij?`<div class="injb">✚ ${esc(ij.label)}</div>`:aw?`<div class="awyb">${esc(aw.e)} ${esc(aw.label)}</div>`:''}
@@ -2223,7 +2281,7 @@ function futCard0(id,st,big=false,opt={}){
     <div class="face ${okPhoto(p.photo)?'hasph':''}">${face(id)}</div>
     <div class="nm">${esc(p.name)}</div>${opt.extra?'':'<div class="sep"></div>'}
     ${opt.extra?opt.extra:`<div class="st"><div class="col">${L.map(row).join('')}</div><div class="dv"></div><div class="col">${R.map(row).join('')}</div></div>`}
-    ${opt.extra?'':`<div class="flagb">${sk?`<span class="strk" title="${esc(sk.t||'')}">${sk.e}${sk.n}</span>`:''}<span class="fg">${flagHTML(natOf(id))}</span></div>`}
+    ${opt.extra?'':`<div class="flagb">${sk?`<span class="strk" title="${esc(sk.t||'')}">${sk.e}${sk.n}</span>`:''}${cs.length?`<span class="strk" title="Campeón ${cs.map(splitLabel).join(', ')}">🏆${cs.length>1?cs.length:''}</span>`:''}<span class="fg">${flagHTML(natOf(id))}</span></div>`}
   </div></button>`;
 }
 // 😴 Desaparecidos: más de INACTIVE_DAYS sin entrar en la app ni jugar. Su carta se esconde (no se borra nada)
@@ -2254,6 +2312,7 @@ function viewSquad(st){
 /* ---- Info ---- */
 function viewInfo(){
   let h='';
+  if(isAdmin())h+=`<button class="adminbar" data-act="goAdmin"><span style="font-size:22px">⚙️</span><span class="sp"><b>Eres admin</b><br><span class="small" style="opacity:.7">Panel: solicitudes, partidos fijos, ajustes y buzón</span></span><span>›</span></button>`;
   {const fsx=fieldStats();const list=VENUES.map(v=>({...v,r:fsx[normV(v.n)]}));
    const extra=Object.entries(fsx).filter(([k])=>!VENUES.some(v=>normV(v.n)===k)).map(([,r])=>({n:r.name,f:'',p:'',r}));
    const all=[...list,...extra].sort((a,b)=>(b.r?.avg||0)-(a.r?.avg||0)||(b.r?.n||0)-(a.r?.n||0));
@@ -2280,7 +2339,7 @@ function viewInfo(){
     <li>Después del partido, <b>el organizador apunta el resultado</b> y <b>cada uno sus goles</b> al votar (la app avisa si no cuadran y el organizador corrige).</li>
     <li>Y cada uno vota de forma <b>anónima</b> 1–5 ★ a sus compañeros más ⭐ El Crack, 🎩 El Dandy, 🪨 El Duro y 🤦 Vaya día.</li>
     <li>El buen fútbol no es bienvenido. 😄</li></ul></div>`;
-  h+=`<h2>Puntos fantasy</h2><div class="box small" style="line-height:1.8">Jugar <b>+${PTS.play}</b> · Ganar <b>+${PTS.win}</b> · Empatar <b>+${PTS.draw}</b> · Gol <b>+${PTS.goal}</b> ${astOn()?`· Asistencia <b>+${PTS.assist}</b> `:''}· 🙈 En propia <b>${PTS.og}</b> (cuenta para el rival) · 🎯 Objetivo cumplido <b>+1 / +2 / +4</b> · ${AWARDS.map(A=>`${A.e} <b>${A.pts>0?'+':''}${A.pts}</b>`).join(' · ')} · Estrellas: <b>(media − 3) × 2</b> · 🟨 <b>${PTS.yellow}</b> · 🟥 <b>${PTS.red}</b><br>⚖️ <b>Partidos con muchos goles:</b> si se marcan más de ${GOAL_REF} entre los dos equipos, cada gol${astOn()?' y asistencia':''} vale proporcionalmente menos (en un 18-17, un gol vale un tercio). Así no compensa inflar el marcador.<br>🧤 <b>Porteros fijos:</b> portería a cero <b>+${GK_PTS.cs}</b> · encajar 2 o menos <b>+${GK_PTS.low}</b> · nota de portero <b>(media − 3) × 2</b> · ${GK_AWARD.e} ${GK_AWARD.n} <b>+${GK_AWARD.pts}</b> · ${GK_COLAD.e} ${GK_COLAD.n} <b>${GK_COLAD.pts}</b> (se puede votar si le meten ${COLAD_MIN} o más; solo se lo lleva si le vota la mitad del vestuario). Los premios de portería van aparte: un portero puede ganar El Muro <i>y</i> El Crack. </div>`;
+  h+=`<h2>Puntos fantasy</h2><div class="box small" style="line-height:1.8">Jugar <b>+${PTS.play}</b> · Ganar <b>+${PTS.win}</b> · Empatar <b>+${PTS.draw}</b> · Gol <b>+${PTS.goal}</b> ${astOn()?`· Asistencia <b>+${PTS.assist}</b> `:''}· 🙈 En propia <b>${PTS.og}</b> (cuenta para el rival) · 🎯 Objetivo cumplido <b>+1 / +2 / +4</b> · fallado <b>${OBJ_FAIL}</b> · ${AWARDS.map(A=>`${A.e} <b>${A.pts>0?'+':''}${A.pts}</b>`).join(' · ')} · Estrellas: <b>(media − 3) × 2</b> · 🟨 <b>${PTS.yellow}</b> · 🟥 <b>${PTS.red}</b><br>⚖️ <b>Partidos con muchos goles:</b> si se marcan más de ${GOAL_REF} entre los dos equipos, cada gol${astOn()?' y asistencia':''} vale proporcionalmente menos (en un 18-17, un gol vale un tercio). Así no compensa inflar el marcador.<br>🧤 <b>Porteros fijos:</b> portería a cero <b>+${GK_PTS.cs}</b> · encajar 2 o menos <b>+${GK_PTS.low}</b> · nota de portero <b>(media − 3) × 2</b> · ${GK_AWARD.e} ${GK_AWARD.n} <b>+${GK_AWARD.pts}</b> · ${GK_COLAD.e} ${GK_COLAD.n} <b>${GK_COLAD.pts}</b> (se puede votar si le meten ${COLAD_MIN} o más; solo se lo lleva si le vota la mitad del vestuario). Los premios de portería van aparte: un portero puede ganar El Muro <i>y</i> El Crack. </div>`;
   h+=`<h2>Tu carta</h2><div class="box small" style="line-height:1.6"><b>La media</b> es el número grande, como en el FIFA:<ul class="rules" style="margin-top:6px"><li><b>Ganar sube, perder baja.</b> Ganar a un equipo más fuerte sube más; perder contra uno más flojo baja más.</li><li><b>Cuenta cómo ganas:</b> un 5-2 es una victoria clara; un 18-17 cuenta como una victoria por la mínima y mueve poco.</li><li><b>Tu aportación:</b> si marcas bastante más que lo normal en ese partido, subes aunque pierdas. Se compara con el partido: 4 goles en un 3-2 valen mucho más que en un 18-17.</li><li>Las estrellas que te ponen tus compañeros (de 1 a 5) empujan hacia arriba o hacia abajo.</li><li>😴 <b>Inactividad:</b> cada ${IDLE_DAYS} días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en las que el grupo jugó, y no cuentan los días de baja (✚ parte médico) ni de vacaciones (🧳 ausencia con fechas).</li><li>Un pequeño extra por goles por partido, veces Crack y % de victorias; y resta ser Vaya día a menudo.</li><li>En tus primeros ${LV.NEW_MATCHES} partidos se mueve más rápido, hasta que encuentra tu sitio. A los ${LV.FULL} partidos tu media es 100% precisa.</li></ul>
   <b>Las 6 estadísticas</b> describen tu estilo y <b>no cambian la media</b>. Van de 40 a 95 y son <b>por partido</b>: no se inflan por jugar más. Con pocos partidos estás cerca de la media del grupo, y te vas separando según juegas.<ul class="rules" style="margin-top:6px"><li><b>CRK</b> · veces Crack por partido</li><li><b>GOL</b> · goles por partido, comparados con lo que se marca en cada partido (así futsal y fútbol 7 son comparables)</li><li><b>DAN</b> · veces Dandy por partido</li><li><b>VIC</b> · % de victorias (el empate cuenta medio)</li><li><b>DUR</b> · veces Duro por partido</li><li><b>FIA</b> · fiabilidad: baja con las tarjetas de los últimos ${FIA_DAYS} días</li></ul>
   🧤 <b>Porteros:</b> IMB (partidos encajando 2 o menos) · ENC (pocos goles encajados) · PAR (nota bajo palos) · VIC · MUR (veces Muro) · FIA.<br>
@@ -2643,7 +2702,7 @@ async function pushWho(){let T=[];try{T=await store.collection('tokens').get()}c
   const act=Object.values(S.players).filter(p=>p.status!=='pending'&&!p.guest).sort((a,b)=>a.name.localeCompare(b.name,'es'));
   const ok=[],old=[],no=[];act.forEach(p=>{const t=by[p.id];if(!t)no.push(p);else if(Date.now()-Math.max(...t.map(x=>+x.at||0))>30*864e5)old.push(p);else ok.push(p)});
   const dev=t=>/iPhone|iPad/.test(t.ua||'')?'iPhone':/Android/.test(t.ua||'')?'Android':'Ordenador';
-  const row=p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}${by[p.id]?`<br><span class="small muted" style="font-weight:500">${by[p.id].map(dev).join(' + ')} · ${esc(atTxt(Math.max(...by[p.id].map(x=>+x.at||0))))}</span>`:''}</span></div>`;
+  const row=p=>{const t=by[p.id],ok=t?Math.max(0,...t.map(x=>+x.okAt||0)):0;return `<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}${t?`<br><span class="small muted" style="font-weight:500">${t.map(dev).join(' + ')} · abrió la app ${esc(atTxt(Math.max(...t.map(x=>+x.at||0))))}${ok?` · último aviso entregado ${esc(atTxt(ok))}`:''}</span>`:''}</span></div>`};
   const msg=`🔔 Activad los avisos de la app de las pachangas, que si no os perdéis cuando sube alguien de la reserva, os retan o falta gente:\n\n📱 iPhone: abre ${APP_URL} en Safari → botón Compartir → "Añadir a pantalla de inicio". Abre la app desde ese icono → toca tu nombre arriba a la derecha → "🔕 Activar avisos en el móvil" → Permitir.\n🤖 Android: abre la app en Chrome → toca tu nombre arriba a la derecha → "🔕 Activar avisos en el móvil" → Permitir.`;
   modal(`${mh('🔔 Quién tiene avisos')}<p class="muted small">Según los móviles registrados. En iPhone solo funcionan si la app está en la pantalla de inicio y se abre desde ahí.</p>
     <h3>✅ Activos · ${ok.length}</h3>${ok.map(row).join('')||'<p class="small muted">Nadie</p>'}
@@ -2745,6 +2804,7 @@ function tourForm(id){const t=id?S.tours[id]:null;if(t&&!tourCan(t))return;let t
     <label>Premio en dinero (€, opcional)</label><input id="tp" type="number" step="0.5" inputmode="decimal" value="${t?.prize??''}">
     <p class="small" id="tcalc" style="margin-top:8px"></p>
     <h3>🤝 Patrocinador (opcional)</h3>
+    ${spList('torneos').length?`<label>De la lista</label><select id="spk"><option value="">— Elegir —</option>${spList('torneos').map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>`:''}
     <label>Nombre</label><input id="sn" value="${esc(t?.sponsor?.name||'')}" placeholder="Ej.: Bar Los Arcos">
     <label>Premio que pone</label><input id="sp" value="${esc(t?.sponsor?.prize||'')}" placeholder="Ej.: cena para el equipo campeón">
     <label>Logo</label><div class="row" style="gap:10px"><img id="slg" src="${esc(logo)}" style="width:54px;height:54px;border-radius:12px;object-fit:contain;background:#fff;${logo?'':'display:none'}"><label class="btn sm" style="margin:0">📷 Subir logo<input type="file" accept="image/*" id="slf" hidden></label>${logo?'<button class="btn sm ghost" id="slx">Quitar</button>':''}</div>
@@ -2755,6 +2815,7 @@ function tourForm(id){const t=id?S.tours[id]:null;if(t&&!tourCan(t))return;let t
     calc();['#tm','#tf','#tc','#tp'].forEach(x=>q(x).oninput=calc);
     md.querySelectorAll('#tty .opt').forEach(b=>b.onclick=()=>{ty=b.dataset.v;md.querySelectorAll('#tty .opt').forEach(x=>x.classList.toggle('on',x===b));q('#tdsc').textContent=TOUR_T[ty].d;q('#tn').placeholder=TOUR_T[ty].n;q('#tmi').value=TOUR_T[ty].mins;q('#tperw').style.display=ty==='americano'?'':'none'});
     q('#slf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logo=await shrinkImage(f,256);q('#slg').src=logo;q('#slg').style.display=''}catch(x){toast('No se pudo cargar la imagen')}};
+    if(q('#spk'))q('#spk').onchange=()=>{const x=sponAll().find(s=>s.id===q('#spk').value);if(!x)return;q('#sn').value=x.name;logo=x.logo||'';q('#slg').src=logo;q('#slg').style.display=logo?'':'none'};
     if(q('#slx'))q('#slx').onclick=()=>{logo='';q('#slg').style.display='none'};
     if(q('#del'))q('#del').onclick=()=>confirmBox('Borrar torneo','Se borra el torneo y los apuntados.','Borrar',async()=>{await store.doc('tours/'+id).delete();S.tourId=null;close()},true);
     q('#sv').onclick=async e=>{const date=q('#td').value,time=q('#th').value;if(!date||!time){toast('Pon día y hora');return}
@@ -2850,6 +2911,73 @@ async function tourAct(act,id,a){const t=S.tours?.[id];if(!t)return;const ref=st
     const ch=S0.champ??S0.rank[0].i;
     confirmBox('Terminar torneo',`Campeón: ${tName(t,ch)}. Sus jugadores se llevan el título ${TOUR_T[t.type].e} ${TOUR_T[t.type].n} en su palmarés.`,'🏁 Terminar',async()=>{await ref.update({done:true,live:false,champ:ch,endAt:Date.now()})});return}
   }catch(x){err(x)}}
+
+function hoyHead(){const d=new Date(),hr=d.getHours(),sal=hr<14?'Buenos días':hr<21?'Buenas tardes':'Buenas noches';
+  return `<div class="hoyh"><div class="small muted">${esc((x=>x[0].toUpperCase()+x.slice(1))(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})))}</div><h1>${sal}${me&&P(me)?`, ${esc(pname(me))}`:''}</h1></div>`}
+function hoyNext(up,st){if(!me)return'';const open=up.filter(m=>!isCanc(m));const mine=open.find(m=>signupsOf(m.id).some(x=>x.pid===me));const nx=mine||open[0];
+  let h=`<h2>${mine?'Tu próximo partido':'Próximo partido'}${open.length>1?`<span class="row"><button class="btn sm ghost" data-act="goTab" data-v="partidos">Ver ${open.length} ›</button></span>`:''}</h2>`;
+  if(!nx)return h+`<div class="empty"><div class="big">🥅</div>No hay pachangas convocadas.<br><button class="btn pri sm" style="margin-top:10px" data-act="goTab" data-v="partidos">＋ Convocar</button></div>`;
+  return h+matchCard(nx,st,true)}
+/* ============ 🤝 PATROCINADORES ============
+   Ocultos hasta activarlos en Panel → Interruptores (config/app.spon). Mientras, solo los ven los admins (para probar) y no cuentan visitas.
+   Se guardan en config/sponsors.list. Huecos: premios (premios del partido, jugador del mes, campeón de temporada), abrir (anuncio al abrir,
+   como mucho una vez cada 3 días por persona), torneos (se eligen en el torneo) y pie (abajo del todo, todos los activos).
+   Visitas: personas distintas al día (sponViews/{patrocinador}_{día}_{jugador}); toques: sponClicks. */
+const SP_SLOTS={premios:{e:'🏆',n:'Premios',d:'Premios del partido, jugador del mes y campeón de temporada: "presentado por…"'},abrir:{e:'📣',n:'Anuncio al abrir',d:'Ventana al abrir la app, como mucho una vez cada 3 días por persona'},torneos:{e:'👑',n:'Torneos',d:'Se puede elegir como patrocinador de un torneo'},pie:{e:'⬇️',n:'Pie de página',d:'Abajo del todo, con todos los patrocinadores'}};
+const sponOn=()=>!!S.config?.app?.spon;
+const sponAll=()=>(S.config?.sponsors?.list||[]).filter(x=>x&&x.id&&x.name);
+const sponLive=x=>{const d=ymd(new Date());return x.on!==false&&(!x.from||x.from<=d)&&(!x.to||x.to>=d)};
+const spList=slot=>(sponOn()||isAdmin())?sponAll().filter(x=>sponLive(x)&&(x.slots||[]).includes(slot)):[];
+const spPick=(slot,salt='')=>{const L=spList(slot);if(!L.length)return null;let h=0;for(const c of ymd(new Date())+salt)h=(h*31+c.charCodeAt(0))>>>0;return L[h%L.length]};
+function sponSeen(x,slot){if(!x||!sponOn()||!me||!P(me)||isAdmin()||store?.mode==='demo'&&false)return;const day=ymd(new Date()),k=`f07sv_${x.id}_${day}`;
+  try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
+  store.doc(`sponViews/${x.id}_${day}_${me}`).set({sid:x.id,day,pid:me,slot,at:Date.now()}).catch(()=>{})}
+const spLogo=(x,cls='')=>x.logo?`<img class="splogo ${cls}" src="${esc(x.logo)}" alt="${esc(x.name)}">`:`<span class="splogo txt ${cls}">${esc(x.name.slice(0,2).toUpperCase())}</span>`;
+function sponBy(slot,salt){const x=spPick(slot,salt);if(!x)return'';sponSeen(x,slot);
+  return `<button class="spby" data-act="sponGo" data-id="${esc(x.id)}" data-s="${slot}">presentado por ${spLogo(x)}<b>${esc(x.name)}</b>${!sponOn()?' <span class="small muted">(oculto)</span>':''}</button>`}
+function sponFooter(){const L=spList('pie');if(!L.length)return'';L.forEach(x=>sponSeen(x,'pie'));
+  return `<div class="spfoot"><div class="small muted">🤝 Patrocinadores de la comunidad${!sponOn()?' · oculto para el grupo':''}</div><div class="spl">${L.map(x=>`<button data-act="sponGo" data-id="${esc(x.id)}" data-s="pie">${spLogo(x,'big')}<span>${esc(x.name)}</span></button>`).join('')}</div></div>`}
+function maybeSponAd(){if(S.sponAdShown||!sponOn()||!me||!P(me)||needsGate()||$('#modalRoot').innerHTML||S.promoShown&&promoLive())return;
+  const L=spList('abrir');if(!L.length)return;S.sponAdShown=true;let last=0;try{last=+localStorage.getItem('f07spad')||0}catch(e){}
+  if(Date.now()-last<3*864e5)return;const x=spPick('abrir','ad');
+  setTimeout(()=>{if($('#modalRoot').innerHTML)return;try{localStorage.setItem('f07spad',String(Date.now()))}catch(e){}sponSeen(x,'abrir');
+    modal(`<div class="spad">${spLogo(x,'huge')}<div class="small muted" style="margin-top:10px">PATROCINADOR</div><h2 style="margin:4px 0 8px">${esc(x.name)}</h2>${x.msg?`<p>${esc(x.msg)}</p>`:''}
+      ${x.url?`<button class="btn pri full" style="margin-top:14px" data-act="sponGo" data-id="${esc(x.id)}" data-s="abrir">Ver más</button>`:''}<button class="btn full ghost" style="margin-top:8px" id="spx">Cerrar</button></div>`,md=>{md.querySelector('#spx').onclick=close})},900)}
+async function sponGo(id,slot){const x=sponAll().find(s=>s.id===id);if(!x)return;
+  if(sponOn()&&me&&!isAdmin())store.doc(`sponClicks/${Date.now().toString(36)}_${me}`).set({sid:id,pid:me,slot:slot||'',at:Date.now()}).catch(()=>{});
+  if(x.url)window.open(x.url,'_blank','noopener');else toast(x.name)}
+async function sponSave(list){await store.doc('config/sponsors').set({list,at:Date.now()})}
+function sponForm(id){if(!isAdmin())return;const L=sponAll(),x=L.find(s=>s.id===id)||{slots:['premios','pie'],on:true};let logo=x.logo||'';
+  modal(`${mh(id?'Editar patrocinador':'🤝 Nuevo patrocinador')}
+    <label>Nombre</label><input id="sn" value="${esc(x.name||'')}" placeholder="Ej.: Bar Los Arcos">
+    <label>Logo</label><div class="row" style="gap:10px"><img id="slg" src="${esc(logo)}" style="width:54px;height:54px;border-radius:12px;object-fit:contain;background:#fff;${logo?'':'display:none'}"><label class="btn sm" style="margin:0">📷 Subir logo<input type="file" accept="image/*" id="slf" hidden></label></div>
+    <label>Enlace (web, Instagram, Google Maps…)</label><input id="su" value="${esc(x.url||'')}" placeholder="https://">
+    <label>Mensaje para el anuncio al abrir</label><textarea id="sm" rows="2" maxlength="160" placeholder="Ej.: 2x1 en cañas después del partido enseñando la app">${esc(x.msg||'')}</textarea>
+    <label>Dónde sale</label><div class="spslots">${Object.entries(SP_SLOTS).map(([k,o])=>`<button class="opt ${(x.slots||[]).includes(k)?'on':''}" data-k="${k}"><b>${o.e} ${o.n}</b><span>${o.d}</span></button>`).join('')}</div>
+    <div class="row" style="gap:8px"><div class="sp"><label>Desde</label><input id="sf" type="date" value="${esc(x.from||'')}"></div><div class="sp"><label>Hasta</label><input id="st" type="date" value="${esc(x.to||'')}"></div></div>
+    <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="son" ${x.on!==false?'checked':''} style="width:auto"> Activo</label>
+    <button class="btn pri full" id="sv" style="margin-top:16px">Guardar</button>${id?'<button class="btn full ghost" id="del" style="margin-top:8px;color:var(--red2)">Borrar patrocinador</button>':''}`,
+  md=>{const q=s=>md.querySelector(s);md.querySelectorAll('.spslots .opt').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+    q('#slf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logo=await shrinkImage(f,256);q('#slg').src=logo;q('#slg').style.display=''}catch(x){toast('No se pudo cargar la imagen')}};
+    if(q('#del'))q('#del').onclick=()=>confirmBox('Borrar patrocinador','Se quita de todos los huecos. Las visitas ya contadas se quedan.','Borrar',async()=>{await sponSave(L.filter(s=>s.id!==id));close()},true);
+    q('#sv').onclick=async e=>{const name=q('#sn').value.trim();if(!name){toast('Pon el nombre');return}let url=q('#su').value.trim();if(url&&!/^https?:\/\//.test(url))url='https://'+url;
+      const nx={id:id||('s'+Date.now().toString(36)),name,logo,url,msg:q('#sm').value.trim(),slots:[...md.querySelectorAll('.spslots .opt.on')].map(b=>b.dataset.k),from:q('#sf').value||'',to:q('#st').value||'',on:q('#son').checked};
+      e.target.disabled=true;try{await sponSave(id?L.map(s=>s.id===id?nx:s):[...L,nx]);close();toast('🤝 Guardado')}catch(x){e.target.disabled=false;err(x)}}})}
+async function sponStats(){let V=[],C=[];try{[V,C]=await Promise.all([store.collection('sponViews').get(),store.collection('sponClicks').get()])}catch(e){toast('No se pudo leer: '+(e.message||e));return}
+  const since=Date.now()-30*864e5;const L=sponAll();
+  const rows=L.map(x=>{const v=V.filter(r=>r.sid===x.id),v30=v.filter(r=>+r.at>=since),c=C.filter(r=>r.sid===x.id),c30=c.filter(r=>+r.at>=since);
+    return{x,v30:v30.length,ppl:new Set(v30.map(r=>r.pid)).size,c30:c30.length,vt:v.length,ct:c.length}});
+  const txt=r=>`🤝 ${r.x.name} · últimos 30 días en la app de pachangas de Jerez:\n👀 ${r.v30} visitas (${r.ppl} personas distintas)\n👆 ${r.c30} toques en tu logo o enlace\nDesde el principio: ${r.vt} visitas y ${r.ct} toques.`;
+  modal(`${mh('📊 Números de patrocinadores')}<p class="muted small">Últimos 30 días. "Visitas" = personas distintas que lo vieron cada día (ver la app 10 veces el mismo día cuenta 1). No cuentan los admins.</p>
+    ${rows.map((r,i)=>`<div class="box" style="margin-top:10px"><div class="row" style="gap:10px">${spLogo(r.x)}<b class="sp">${esc(r.x.name)}</b></div>
+      <div class="spst"><div><b>${r.v30}</b><span>visitas</span></div><div><b>${r.ppl}</b><span>personas</span></div><div><b>${r.c30}</b><span>toques</span></div></div>
+      <button class="btn sm full" data-i="${i}">📋 Copiar resumen para enviárselo</button></div>`).join('')||'<p class="small muted">Aún no hay patrocinadores.</p>'}`,
+  md=>md.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(txt(rows[+b.dataset.i]));toast('Copiado 📋')}catch(e){prompt('Copia:',txt(rows[+b.dataset.i]))}}))}
+function sponAdminBox(){if(!isAdmin())return'';const L=sponAll();
+  return `<div class="box" style="margin-bottom:10px"><b>🤝 Patrocinadores</b> <span class="small muted">· ${sponOn()?'visibles para todos':'ocultos: solo los veis los admins'}</span>
+    <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="sponNew">＋ Nuevo</button><button class="btn sm" data-act="sponStats">📊 Números</button></div>
+    ${L.map(x=>`<button class="sprow" data-act="sponEdit" data-id="${esc(x.id)}">${spLogo(x)}<span class="sp"><b>${esc(x.name)}</b><br><span class="small muted">${(x.slots||[]).map(k=>SP_SLOTS[k]?.e).join(' ')||'sin huecos'} · ${sponLive(x)?'activo':'inactivo'}${x.to?` · hasta ${esc(x.to)}`:''}</span></span><span class="muted">›</span></button>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguno todavía.</p>'}
+    <button class="btn sm ${sponOn()?'':'pri'}" style="margin-top:8px" data-act="sponToggle">${sponOn()?'🙈 Ocultar al grupo':'📣 Activar para el grupo'}</button></div>`}
 
 function colorForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;let c={A:TM(m).A.c,B:TM(m).B.c},mode=m.colorsManual?'hand':'vote',av=new Set(m.colorAvail||[]);
   const row=k=>`<label>Equipo ${k==='A'?'1':'2'}</label><div class="colpk" data-k="${k}">${Object.entries(KITC).map(([v,K])=>`<button class="${c[k]===v?'on':''}" data-v="${v}" title="${K.n}"><i style="background:${K.bg}"></i><span>${K.n}</span></button>`).join('')}</div>`;
@@ -3013,6 +3141,7 @@ function resultForm(mid){
       // Solo se guardan como corrección los números distintos de lo que declaró cada jugador.
       const g={},a={},o={},k={};[...A,...B].forEach(p=>{const s=myStat(mid,p)||{};if((goals[p]||0)!==(+s.g||0))g[p]=goals[p]||0;if((ast[p]||0)!==(+s.a||0))a[p]=ast[p]||0;if((ogs[p]||0)!==(+s.og||0))o[p]=ogs[p]||0;if(kit[p])k[p]=true});
       try{
+        if(m.rec&&!Array.isArray(m.recSubs))await store.doc('matches/'+mid).update({recSubs:[...A,...B].filter(vidSub)});
         await store.doc('matches/'+mid).update({teamA:A,teamB:B,scoreA:Math.max(0,+md.querySelector('#sa').value||0),scoreB:Math.max(0,+md.querySelector('#sb').value||0),goals:g,assists:a,ogs:o,kit:k,noShow:[...ns],status:'played',playedAt:m.playedAt||Date.now()});
         // Tarjeta roja por no presentarse (y se quita si se desmarca).
         for(const p of ns)if(!prevNS.has(p)&&P(p)){const pl=P(p);await store.doc('players/'+p).update({red:(pl.red||0)+1,cardLog:[...(pl.cardLog||[]),{type:'red',mid,reason:'noshow',at:Date.now()}]})}
@@ -3117,9 +3246,9 @@ function payForm(mid){
   const m=S.matches[mid];const att=attendees(m);
   // Cada toque cambia: Debe → 📲 Bizum → 💵 Efectivo → Debe ("true" de antes = Bizum)
   const how=v=>v==='cash'?'cash':v?'bizum':null;
-  const draw=md=>{const paid=m.paid||{};const n=att.filter(p=>paid[p]).length;const nc=att.filter(p=>how(paid[p])==='cash').length;
-    md.querySelector('#sum').innerHTML=`<b style="font-family:Anton;font-size:26px">${n}/${att.length}</b> <span class="muted">han pagado · ${(n*(+m.price||0)).toFixed(2).replace('.00','')}€ de ${(att.length*(+m.price||0)).toFixed(2).replace('.00','')}€</span>${n?`<div class="small muted" style="margin-top:2px">📲 ${n-nc} por Bizum · 💵 ${nc} en efectivo</div>`:''}`;
-    md.querySelector('#pl').innerHTML=att.map(p=>{const w=how(paid[p]);return `<div class="pay"><span class="av">${face(p)}</span><span class="nm">${esc(pname(p))}${p===me?' (tú)':''}</span><button class="tog ${w?'on':''} ${w==='cash'?'cash':''}" data-p="${esc(p)}">${w==='cash'?'💵 Efectivo':w?'📲 Bizum':'Debe'}</button></div>`}).join('');
+  const draw=md=>{const paid=m.paid||{};const n=att.filter(p=>paid[p]).length;const nc=att.filter(p=>how(paid[p])==='cash').length;const tot=att.reduce((t,p)=>t+priceFor(m,p),0),got=att.filter(p=>paid[p]).reduce((t,p)=>t+priceFor(m,p),0);
+    md.querySelector('#sum').innerHTML=`<b style="font-family:Anton;font-size:26px">${n}/${att.length}</b> <span class="muted">han pagado · ${eur2(got)} de ${eur2(tot)}</span>${n?`<div class="small muted" style="margin-top:2px">📲 ${n-nc} por Bizum · 💵 ${nc} en efectivo</div>`:''}`;
+    md.querySelector('#pl').innerHTML=att.map(p=>{const w=how(paid[p]);return `<div class="pay"><span class="av">${face(p)}</span><span class="nm">${esc(pname(p))}${p===me?' (tú)':''}<br><span class="small muted" style="font-weight:500">${eur2(priceFor(m,p))}${recSubsOf(m).includes(p)?' · 📹 incluye vídeo':''}</span></span><button class="tog ${w?'on':''} ${w==='cash'?'cash':''}" data-p="${esc(p)}">${w==='cash'?'💵 Efectivo':w?'📲 Bizum':'Debe'}</button></div>`}).join('');
     md.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const np={...(S.matches[mid].paid||{})};const w=how(np[b.dataset.p]);
       if(!w)np[b.dataset.p]=true;else if(w==='bizum')np[b.dataset.p]='cash';else delete np[b.dataset.p];m.paid=np;draw(md);try{await store.doc('matches/'+mid).update({paid:np})}catch(e){err(e)}});
   };
@@ -3134,10 +3263,11 @@ function profile(id){
   const st=computeStats();const s=st[id],p=P(id);if(!p)return;
   modal(`${mh(esc(p.name))}${futCard(id,st,true)}
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">
-      ${[['Media',s.ovr],['Puntos',s.pts],['PJ',s.pj],['V-E-D',`${s.v}-${s.e}-${s.d}`],['Goles',s.g],...(astOn()?[['Asist',s.a]]:[]),...(s.objN?[['🎯 Objetivos',`${s.objOk}/${s.objN}`]]:[]),...Object.entries(tourTitles(id)).map(([k,v])=>[`${TOUR_T[k]?.e||'🏆'} ${k==='rey'?'Rey de pista':'Campeón '+(TOUR_T[k]?.n||'torneo').toLowerCase()}`,`×${v}`]),...(s.idle?[['😴 Inactividad',`−${s.idle}`]]:[]),...AWARDS.map(A=>[A.e,s.aw[A.k]]),...(s.gkPJ?[['🧤 Bajo palos',s.gkPJ],['Encajados/p.',(s.conc/s.gkPJ).toFixed(1)],['A cero',s.cs],['Nota portero',s.gkAvg!=null?s.gkAvg.toFixed(1):'—'],[GK_AWARD.e+' Muro',s.aw.muro]]:[])].map(([k,v])=>`<div class="fact" style="padding:8px 4px"><b style="font-size:18px">${v}</b><span>${k}</span></div>`).join('')}
+      ${[['Media',s.ovr],['Puntos',s.pts],['PJ',s.pj],['V-E-D',`${s.v}-${s.e}-${s.d}`],['Goles',s.g],...(astOn()?[['Asist',s.a]]:[]),...(s.objN?[['🎯 Objetivos',`${s.objOk}/${s.objN}`]]:[]),...(champSeasons(id).length?[['🏆 Campeón',champSeasons(id).map(splitLabel).join(' · ')]]:[]),...Object.entries(tourTitles(id)).map(([k,v])=>[`${TOUR_T[k]?.e||'🏆'} ${k==='rey'?'Rey de pista':'Campeón '+(TOUR_T[k]?.n||'torneo').toLowerCase()}`,`×${v}`]),...(s.idle?[['😴 Inactividad',`−${s.idle}`]]:[]),...AWARDS.map(A=>[A.e,s.aw[A.k]]),...(s.gkPJ?[['🧤 Bajo palos',s.gkPJ],['Encajados/p.',(s.conc/s.gkPJ).toFixed(1)],['A cero',s.cs],['Nota portero',s.gkAvg!=null?s.gkAvg.toFixed(1):'—'],[GK_AWARD.e+' Muro',s.aw.muro]]:[])].map(([k,v])=>`<div class="fact" style="padding:8px 4px"><b style="font-size:18px">${v}</b><span>${k}</span></div>`).join('')}
     </div>
     <p class="small muted" style="margin-top:12px">Precisión de la media <b style="color:var(--txt)">${s.rel}%</b> · empezó en ${lvOvr(s.lv0)} · ahora ${s.ovr}</p>
     <p class="small muted" style="margin-top:4px">${flagHTML(natOf(id))} ${esc(natName(natOf(id)))} · ${esc(POS[p.pos]||'Sin posición')} · Tarjetas: ${s.y?`🟨×${s.y} `:''}${s.r?`🟥×${s.r}`:''}${!s.y&&!s.r?'limpio 😇':''}${p.admin?' · <span class="pill red">Admin</span>':''}</p>${titlesOf(id).length?`<p class="small" style="margin-top:4px">${titlesOf(id).map(k=>`<span class="pill red" style="margin:2px 4px 0 0">${k.e} ${esc(k.n)}</span>`).join('')}</p>`:''}${(s.byC?.futsal&&s.byC?.futbol)?`<p class="small muted" style="margin-top:4px">${[['🏟️ Futsal',s.byC.futsal],['⚽ Fútbol',s.byC.futbol]].map(([t,x])=>`${t}: <b style="color:var(--txt)">${x.pj}</b> PJ · ${Math.round(x.v/x.pj*100)}% vic. · ${(x.pts/x.pj).toFixed(1)} pts/p`).join('<br>')}</p>`:''}
+    ${id===me&&vidOn()?`<button class="banner" style="width:100%;text-align:left;margin-top:12px;${p.vid?'border-color:#4ade80;background:rgba(74,222,128,.08)':''}" data-act="vidT"><span class="e">📹</span><span class="sp"><b>Vídeos de los partidos: ${p.vid?'suscrito ✅':'no suscrito'}</b><br><span class="small">${p.vid?`Pagas ${eur2(VID_FEE)} más en cada partido que se graba y ves el vídeo. Toca para darte de baja.`:`Por ${eur2(VID_FEE)} más en cada partido grabado, tienes el vídeo. Toca para suscribirte.`}</span></span></button>`:''}
     ${(()=>{const ij=injOf(id);const mine=id===me;let x='';
       if(ij){const d=Math.floor((Date.now()-(ij.at||Date.now()))/864e5);x+=`<div class="banner" style="margin-top:12px;border-color:#e10600;background:rgba(225,6,0,.12)"><span class="e" style="color:#e10600;font-weight:900">✚</span><span class="sp"><b>${esc(ij.e||'🚑')} ${esc(ij.label)}</b><br><span class="small">${d<1?'Desde hoy':d===1?'Desde ayer':`Desde hace ${d} días`}${ij.note?` · Vuelve: ${esc(ij.note)}`:''}</span></span></div>`}
       if(bannedFor(id))x+=`<div class="banner" style="margin-top:12px;border-color:#e10600;background:rgba(225,6,0,.16)"><span class="e">🟥</span><span class="sp"><b>Sancionado</b><br><span class="small">Una semana sin poder apuntarse por roja · hasta el ${esc(fmtBan(id))}</span></span></div>`;
@@ -3282,6 +3412,23 @@ const seasonOfDate=d=>d.getMonth()+1>=SEASON_START?d.getFullYear():d.getFullYear
 const seasonOf=m=>seasonOfDate(mdt(m));
 const seasonLabel=y=>`${String(y).slice(2)}/${String(y+1).slice(2)}`;
 const seasonRange=y=>[new Date(y,SEASON_START-1,1).getTime(),new Date(y+1,SEASON_START-1,1).getTime()];
+// 🏆 La temporada se divide en 4 (una por estación). Cada una tiene su campeón: más PUNTOS POR PARTIDO, con un mínimo de partidos
+// (30% de los que ha jugado el grupo en esa estación, al menos 3). Lleva carta especial toda la estación siguiente y su insignia para siempre.
+// La media nunca se reinicia. Clave de estación = año de temporada × 4 + (0 otoño · 1 invierno · 2 primavera · 3 verano).
+const SEASON_MIN_PCT=.3,SPLITS=[{n:'Otoño',e:'🍂',m:9},{n:'Invierno',e:'❄️',m:12},{n:'Primavera',e:'🌸',m:3},{n:'Verano',e:'☀️',m:6}];
+const splitOfDate=d=>{const y=seasonOfDate(d),mo=d.getMonth()+1;const i=mo>=9&&mo<=11?0:(mo===12||mo<=2)?1:mo<=5?2:3;return y*4+i};
+const splitOf=m=>splitOfDate(mdt(m));
+const splitLabel=k=>{const y=Math.floor(k/4),i=k%4,yy=n=>String(n).slice(2);return `${SPLITS[i].n} ${i===0?yy(y):i===1?`${yy(y)}/${yy(y+1)}`:yy(y+1)}`};
+const splitRange=k=>{const y=Math.floor(k/4),i=k%4;const st=(yy,i)=>i===0?new Date(yy,8,1):i===1?new Date(yy,11,1):i===2?new Date(yy+1,2,1):new Date(yy+1,5,1);return[+st(y,i),+(i<3?st(y,i+1):st(y+1,0))]};
+function seasonTable(k,ff=()=>true){const[t0,t1]=splitRange(k);const st=computeStats(m=>splitOf(m)===k&&ff(m));
+  for(const id in st){const log=(P(id)?.cardLog||[]).filter(c=>c.at>=t0&&c.at<t1);st[id].y=log.filter(c=>c.type!=='red').length;st[id].r=log.filter(c=>c.type==='red').length;st[id].pts+=st[id].y*PTS.yellow+st[id].r*PTS.red}
+  const N=Object.values(S.matches).filter(m=>m.status==='played'&&splitOf(m)===k&&ff(m)).length,min=Math.max(3,Math.round(N*SEASON_MIN_PCT));
+  const rows=Object.keys(S.players).filter(id=>st[id]&&(st[id].pj>0||st[id].y||st[id].r)).map(id=>({id,...st[id],ppm:st[id].pj?st[id].pts/st[id].pj:0,q:st[id].pj>=min}))
+    .sort((a,b)=>(b.q-a.q)||b.ppm-a.ppm||b.pts-a.pts);
+  return{rows,min,N,st}}
+function seasonChamp(k){return memo('schamp'+k,()=>{if(k>=splitOfDate(new Date()))return null;const r=seasonTable(k).rows.find(x=>x.q);return r?r.id:null})}
+function champSeasons(id){return memo('csea',()=>{const o={};const ks=new Set(Object.values(S.matches).filter(m=>m.status==='played').map(splitOf));ks.forEach(k=>{const c=seasonChamp(k);if(c)(o[c]=o[c]||[]).push(k)});return o})[id]||[]}
+const isReigning=id=>seasonChamp(splitOfDate(new Date())-1)===id;
 
 /* ============ RACHAS, LOGROS, QUÍMICA ============ */
 function enrich(st){
@@ -4560,8 +4707,11 @@ function adminSection(){
     <div class="box" style="margin-bottom:10px"><b>🙋 Solicitudes para entrar · ${pend.length}</b>
     ${pend.map(p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}<br><span class="small muted" style="font-weight:500">${esc(POS[p.pos]||'')}</span></span><button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar</button><button class="tog" data-act="reject" data-id="${esc(p.id)}">✕</button></div>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguna pendiente. Para meter a alguien directamente: Jugadores → "Fichar e invitar".</p>'}</div>
     ${tourCards(true)}
+    ${sponAdminBox()}
+    ${vidOn()?(()=>{const c=camStats(),pc=Math.min(100,Math.round(c.got/c.cost*100));return `<div class="box" style="margin-bottom:10px"><div class="row"><b class="sp">📹 Cámara · amortizada ${pc}%</b><button class="btn sm" data-act="camCost">✏️ ${eur2(c.cost)}</button></div>
+      <div class="cambar"><i style="width:${pc}%"></i></div><div class="small muted">Cobrado <b style="color:var(--txt)">${eur2(c.got)}</b> de ${eur2(c.cost)}${c.owed?` · pendiente de pagar ${eur2(c.owed)}`:''} · ${c.n} ${c.n===1?'partido grabado':'partidos grabados'} · ${c.subs} ${c.subs===1?'suscrito':'suscritos'}${c.got<c.cost&&c.subs?` · al ritmo de ${c.subs} suscritos, faltan unos ${Math.ceil((c.cost-c.got)/(c.subs*VID_FEE))} partidos grabados`:''}</div></div>`})():''}
     <div class="box" style="margin-bottom:10px"><b>✏️ Contenido de la app</b><div class="small muted" style="margin-top:2px">Cámbialo aquí y se actualiza para todos al momento, sin tocar el HTML.</div>
-      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
+      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="bcast">📣 Aviso al grupo</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
     <div class="box" style="margin-bottom:10px"><div class="row"><span class="sp"><b>💾 Copia de seguridad</b><br><span class="small muted">${S.config.app?.lastBackup?`Última: ${new Date(S.config.app.lastBackup).toLocaleDateString('es-ES')}${(Date.now()-S.config.app.lastBackup)>30*864e5?' · ⚠️ hace más de un mes':''}`:'Nunca se ha hecho'}</span></span><button class="btn sm wht" data-act="backup">Descargar</button></div></div>
     <div class="box" style="margin-bottom:10px"><b>🔁 Partidos fijos</b>
     ${recRules().map((r,i)=>{const occ=nextOcc(r),oa=openAt(r,occ);return `<button class="pay" style="width:100%;text-align:left" data-act="recEdit" data-i="${i}"><span class="sp"><b>${WD[r.wd]}s ${esc(r.time)}</b> · ${esc(r.venue)}<br><span class="small muted" style="font-weight:500">${r.active?`Se abre el ${DIA[r.openWd]} a las ${esc(r.openTime)} · próximo ${occ.getDate()}/${occ.getMonth()+1}`:'Pausado'}</span></span><span class="muted">›</span></button>`}).join('')||'<p class="small muted" style="margin-top:6px">Ninguno todavía.</p>'}
@@ -4570,6 +4720,7 @@ function adminSection(){
     ${(()=>{const pr=promoCfg();const st=!pr?.on?'Apagado':promoLive()?'<b style="color:#4ade80">Saliendo ahora</b>':`Programado · sale ${+pr.days||30} días antes`;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>📣 Anuncio al abrir la app</b><br><span class="small muted">${pr?.title?esc(pr.title)+' · ':''}${st}</span></span><button class="btn sm wht" data-act="promoEdit">Editar</button></div>`})()}
     ${(()=>{const v=S.config?.app?.vice;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>🌴 Modo Vice</b><br><span class="small muted">Colores neón por el GTA 6. ${v===undefined||v===null?'Automático: del 19 al 30 de noviembre':v?'Forzado: encendido':'Forzado: apagado'}</span></span><button class="tog ${viceOn()?'on':''}" data-act="viceToggle">${viceOn()?'Activado':'Apagado'}</button></div>`})()}
     ${row('🎬','Tu temporada','El resumen tipo Spotify de cada jugador (botón en su carta y en la temporada).',wrapOn(),'wrapToggle')}
+    ${row('📹','Vídeos (suscripción)',`Grabar partidos: ${eur2(VID_FEE)} más por partido grabado a los suscritos, enlace al vídeo y amortización de la cámara.`,vidOn(),'videoToggle')}
     ${row('🏆','Gala de la temporada','Premios de la temporada y votación del Balón de Oro y el de Plomo.',galaOn(),'galaToggle')}
     ${row('🎯','Asistencias',`Que cada uno apunte también sus asistencias (suman +${PTS.assist} y tienen ranking).`,astOn(),'astToggle')}
     ${row('👕','Equipación oficial','Diseño de las camisetas, pedido conjunto, dorsales y +1 por venir equipado.',kitOn(),'kitToggle')}
@@ -4692,6 +4843,17 @@ document.addEventListener('click',e=>{
     case'teamEdit':teamEditor(id);break;
     case'draftStart':draftForm(id);break;
     case'objPick':objPick(id);break;
+    case'sponGo':sponGo(id,a.dataset.s);break;
+    case'sponNew':sponForm(null);break;
+    case'sponEdit':sponForm(id);break;
+    case'sponStats':sponStats();break;
+    case'sponToggle':confirmBox(sponOn()?'Ocultar patrocinadores':'Activar patrocinadores',sponOn()?'Dejan de verse para el grupo (vosotros los seguís viendo).':'Todo el grupo verá los patrocinadores en sus huecos y empezarán a contar las visitas.',sponOn()?'Ocultar':'📣 Activar',()=>store.doc('config/app').set({...(S.config.app||{}),spon:!sponOn()}));break;
+    case'goTab':goTab(a.dataset.v);scrollTo(0,0);break;
+    case'videoToggle':store.doc('config/app').set({...(S.config.app||{}),video:!vidOn()}).then(()=>toast(vidOn()?'📹 Vídeos activados':'Vídeos ocultos')).catch(err);break;
+    case'vidT':{const on=!P(me)?.vid;confirmBox(on?'📹 Suscribirme a los vídeos':'Darme de baja',on?`Pagarás ${eur2(VID_FEE)} más en cada partido que se grabe y tendrás el enlace del vídeo. Puedes darte de baja cuando quieras (los partidos ya jugados no cambian).`:'Dejarás de pagar el extra y de ver los vídeos de los próximos partidos grabados.',on?'Suscribirme':'Darme de baja',async()=>{await store.doc('players/'+me).update({vid:on,vidAt:Date.now()});close();toast(on?'📹 ¡Suscrito!':'Baja hecha')});break}
+    case'recT':{const m=S.matches[id];if(!m||!canManage(m))break;const was=m.rec;store.doc('matches/'+id).update({rec:!was,...(was?{recSubs:null}:{})}).then(()=>toast(was?'Ya no se graba':'📹 Este partido se graba')).catch(err);break}
+    case'recLink':{const m=S.matches[id];if(!m||!canManage(m))break;const u=prompt('Enlace del vídeo (YouTube, Drive…). Déjalo vacío para quitarlo:',m.video||'');if(u===null)break;const v=u.trim();if(v&&!/^https?:\/\//.test(v)){toast('Pon un enlace que empiece por https://');break}store.doc('matches/'+id).update({video:v||null}).then(()=>toast(v?'🔗 Enlace guardado':'Enlace quitado')).catch(err);break}
+    case'camCost':{const v=prompt('¿Cuánto costó la cámara con el trípode (€)?',String(+S.config?.app?.camCost||430));if(v===null)break;const n=+String(v).replace(',','.');if(!(n>0)){toast('Pon un número');break}store.doc('config/app').set({...(S.config.app||{}),camCost:n}).catch(err);break}
     case'tourNew':tourForm(null);break;
     case'tourEdit':tourForm(id);break;
     case'tourOpen':S.tourId=id;scrollTo(0,0);render();break;
@@ -4701,6 +4863,10 @@ document.addEventListener('click',e=>{
     case'tourJoin':case'tourStart':case'tourGoal':case'tourClock':case'tourEnd':case'tourUndo':case'tourPaid':case'tourFinish':tourAct(act,id,a);break;
     case'toursToggle':confirmBox(S.config?.app?.tours?'Ocultar torneos':'Activar torneos',S.config?.app?.tours?'Los torneos dejan de verse para el grupo (los admins siguen viéndolos).':'Todo el grupo verá los torneos en Partidos y podrá apuntarse.',S.config?.app?.tours?'Ocultar':'🏆 Activar',async()=>{await store.doc('config/app').set({...(S.config.app||{}),tours:!S.config?.app?.tours})});break;
     case'pushWho':pushWho();break;
+    case'bcast':if(!isAdmin())break;modal(`${mh('📣 Aviso al grupo')}<p class="muted small">Llega como notificación a todos los que tienen los avisos activados. Úsalo con cabeza: si se abusa, la gente los silencia.</p>
+      <label>Título</label><input id="bt" maxlength="60" placeholder="Ej.: ⚠️ Cambio de pista"><label>Mensaje</label><textarea id="bb" rows="3" maxlength="180" placeholder="Ej.: El sábado jugamos en el Altillo, no en Chapín"></textarea>
+      <button class="btn pri full" id="sv" style="margin-top:14px">📣 Enviar a todos</button>`,md=>{md.querySelector('#sv').onclick=async e=>{const t=md.querySelector('#bt').value.trim(),b=md.querySelector('#bb').value.trim();if(!t){toast('Pon un título');return}
+        e.target.disabled=true;try{await store.doc('broadcasts/'+Date.now().toString(36)).set({title:t,body:b,by:me,at:Date.now()});close();toast('📣 Enviado')}catch(x){e.target.disabled=false;err(x)}}});break;
     case'snowT':try{localStorage.setItem('f07snow',snowOn()?'0':'1')}catch(x){}applyTheme();document.querySelector('#main')._h=null;render();break;
     case'colors':colorForm(id);break;
     case'colVote':colVote(id,a.dataset.c);break;
@@ -4742,6 +4908,7 @@ document.addEventListener('click',e=>{
     case'newPlayer':if(isAdmin())playerForm(null,false);break;
     case'share':shareImage(a.dataset.kind,id);break;
     case'season':S.season+= +a.dataset.d;render();break;
+    case'split':S.split=Math.min(splitOfDate(new Date()),(S.split??splitOfDate(new Date()))+ +a.dataset.d);render();break;
     case'galaVote':galaVoteForm();break;
     case'galaReveal':confirmBox('Revelar ganadores','Todo el grupo verá los resultados del Balón de Oro y el Balón de Plomo. No se puede deshacer.','🎉 Revelar',async()=>{await store.doc('config/gala_'+S.season).set({revealed:true,at:Date.now(),by:me})});break;
     case'kitOrder':kitForm();break;
