@@ -210,9 +210,8 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 .promo .cd{background:var(--red);color:#fff;border-radius:12px;padding:6px 10px;text-align:center;line-height:1}
 .promo .cd b{display:block;font-size:22px}.promo .cd span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
 .promo .tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;letter-spacing:.15em;font-weight:800;padding:5px 9px;border-radius:99px;text-transform:uppercase}
-.updc{margin-bottom:12px}.updt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}.updt::-webkit-scrollbar{display:none}
-.updt .banner.upd{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}.banner.upd{align-items:flex-start}.banner.upd .e{margin-top:2px}
-.updx{background:none;border:0;color:var(--mut);font-size:12px;font-weight:700;text-decoration:underline;margin-left:auto;padding:4px}
+.updc{margin-bottom:12px}.updt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch}.updt::-webkit-scrollbar{display:none}
+.updt .banner.upd{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}
 .updn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}.updb{width:34px;height:34px;border-radius:50%;background:#fff6bf;color:#2a2200;font-size:20px;font-weight:800;line-height:1;border:1px solid #f3dc5c;display:flex;align-items:center;justify-content:center}
 .upddots{display:flex;gap:5px}.upddots i{width:7px;height:7px;border-radius:50%;background:rgba(255,246,191,.3);transition:all .2s}.upddots i.on{background:#fff6bf;width:18px;border-radius:4px}.updi{font-size:12px;font-weight:800;color:var(--mut);min-width:28px;text-align:center}
 .banner.upd{background:#fff6bf;color:#2a2200;border-color:#f3dc5c}.banner.upd .small{color:#5a4d00}.banner.upd .x{background:rgba(0,0,0,.08);color:#2a2200}
@@ -224,11 +223,6 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 /* match list card */
 .mc{display:block;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
 .mc.next{border-color:rgba(227,6,19,.55);background:linear-gradient(160deg,rgba(227,6,19,.16),var(--s1) 55%)}
-.cdown{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.cdown .cl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);line-height:1.2}
-.cdown .cv{display:flex;gap:6px;margin-left:auto}.cdown .cv span{display:flex;flex-direction:column;align-items:center;min-width:38px}
-.cdown .cv b{font-family:'Anton';font-size:22px;line-height:1;color:var(--txt);font-variant-numeric:tabular-nums}.cdown .cv i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--mut);margin-top:3px}
-.cdown.go{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08)}
 .mc .top{display:flex;gap:14px;align-items:center}.mc .top>.pill{flex:none;white-space:nowrap}.mc .top>.sp{min-width:0}.mc .t2 .fijo{color:var(--txt);font-weight:700}
 .date{flex:none;width:56px;text-align:center;border-radius:14px;padding:7px 0;background:#fff;color:#0a0a0a}
 .date .m{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
@@ -736,41 +730,37 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
-  {at:'2026-12-03T21:00:00+01:00', e:'🔐', t:'Más seguridad', d:'El PIN pasa a tener 6 cifras. La primera vez entra con el de siempre y la app te pedirá uno nuevo.'},
-  {at:'2026-12-03T20:00:00+01:00', e:'⏱️', t:'Cuenta atrás', d:'Cuando un partido se llena, ves cuánto falta para que empiece.'},
-  {at:'2026-12-03T20:00:00+01:00', e:'❌', t:'Cancelar partido', d:'Quien organiza puede cancelarlo con su motivo. A los apuntados les llega un aviso.'},
-  {at:'2026-12-03T20:00:00+01:00', e:'💬', t:'Encuestas de lo que quieras', d:'Partidos → 📊 Encuesta: pregunta cualquier cosa. Con Sí/No, varias respuestas y opciones que puede añadir cualquiera.'},
-  {at:'2026-12-03T20:00:00+01:00', e:'⚪', t:'Adiós a los colores', d:'Volvemos a lo de siempre: blancos contra negros.'},
-  {at:'2026-12-02T20:00:00+01:00', e:'🏠', t:'Nueva pantalla Hoy', d:'Al abrir ves lo importante: lo pendiente, tu próximo partido y el tablón. El resto, en Partidos y en Más.'},
-  {at:'2026-12-02T20:00:00+01:00', e:'📨', t:'Comprueba tus avisos', d:'Toca tu nombre → Avisos → "Mándame un aviso de prueba". En iPhone, la app tiene que estar en la pantalla de inicio.'},
-  {at:'2026-12-02T12:30:00+01:00', e:'🎯', t:'Objetivos: fallar resta', d:'Si eliges un objetivo y no lo cumples, −1 punto. Elige bien… o juega sin objetivo.'},
-  {at:'2026-12-02T12:00:00+01:00', e:'🏆', t:'4 temporadas al año', d:'Otoño, Invierno, Primavera y Verano, cada una con su campeón: el que más puntos saca por partido. Míralo en Ranking → Temporada.'},
-  {at:'2026-11-30T19:00:00+01:00', e:'🎄', t:'Edición Navidad', d:'Nieve y gorros en las cartas hasta Reyes. Si la nieve te molesta, se quita en Más.'},
-  {at:'2026-11-30T20:00:00+01:00', e:'🎯', t:'Objetivos renovados', d:'Retos nuevos (Pichichi, Goleada, Da la sorpresa…) con la dificultad hecha a tu medida.'},
-  {at:'2026-11-29T20:00:00+01:00', e:'😴', t:'Inactividad', d:'Cada 14 días sin jugar baja 1 de media. Si estás de vacaciones o lesionado, avísalo en la app y no cuenta.'},
-  {at:'2026-11-29T20:00:00+01:00', e:'🕒', t:'Equipos actualizados', d:'En el partido sale cuándo se tocaron los equipos por última vez, y te avisa si cambian.'},
-  {at:'2026-11-29T20:00:00+01:00', e:'💵', t:'Cómo se paga cada pista', d:'Sale en cada partido y en la lista de campos. En Vallesequillo, solo efectivo: que alguien lleve suelto.'},
-  {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Si estás en la lista, elige 1 de 3 retos: fácil +1, medio +2, difícil +4. Puedes cambiarlo hasta la hora del partido.'},
-  {at:'2026-11-27T21:00:00+01:00', e:'🎯', t:'Draft con capitanes', d:'Quien convoca puede montar un draft: dos capitanes eligen por turnos y una moneda decide quién empieza.'},
-  {at:'2026-11-27T21:00:00+01:00', e:'🙈', t:'Goles en propia', d:'Al votar puedes apuntarlos: suben al marcador del rival y restan 1 punto. Mejor confesar.'},
-  {at:'2026-11-27T21:00:00+01:00', e:'🧤', t:'El Muro, para cualquiera', d:'Cualquiera puede ganar El Muro, no solo el portero. Y si nadie se lo merece, vota 🚫 Nadie.'},
-  {at:'2026-11-26T22:30:00+01:00', e:'🗳️', t:'Votar es obligatorio', d:'Con el último partido sin puntuar, la app no te deja hacer nada más. Es un minuto y es anónimo.'},
-  {at:'2026-11-26T22:30:00+01:00', e:'🟨', t:'Tarjetas más justas', d:'Bajarte con menos de 24 h solo es tarjeta si dejas el partido cojo. Si alguien ocupa tu plaza, se quita sola.'},
-  {at:'2026-11-26T22:30:00+01:00', e:'🏛️', t:'Récords y revanchas', d:'Récords históricos en Ranking → Temporada. Y si pierdes un duelo, botón 🔁 Revancha.'},
-  {at:'2026-11-24T20:45:00+01:00', e:'⚖️', t:'Nuevas reglas: ganar manda', d:'Ganar +5, empatar +2, gol +2, asistencia +1. En partidos con muchos goles, cada gol vale menos.'},
-  {at:'2026-11-24T20:45:00+01:00', e:'🎯', t:'Asistencias y Coladero', d:'Las asistencias se apuntan al votar. Y al portero al que le meten 5 o más se le puede votar 🥅 El Coladero.'},
-  {at:'2026-11-24T20:45:00+01:00', e:'👑', t:'Reyes de cada pista', d:'En Ranking filtra entre Futsal y Fútbol: cada uno tiene su Rey, y el 🚙 Todoterreno rinde en los dos.'},
-  {at:'2026-11-24T20:45:00+01:00', e:'🎴', t:'Tu carta, estilo Ultimate Team', d:'Bandera, posición y foto. Qué significa cada número de la carta, en Más → Tu carta.'},
-  {at:'2026-11-24T20:45:00+01:00', e:'📸', t:'Comparte y presume', d:'Imágenes para el grupo: portada del periódico, convocatoria, El Crack del partido y tus logros.'},
-  {at:'2026-11-22T22:50:00+01:00', e:'👑', t:'Leyenda del campo', d:'El que más partidos ha jugado en cada campo en los últimos 90 días. Míralo en Más → Campos.'},
-  {at:'2026-11-22T22:50:00+01:00', e:'🔎', t:'Busco jugadores', d:'¿Faltan para completar? En el partido, "🔎 Busco" te prepara el mensaje para otros grupos.'},
-  {at:'2026-11-19T22:10:00+01:00', e:'⚖️', t:'Niveles igualados', d:'Todos empezamos en 3,0 y los niveles se han recalculado con los partidos jugados.'},
-  {at:'2026-11-19T21:40:00+01:00', e:'🧤', t:'Portero fijo', d:'Márcalo en tu perfil: va uno a cada equipo y te puntúan por portería, no por goles.'},
-  {at:'2026-11-19T21:40:00+01:00', e:'🧳', t:'Ausencias', d:'Toca tu nombre → "🧳 Voy a estar fuera" y pon las fechas o los días.'},
-  {at:'2026-11-19T17:55:00+01:00', e:'🌴', t:'Semana Vice', d:'Sale el GTA 6 y la app se viste de neón. En el parte médico: "🎮 Secuestrado por el GTA".'},
-  {at:'2026-11-17T18:40:00+01:00', e:'✚', t:'Parte médico', d:'¿Lesionado? Toca tu nombre → "✚ Me he lesionado".'},
-  {at:'2026-11-17T18:30:00+01:00', e:'🥜', t:'Nuevo duelo: el caño', d:'Reta a alguien a hacerle un caño. Si lo confirma, paga él.'},
-  {at:'2026-11-17T00:40:00+01:00', e:'⚔️', t:'Nuevo: duelos', d:'Reta a alguien de tu partido y jugaos una caña o la pista.'},
+  {at:'2026-12-02T20:00:00+01:00', e:'🏠', t:'Nueva pantalla Hoy', d:'Al abrir la app ves solo lo importante: lo que tienes pendiente, tu próximo partido y el tablón. La lista completa de partidos está en Partidos, y lo demás (campos, normas…) en Más.'},
+  {at:'2026-12-02T20:00:00+01:00', e:'📨', t:'Comprueba tus avisos', d:'Toca tu nombre arriba a la derecha → Avisos → "Mándame un aviso de prueba". Si no te llega, el Diagnóstico te dice qué falla. En iPhone, la app tiene que estar en la pantalla de inicio.'},
+  {at:'2026-12-02T12:30:00+01:00', e:'🎯', t:'Objetivos: ahora fallar resta', d:'Si eliges un objetivo y no lo cumples, −1 punto. Piensa bien cuál coges… o juega tranquilo sin objetivo.'},
+  {at:'2026-12-02T12:00:00+01:00', e:'🏆', t:'Carrera por el título', d:'Ahora hay 4 temporadas al año: 🍂 Otoño, ❄️ Invierno, 🌸 Primavera y ☀️ Verano. Cada una tiene campeón: el que más puntos saca por partido, jugando al menos el 30% de los partidos. Lo ves en Ranking → Temporada. El campeón lleva carta especial azul toda la estación siguiente y su 🏆 para siempre. ¡Ya está decidido el de Otoño!'},
+  {at:'2026-11-30T19:00:00+01:00', e:'🎄', t:'Edición Navidad', d:'Hasta Reyes: nieve en la app y gorros en las cartas. El número 1 de media va de Papá Noel y el Rey del Vaya día, de Rudolph. Si la nieve te molesta, se quita en Info.'},
+  {at:'2026-11-30T20:00:00+01:00', e:'🎯', t:'Objetivos renovados', d:'Más retos y más justos: 👑 Pichichi del partido, 🐐 Partido completo (marca, asiste y gana), 🦁 Tira del carro, 💥 Goleada y 🧨 Da la sorpresa. La dificultad sale de tus números y de quién juega ese día, y cambian de un partido a otro.'},
+  {at:'2026-11-29T20:00:00+01:00', e:'😴', t:'Inactividad', d:'Desde el 30 de noviembre, cada 14 días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en que el grupo jugó. Si estás de vacaciones (🧳 ausencia) o lesionado (✚ parte médico), avísalo y no cuenta.'},
+  {at:'2026-11-29T20:00:00+01:00', e:'🎨', t:'Más colores', d:'Quien convoca marca qué colores hay (petos, segundas camisetas…) en 🎨 Colores, junto a los equipos. Con los equipos hechos, cada uno vota el color de su equipo hasta 2 h antes y gana el más votado. También puede elegirlos él directamente.'},
+  {at:'2026-11-29T20:00:00+01:00', e:'🕒', t:'Equipos actualizados', d:'En el partido sale a qué hora se tocaron los equipos por última vez, y te llega aviso cuando cambian.'},
+  {at:'2026-11-29T20:00:00+01:00', e:'💵', t:'Cómo se paga cada pista', d:'En la lista de campos y en cada partido sale cómo se paga la pista. En Vallesequillo, solo efectivo en la puerta: que alguien lleve suelto.'},
+  {at:'2026-11-29T13:00:00+01:00', e:'🎯', t:'Objetivos del partido', d:'Como en el modo carrera: si estás dentro de la lista, elige 1 de 3 objetivos hechos a tu medida con tus últimos partidos y tu posición (fácil +1, medio +2, difícil +4). Si no marcas desde hace tiempo, marcar ya es un reto. Se ve quién va a por qué, se puede cambiar hasta la hora del partido y fallarlo resta 1. Se resuelve al cerrarse la votación.'},
+  {at:'2026-11-27T21:00:00+01:00', e:'🎯', t:'Draft con capitanes', d:'Además del reparto por media, quien convoca puede montar un draft: los capitanes salen al azar (o los de más o menos media, y se pueden cambiar) y eligen por turnos 1-2-2-2… Una moneda al aire decide quién empieza y al capitán le llega aviso cuando le toca.'},
+  {at:'2026-11-27T21:00:00+01:00', e:'🙈', t:'Goles en propia', d:'Al votar ya puedes apuntar tus goles en propia: suben al marcador del rival, restan 1 punto y salen en el tablón. Mejor confesar que te pillen.'},
+  {at:'2026-11-27T21:00:00+01:00', e:'🧤', t:'El Muro, para cualquiera', d:'En El Muro ya sale todo el mundo: el que no es portero también puede hartarse de parar. Y si nadie se lo merece, vota 🚫 Nadie.'},
+  {at:'2026-11-26T22:30:00+01:00', e:'🗳️', t:'Votar ya es obligatorio', d:'Si tienes el último partido sin puntuar, la app no te deja hacer nada hasta que votes. Es un minuto y es anónimo.'},
+  {at:'2026-11-26T22:30:00+01:00', e:'🟨', t:'Tarjetas más justas', d:'Bajarte con menos de 24 h solo es tarjeta si dejas el partido cojo. Si sube alguien de la reserva, nada. Si no, la tarjeta queda provisional y se quita sola si alguien ocupa tu plaza: la app te prepara el mensaje 🆘 para buscar sustituto.'},
+  {at:'2026-11-26T22:30:00+01:00', e:'🏛️', t:'Récords y revanchas', d:'En Ranking → Temporada están los récords históricos (más goles en un partido, mayor goleada, racha más larga…), y cuando alguien bate uno sale en el tablón. Si pierdes un duelo, botón 🔁 Revancha. Y El Muro va aparte: un portero puede ganar El Muro y El Crack.'},
+  {at:'2026-11-24T20:45:00+01:00', e:'⚖️', t:'Nuevas reglas: ganar manda', d:'Ganar +5, empatar +2, gol +2, asistencia +1. En partidos de muchos goles cada gol vale menos (en un 18-17, un tercio). Para la media cuenta cómo ganas: un 18-17 mueve poco y un 5-2 mucho. Y si marcas bastante más que el resto en ese partido, subes aunque pierdas. Se han recalculado todas las medias desde el principio.'},
+  {at:'2026-11-24T20:45:00+01:00', e:'🎯', t:'Asistencias y Coladero', d:'Ya se apuntan las asistencias al votar, porque pasar también cuenta. Y al votar: valora cómo ha jugado, no cuántos goles ha metido. Y para los porteros: si a uno le meten 5 o más, se puede votar 🥅 El Coladero (opcional, y resta). Solo se lo lleva si le vota al menos la mitad del vestuario. El Muro va aparte: un portero puede ganar El Muro y El Crack.'},
+  {at:'2026-11-24T20:45:00+01:00', e:'👑', t:'Reyes de cada pista', d:'En Ranking puedes filtrar entre Futsal y Fútbol. Cada categoría tiene su Rey, el que más puntos por partido saca (O Rei do Futsal, El Rey del Fut7…), y el 🚙 Todoterreno es el que mejor rinde en las dos. La corona sale en su carta.'},
+  {at:'2026-11-24T20:45:00+01:00', e:'🎴', t:'Tu carta, estilo Ultimate Team', d:'Bandera (país o comunidad), posición y foto obligatoria. Solo queda la media FIFA, con flechas de forma ⬆️⬇️ en los equipos y estrellas para la fuerza de cada equipo. Las estadísticas de la carta ahora son por partido: mira qué es cada una en Info → Tu carta.'},
+  {at:'2026-11-24T20:45:00+01:00', e:'📸', t:'Comparte y presume', d:'Nuevas imágenes para el grupo: la portada del periódico, la convocatoria con los equipos, El Crack del partido y tus logros. Y cuando un partido está en marcha, sale 🟢 EN JUEGO hasta que se apunta el resultado.'},
+  {at:'2026-11-22T22:50:00+01:00', e:'👑', t:'Leyenda del campo', d:'Cada campo tiene su Leyenda: el que más partidos ha jugado ahí en los últimos 90 días. No gana el mejor, gana el que más va. Míralo en Info → Campos, y ojo, que la corona se puede perder.'},
+  {at:'2026-11-22T22:50:00+01:00', e:'🔎', t:'Busco jugadores', d:'¿Faltan para completar? En el partido, pulsa "🔎 Busco": te prepara un mensaje con día, campo y nivel para mandarlo a otros grupos. El partido sale como "Buscando" para todos.'},
+  {at:'2026-11-19T22:10:00+01:00', e:'⚖️', t:'Niveles igualados', d:'Ahora todos empezamos en 3,0 y la app ha recalculado los niveles con todos los partidos jugados: solo cuenta lo que pasa en el campo y lo que vota el vestuario.'},
+  {at:'2026-11-19T21:40:00+01:00', e:'🧤', t:'Portero fijo', d:'¿Eres portero? Edita tu perfil y marca "🧤 Portero fijo": va uno a cada equipo y te puntúan por porterías a cero y tu nota bajo palos, no por goles.'},
+  {at:'2026-11-19T21:40:00+01:00', e:'🧳', t:'Ausencias', d:'¿Vas a estar fuera? Toca tu nombre arriba a la derecha → "🧳 Voy a estar fuera". Puedes poner unas fechas o días fijos (por ejemplo, entre semana).'},
+  {at:'2026-11-19T17:55:00+01:00', e:'🌴', t:'Semana Vice', d:'Hoy sale el GTA 6 y la app se viste de neón. Y si no vienes por quedarte jugando, en el parte médico ya existe "🎮 Secuestrado por el GTA".'},
+  {at:'2026-11-17T18:40:00+01:00', e:'✚', t:'Parte médico', d:'¿Lesionado? Toca tu nombre arriba a la derecha → "✚ Me he lesionado" y te sale una cruz roja. Hay opciones como "En la UVI" o "En la cuneta".'},
+  {at:'2026-11-17T18:30:00+01:00', e:'🥜', t:'Nuevo duelo: el caño', d:'Reta a alguien a que le haces un caño. Si se lo haces y lo confirma, paga él. Ojo: a los de reserva ya no se les puede retar.'},
+  {at:'2026-11-17T00:40:00+01:00', e:'⚔️', t:'Nuevo: duelos', d:'Reta a alguien de tu partido y jugaos una caña o la pista. Lo tienes en la ficha del partido.'},
 ];
 const UPDATE_HOURS = 24;
 const BETA = false;
@@ -922,7 +912,7 @@ const TM0=x=>({A:kitT(KITC[x?.A]?x.A:'w'),B:kitT(KITC[x?.B]?x.B:'b')});
 // (empate: el blanco para el equipo 1 y el negro para el 2) y el otro pasa a su siguiente opción. Sin votos: blanco y negro.
 const COL_CLOSE_H=2;
 const colOpts=m=>['w','b',...(m?.colorAvail||[]).filter(c=>KITC[c]&&c!=='w'&&c!=='b')];
-const colVoteOn=m=>false&&!!(m&&(m.colorAvail||[]).length&&!m.colorsManual&&m.colorsBy!=='vote'&&m.status!=='played'&&!isCanc(m)&&(m.teamA||[]).length&&(m.teamB||[]).length&&!isDraft(m));
+const colVoteOn=m=>!!(m&&(m.colorAvail||[]).length&&!m.colorsManual&&m.colorsBy!=='vote'&&m.status!=='played'&&!isCanc(m)&&(m.teamA||[]).length&&(m.teamB||[]).length&&!isDraft(m));
 function colorVoteRes(m){const op=colOpts(m),T={A:{},B:{}};
   for(const k of ['A','B'])(m['team'+k]||[]).forEach(p=>{const v=S.signups[`${m.id}__${p}`]?.col;if(op.includes(v))T[k][v]=(T[k][v]||0)+1});
   const dflt={A:'w',B:'b'},rank=k=>op.filter(c=>T[k][c]).sort((x,y)=>T[k][y]-T[k][x]||(x===dflt[k]?-1:y===dflt[k]?1:0));
@@ -931,7 +921,7 @@ function colorVoteRes(m){const op=colOpts(m),T={A:{},B:{}};
     const next=(R,k,taken)=>R.find(c=>c!==taken)||(dflt[k]!==taken?dflt[k]:dflt[k==='A'?'B':'A']);
     if(keepA)b=next(RB,'B',a);else a=next(RA,'A',b)}
   return{win:{A:a,B:b},T}}
-const TM=m=>{if(!m)return TM0(null);if(m.colors&&(m.colorsManual||m.colorsBy==='vote'))return TM0(m.colors);return TM0(null)}; // 🎨 Colores quitados (3 dic): blancos y negros; se respetan los ya decididos
+const TM=m=>{if(!m)return TM0(null);if(m.colors&&(m.colorsManual||m.colorsBy==='vote'||!(m.colorAvail||[]).length))return TM0(m.colors);if(colVoteOn(m))return TM0(colorVoteRes(m).win);return TM0(m.colors)};
 const TEAM=TM0(null);
 (()=>{const st=document.createElement('style');st.textContent=Object.entries(KITC).filter(([k])=>k!=='w'&&k!=='b').map(([k,K])=>`.team.kc-${k},.pv-col.kc-${k}{background:${K.bg};color:${K.fg};border:0}.sq.kc-${k}{background:${K.bg};border:0}`).join('');document.head.appendChild(st)})();
 const SIZES=['XS','S','M','L','XL','XXL','3XL'];
@@ -972,12 +962,6 @@ function memo(k,f){const c=_memo.get(k);if(c&&c.v===S.ver)return c.r;const r=f()
 const ALLCOLS=['archive','players','matches','signups','votes','voted','galaVotes','galaVoted','config','polls','pollVotes','feedback','stats','duels','interviews','tours'];
 const allReady=()=>ALLCOLS.every(c=>S.ready[c]);
 let store=null,me=null,storeErr=false;
-// 🔐 Sesión segura (solo en la app real): AUTH = {au,auth,call,refresh}. S.claims = etiqueta del servidor {pid,m,admin}
-let AUTH=null;
-const live=()=>!!(store&&store.mode==='live');
-const hasPinP=p=>!!(p&&(p.pinHash||p.hasPin));
-const adminFlag=()=>!!(me&&P(me)?.admin&&P(me)?.status!=='pending');
-const adminNeedsGoogle=()=>live()&&!!AUTH&&adminFlag()&&!S.claims?.admin;
 try{S.kitPromoHidden=!!localStorage.getItem('fifa07_kithide');S.instHidden=!!localStorage.getItem('fifa07_insthide')}catch(e){}
 try{me=localStorage.getItem('fifa07_me')}catch(e){}
 const $=s=>document.querySelector(s);
@@ -1015,10 +999,10 @@ function awayText(a){if(a.mode==='days'){const ds=[...(a.days||[])].sort((x,y)=>
     return wk.every(x=>ds.includes(x))&&ds.length===5?'entre semana (L–V)':ds.map(x=>DIAC[x]).join(' ')}
   const f=s=>{const d=new Date(s+'T12:00:00');return `${d.getDate()}/${d.getMonth()+1}`};return a.from&&a.from>ymd(new Date())?`del ${f(a.from)} al ${f(a.to)}`:`hasta el ${f(a.to)}`}
 const face=id=>{const ph=P(id)?.photo;return (okPhoto(ph)?`<img class="ph" src="${ph}" alt="">`:esc(pemo(id)))+(injOf(id)?'<i class="inj" title="Lesionado">✚</i>':awayOn(id)?'<i class="awy" title="Ausente">🧳</i>':'')};
-const isAdmin=()=>adminFlag()&&(!live()||!AUTH||!!S.claims?.admin); // en la app real, ser admin exige haber entrado con Google
+const isAdmin=()=>!!(me&&P(me)?.admin&&P(me)?.status!=='pending');
 const isPending=id=>P(id)?.status==='pending';
 const approvedIds=()=>Object.keys(S.players).filter(id=>!isPending(id));
-const randPin=()=>{let p;do{p=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0')}while(/^(\d)\1{5}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p));return p};
+const randPin=()=>String(Math.floor(Math.random()*10000)).padStart(4,'0');
 const appUrl=()=>location.href.split('#')[0];
 const canManage=m=>!!m&&(isAdmin()||(me&&m.createdBy===me)); // admin del partido: quien lo convocó o un admin
 const isManual=m=>m?.teamMode==='manual';
@@ -1168,11 +1152,6 @@ const hoursTo=m=>(mdt(m)-Date.now())/36e5;
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const fmtShort=m=>{const d=mdt(m);return `${DIA[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`};
-// ⏱️ Cuenta atrás (partidos completos): se actualiza sola cada segundo
-const cdParts=t=>{let s=Math.max(0,Math.floor((t-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const mi=Math.floor(s/60);return{d,h,mi,s:s%60}};
-const cdInner=t=>{const c=cdParts(t),z=n=>String(n).padStart(2,'0');return (c.d?`<span><b>${c.d}</b><i>${c.d===1?'DÍA':'DÍAS'}</i></span>`:'')+`<span><b>${z(c.h)}</b><i>H</i></span><span><b>${z(c.mi)}</b><i>MIN</i></span><span><b>${z(c.s)}</b><i>SEG</i></span>`};
-const cdownHTML=m=>`<div class="cdown go"><span class="cl">✅ Completo<br>Empieza en</span><span class="cv" data-cd="${+mdt(m)}">${cdInner(+mdt(m))}</span></div>`;
-setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(el=>{const t=+el.dataset.cd;if(t-Date.now()<=0){el.closest('.cdown')?.remove();return}el.innerHTML=cdInner(t)})},1000);
 function whenTxt(m){const h=hoursTo(m);if(h<0)return'';if(h<1)return'¡ya mismo!';if(h<24)return`en ${Math.round(h)}h`;const d=Math.round(h/24);return d===1?'mañana':`en ${d} días`}
 
 /* ============ DERIVADOS ============ */
@@ -1378,7 +1357,7 @@ const cardsHtml=(y,r)=>(!y&&!r)?'':`<span class="cardsY">${'<i class="cy"></i>'.
 /* ============ RENDER ============ */
 function renderMe(){
   const b=$('#meBtn');
-  const nh=me&&P(me)?`<div class="av">${face(me)}</div><span>${esc(pname(me))}</span>${isAdmin()?'<span class="pill red" style="padding:2px 6px;font-size:9px">ADMIN</span>':''}`:`<div class="av">👤</div><span>¿Quién eres?</span>`;
+  const nh=me&&P(me)?`<div class="av">${face(me)}</div><span>${esc(pname(me))}</span>${P(me).admin?'<span class="pill red" style="padding:2px 6px;font-size:9px">ADMIN</span>':''}`:`<div class="av">👤</div><span>¿Quién eres?</span>`;
   if(b._h!==nh){b.innerHTML=nh;b._h=nh}
 }
 function promoModal(pr=promoCfg(),preview=false){if(!pr)return;
@@ -1610,7 +1589,7 @@ const PAPER_START=Date.parse('2026-11-01T00:00:00+01:00');
 // 🎨 Ilustración de partido (SVG): jugador de espaldas celebrando, con su nombre y dorsal en la camiseta.
 // Pabellón de futsal si el partido es Fut5/Futsal; césped si es Fut6/Fut7 o más.
 const isCanc=m=>m?.status==='cancelled';
-const CANCEL_WHY=['👥 Falta gente','🌧️ Lluvia','🚫 Sin pista','🤕 Lesiones','🤷 Otro motivo'];
+const CANCEL_WHY=['🌧️ Lluvia','🚫 Pista no disponible','👥 Faltaba gente','🤕 Lesiones','🤷 Otro motivo'];
 const isIndoor=m=>{const f=String(m?.format||'')+' '+String(m?.venue||'');return /5|sala|futsal|pabell|indoor/i.test(f)};
 const dorsalOf=id=>+P(id)?.dorsal||((hashStr(id)%22)+2);
 function sceneSVG(o){const R=rng(hashStr(o.seed||'x'));const W=400,H=280,A=o.team!=='B';
@@ -1841,11 +1820,10 @@ function viewMatches(st,mode='list'){
   if(pushReady()&&me&&P(me)&&['ask','install','denied'].includes(pushState())){let hid=0;try{hid=+localStorage.getItem('fifa07_pushask')||0}catch(e){}
     if(Date.now()-hid>(pushState()==='install'?3:7)*864e5)h+=`<div class="banner" style="border-color:#f3dc5c"><span class="e">🔔</span><span class="sp"><b>${pushState()==='install'?'Añade la app a tu pantalla de inicio':pushState()==='denied'?'Tienes los avisos bloqueados':'Activa los avisos'}</b><br><span class="small">${pushState()==='install'?'En iPhone es la única forma de recibir avisos: subir de la reserva, que falta gente, tu turno en el draft…':pushState()==='denied'?'Te estás perdiendo los avisos del grupo. Toca y te digo cómo desbloquearlos.':'Para enterarte al momento si subes de la reserva, falta gente o te toca elegir en el draft.'}</span></span><button class="btn sm pri" data-act="push">Activar</button><button class="x" data-act="pushHide" style="width:28px;height:28px;font-size:14px;margin-left:6px" aria-label="Ahora no">✕</button></div>`}
   if(me&&P(me)&&bannedFor(me))h+=`<div class="banner" style="border-color:#e10600;background:rgba(225,6,0,.16)"><span class="e">🟥</span><span class="sp"><b>Estás sancionado</b><br><span class="small">Por la roja no puedes apuntarte hasta el ${esc(fmtBan(me))}. A reflexionar 🙃</span></span></div>`;
-  {const U=liveUpdates().slice(0,5);const card=u=>`<div class="banner upd"><span class="e">${u.e}</span><span class="sp"><b>${esc(u.t)}</b><br><span class="small">${esc(u.d)}</span></span><button class="x" data-act="updHide" data-id="${esc(updKey(u))}" style="width:28px;height:28px;font-size:14px" aria-label="Cerrar">✕</button></div>`;
+  {const U=liveUpdates();const card=u=>`<div class="banner upd"><span class="e">${u.e}</span><span class="sp"><b>${esc(u.t)}</b><br><span class="small">${esc(u.d)}</span></span><button class="x" data-act="updHide" data-id="${esc(updKey(u))}" style="width:28px;height:28px;font-size:14px" aria-label="Cerrar">✕</button></div>`;
    if(U.length===1)h+=card(U[0]);
-   else if(U.length>1)h+=`<div class="updc"><div class="updt" id="updt">${U.map(card).join('')}</div><div class="updn"><button class="updb" data-act="updNav" data-d="-1" aria-label="Anterior">‹</button><span class="upddots">${U.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span class="updi" id="updi">1/${U.length}</span><button class="updb" data-act="updNav" data-d="1" aria-label="Siguiente">›</button><button class="updx" data-act="updHideAll">Cerrar todas</button></div></div>`}
+   else if(U.length>1)h+=`<div class="updc"><div class="updt" id="updt">${U.map(card).join('')}</div><div class="updn"><button class="updb" data-act="updNav" data-d="-1" aria-label="Anterior">‹</button><span class="upddots">${U.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span class="updi" id="updi">1/${U.length}</span><button class="updb" data-act="updNav" data-d="1" aria-label="Siguiente">›</button></div></div>`}
   const npend=Object.values(S.players).filter(p=>p.status==='pending').length;
-  if(adminNeedsGoogle())h+=`<button class="banner" style="width:100%;text-align:left;border-color:rgba(255,212,0,.6);background:rgba(255,212,0,.1)" data-act="gAdmin"><span class="e">👑</span><span><b>Activa tu modo admin con Google</b><br><span class="small">Sin eso, la app te trata como jugador normal.</span></span></button>`;
   if(isAdmin()&&npend)h+=`<button class="banner" style="width:100%;text-align:left" data-act="goAdmin"><span class="e">🙋</span><span><b>${npend} ${npend===1?'persona quiere':'personas quieren'} entrar</b><br>Toca para aprobar o rechazar.</span></button>`;
   if(!isStandalone()&&!S.instHidden&&store?.mode!=='demo')h+=`<div class="banner" style="background:var(--s1);border-color:var(--line2)"><span class="e">📲</span><span class="sp"><b>Instálala en tu móvil</b><br><span class="small muted">Para tenerla como una app más.</span></span><button class="btn sm wht" data-act="install">Cómo</button><button class="x" data-act="instHide" style="width:28px;height:28px;font-size:14px">✕</button></div>`;
   if(store?.mode==='demo')h+=`<div class="demo"><span>🧪 <b>Modo demo:</b> datos de prueba, solo en este móvil.</span><button class="btn sm" data-act="resetDemo">Reiniciar</button></div>`;
@@ -2038,7 +2016,6 @@ function matchCard(m,st,isNext){
   else if(cnt>=n)x+=`<span class="pill wht">Completo</span>`;
   else if(m.open)x+=`<span class="pill red">🔎 Buscando ${n-cnt}</span>`;
   x+=`</div>`;
-  if(!played&&h>0&&cnt>=n)x+=cdownHTML(m);
   if(played){
     x+=`<div class="scoreline"><div class="tw"><i class="sq ${TM(m).A.cls}"></i>${TM(m).A.n}</div><div class="n">${+m.scoreA||0}</div><div class="dash">–</div><div class="n">${+m.scoreB||0}</div><div class="tb">${TM(m).B.n}<i class="sq ${TM(m).B.cls}"></i></div></div>`;
     const aw=matchAwards(m);
@@ -2059,7 +2036,7 @@ function matchCard(m,st,isNext){
       if(inList&&colVoteOn(m)&&teamOf(m,me)&&hoursTo(m)>COL_CLOSE_H&&!S.signups[`${m.id}__${me}`]?.col)x+=`<button class="objline pend" data-act="open" data-id="${esc(m.id)}">🗳️ <b>Vota el color de tu equipo</b><span class="chev">›</span></button>`;
       if(inList){const k=myObj(m.id,me);x+=`<button class="objline ${k?'':'pend'}" data-act="objPick" data-id="${esc(m.id)}">🎯 ${k?`Tu objetivo: <b>${esc(objTxt(k))}</b> <span class="op">+${objPts(k)}</span>`:'<b>Elige tu objetivo del partido</b>'}<span class="chev">›</span></button>`}
       if(inList&&(m.teamA||[]).length){const k=m.teamA.includes(me)?'A':'B';x+=`<div class="small" style="margin-top:10px;display:flex;align-items:center;gap:8px">${shirtSVG(TM(m)[k].c,{size:22})}<span>Te toca la <b>${TM(m)[k].s}</b>${colVoteOn(m)&&hoursTo(m)>COL_CLOSE_H?' (de momento)':''}${m.teamsAt?` <span class="muted">· equipos de ${esc(atTxt(m.teamsAt).replace(/^el /,''))}</span>`:''}</span></div>`}
-    }else x+=canManage(m)?`<div class="cta"><button class="btn pri" data-act="result" data-id="${esc(m.id)}">📝 Apuntar resultado</button><button class="btn" data-act="cancelMatch" data-id="${esc(m.id)}">❌ No se jugó</button></div>`:`<div class="t2" style="margin-top:12px">⏳ Esperando el resultado de ${esc(orgName(m))}</div>`;
+    }else x+=canManage(m)?`<div class="cta"><button class="btn pri" data-act="result" data-id="${esc(m.id)}">📝 Apuntar resultado</button></div>`:`<div class="t2" style="margin-top:12px">⏳ Esperando el resultado de ${esc(orgName(m))}</div>`;
   }
   return x+`</div>`;
 }
@@ -2070,7 +2047,6 @@ function matchDetail(m,st){
   const manual=isManual(m),hasTeams=(m.teamA||[]).length>0||(manual&&((m.teamB||[]).length>0)),suggest=!hasTeams&&!manual&&!isDraft(m)&&!played&&cnt>=2;
   const att=attendees(m);
   let x=`<div class="dhead">${dateBlock(m)}<div class="sp"><div style="font-weight:800;font-size:20px;line-height:1.15">${esc(m.venue||'Campo por decidir')}</div><div class="muted small" style="margin-top:3px">${esc(DIA[mdt(m).getDay()][0].toUpperCase()+DIA[mdt(m).getDay()].slice(1))} · ${esc(m.time)}h${!played&&h>0?` · ${whenTxt(m)}`:''}</div></div></div>`;
-  if(!played&&!isCanc(m)&&h>0&&cnt>=n)x+=cdownHTML(m);
   if(m.createdBy&&P(m.createdBy))x+=`<div class="org"><span class="av">${face(m.createdBy)}</span><span class="sp">👑 Organiza <b>${esc(pname(m.createdBy))}</b><br><span class="small muted">Hace los equipos y apunta el resultado</span></span>${canManage(m)&&!played?`<button class="btn sm ghost" data-act="orgChange" data-id="${esc(m.id)}">Cambiar</button>`:''}</div>`;
   x+=`<div class="facts"><div class="fact"><b>${esc(m.format||'—')}</b><span>Formato</span></div><div class="fact"><b>${played?att.length:cnt}/${n}</b><span>Jugadores</span></div><div class="fact"><b>${m.price?esc(m.price)+'€':'—'}</b><span>Por cabeza</span></div></div>`;
   {const pw=payOf(m.venue);if(pw&&!played)x+=`<p class="small" style="margin-top:8px;${pw.length===1&&pw[0]==='cash'?'color:#f3dc5c;font-weight:700':''}">${esc(payTxt(pw))}${pw.length===1&&pw[0]==='cash'?' · que alguien lleve dinero suelto':''}</p>`}
@@ -2162,7 +2138,7 @@ function matchDetail(m,st){
       else if(manual&&m.draft?.done)x+=`<p class="small muted" style="margin-top:8px">Capitanes: <b style="color:var(--txt)">${esc(pname(m.draft.capA))}</b> y <b style="color:var(--txt)">${esc(pname(m.draft.capB))}</b>.</p>`;
       else if(manual)x+=`<p class="small muted" style="margin-top:8px">La app no los toca: los cambios solo los hace quien convocó el partido o un admin.</p>`;
       else x+=`<p class="small muted" style="margin-top:8px">Hecho por la app según la media de cada uno.${canManage(m)?' Toca a un jugador para pasarlo al otro equipo.':''}</p>`;
-      if(canManage(m))x+=`<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="btn sm wht" data-act="teamEdit" data-id="${esc(m.id)}">✋ ${manual?'Editar equipos':'Hacer equipos a mano'}</button>${cnt>=4?`<button class="btn sm wht" data-act="draftStart" data-id="${esc(m.id)}">🎯 Draft</button>`:''}${manual?`<button class="btn sm ghost" data-act="teamAuto" data-id="${esc(m.id)}">🤖 Automático</button>`:''}</div>`;
+      if(canManage(m))x+=`<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="btn sm wht" data-act="teamEdit" data-id="${esc(m.id)}">✋ ${manual?'Editar equipos':'Hacer equipos a mano'}</button>${cnt>=4?`<button class="btn sm wht" data-act="draftStart" data-id="${esc(m.id)}">🎯 Draft</button>`:''}<button class="btn sm ghost" data-act="colors" data-id="${esc(m.id)}">🎨 Colores</button>${manual?`<button class="btn sm ghost" data-act="teamAuto" data-id="${esc(m.id)}">🤖 Automático</button>`:''}</div>`;
     }
   }
 
@@ -2222,7 +2198,7 @@ function matchDetail(m,st){
   if(played&&canManage(m))x+=`<button class="btn sm" data-act="result" data-id="${esc(m.id)}">✏️ Editar resultado</button>`;
   if(!played&&h>0)x+=`<button class="btn sm" data-act="cal" data-id="${esc(m.id)}">📅 Calendario</button>`;
   if(!played)x+=`<button class="btn sm" data-act="editMatch" data-id="${esc(m.id)}">✏️ Editar</button>`;
-  if(canManage(m)&&!played)x+=`<button class="btn sm" data-act="cancelMatch" data-id="${esc(m.id)}">❌ Cancelar partido</button>`;
+  if(canManage(m)&&!played)x+=`<button class="btn sm" data-act="cancelMatch" data-id="${esc(m.id)}">🌧️ Cancelar</button>`;
   if(isAdmin()||m.createdBy===me)x+=`<button class="btn sm dan" data-act="delMatch" data-id="${esc(m.id)}">🗑 Borrar</button>`;
   x+=`</div>`;
   return x;
@@ -2364,7 +2340,6 @@ function viewSquad(st){
 /* ---- Info ---- */
 function viewInfo(){
   let h='';
-  if(adminNeedsGoogle())h+=`<button class="banner" style="width:100%;text-align:left;border-color:rgba(255,212,0,.6);background:rgba(255,212,0,.1)" data-act="gAdmin"><span class="e">👑</span><span><b>Activa tu modo admin con Google</b><br><span class="small">Por seguridad, los poderes de admin solo funcionan si entras con tu cuenta de Google. Es un toque.</span></span></button>`;
   if(isAdmin())h+=`<button class="adminbar" data-act="goAdmin"><span style="font-size:22px">⚙️</span><span class="sp"><b>Eres admin</b><br><span class="small" style="opacity:.7">Panel: solicitudes, partidos fijos, ajustes y buzón</span></span><span>›</span></button>`;
   {const fsx=fieldStats();const list=VENUES.map(v=>({...v,r:fsx[normV(v.n)]}));
    const extra=Object.entries(fsx).filter(([k])=>!VENUES.some(v=>normV(v.n)===k)).map(([,r])=>({n:r.name,f:'',p:'',r}));
@@ -2523,43 +2498,6 @@ function confirmBox(title,text,okLabel,onOk,danger){
 }
 function openMatch(id){modal(`<div class="mh">${isLive(S.matches[id])?LIVE_PILL:'<span class="pill out">Partido</span>'}<button class="x">✕</button></div><div id="sheetBody">${matchDetail(S.matches[id],computeStats())}</div>`,null,{type:'match',id})}
 
-
-/* 🔐 Entrar y PIN (app real: lo comprueba el servidor, con límite de intentos; demo: en el móvil) */
-const fnMsg=e=>String(e?.message||e||'Algo ha fallado').replace(/^Firebase(Error)?:\s*/,'').replace(/\s*\(functions\/[a-z-]+\)\.?$/,'');
-async function doLogin(p,pin){
-  if(!live()){if(!p.pinHash)return 'Ese jugador no tiene PIN todavía. Pídeselo al admin.';if(await hashPin(pin)!==p.pinHash)return 'PIN incorrecto.';setMe(p.id);return null}
-  if(!AUTH)return 'No se pudo iniciar la sesión segura. Recarga la app.';
-  try{const r=await AUTH.call('entrar',{pid:p.id,pin});await AUTH.refresh();try{localStorage.setItem('fifa07_me',p.id)}catch(e){}
-    if(r.legacy){close();newPinForm(p.id,true);return null}
-    location.reload();return null}catch(e){return fnMsg(e)}}
-// Pedir un PIN nuevo de 6 cifras (forced = viene de entrar con el PIN viejo de 4)
-function newPinForm(pid,forced,onDone){
-  modal(`${mh(forced?'🔐 Ponte un PIN nuevo':'Cambiar PIN')}<p class="muted small">${forced?'Hemos reforzado la seguridad: ahora el PIN tiene <b>6 cifras</b>. Elige uno que no uses para el banco 😉':'6 cifras. No vale 000000 ni 123456.'}</p>
-    <label>PIN nuevo</label><input id="np1" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="new-password" style="letter-spacing:.35em;font-family:Anton;font-size:22px">
-    <label>Repítelo</label><input id="np2" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="new-password" style="letter-spacing:.35em;font-family:Anton;font-size:22px">
-    <p class="small" id="nperr" style="color:var(--red2);min-height:18px;margin-top:8px"></p><button class="btn pri full" id="npsv">Guardar PIN</button>`,
-  md=>{const q=x=>md.querySelector(x),er=q('#nperr');setTimeout(()=>q('#np1').focus(),60);
-    q('#npsv').onclick=async e=>{const a=q('#np1').value.trim(),b=q('#np2').value.trim();er.textContent='';
-      if(!/^\d{6}$/.test(a)){er.textContent='Tienen que ser 6 números.';return}if(a!==b){er.textContent='No coinciden.';return}
-      e.target.disabled=true;const msg=await savePin(pid,a);if(msg){er.textContent=msg;e.target.disabled=false;return}
-      toast('PIN guardado 🔐');if(onDone){close();onDone()}else if(forced)location.reload();else close()}})}
-async function savePin(pid,pin){
-  if(!live()){try{await store.doc('players/'+pid).update({pinHash:await hashPin(pin)});return null}catch(e){return fnMsg(e)}}
-  try{await AUTH.call('ponerPin',{pid,pin});return null}catch(e){return fnMsg(e)}}
-// 👑 Admins: activar con Google
-async function googleAdmin(){
-  if(!live()){toast('En el modo demo no hace falta');return}
-  if(!AUTH){toast('No se pudo iniciar la sesión segura. Recarga la app.');return}
-  const {au,auth}=AUTH,prov=new au.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
-  try{const u=auth.currentUser;
-    if(u&&!u.isAnonymous&&u.email){/* ya es Google */}
-    else if(u&&u.isAnonymous&&S.claims?.pid){try{await au.linkWithPopup(u,prov)}catch(e){if(e.code==='auth/credential-already-in-use'){const cred=au.GoogleAuthProvider.credentialFromError(e);await au.signInWithCredential(auth,cred)}else throw e}}
-    else await au.signInWithPopup(auth,prov);
-    await auth.currentUser.getIdToken(true);
-    await AUTH.call('adminGoogle',{});await AUTH.refresh();toast('👑 Modo admin activado');setTimeout(()=>location.reload(),600);
-  }catch(e){const c=e?.code||'';
-    const pop=/popup|operation-not-supported|web-storage|internal-error/.test(c);
-    modal(`${mh('No se pudo activar')}<p class="muted">${pop?'No se ha podido abrir la ventana de Google aquí. Prueba a abrir <b style="color:var(--txt)">fifa07jerez.github.io</b> en Safari o Chrome (no desde el icono de la app), entra con tu PIN y actívalo allí.':esc(fnMsg(e))}</p>${/vinculada|PIN/.test(fnMsg(e))?'<button class="btn pri full" style="margin-top:14px" data-act="gateLogin">🔑 Entrar con mi PIN</button>':''}`)}}
 function pinPrompt(title,sub,cb){
   modal(`${mh(title)}<p class="muted">${sub}</p><div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" pattern="[0-9]*" data-i="${i}">`).join('')}</div><p class="small muted" id="perr" style="text-align:center;min-height:18px"></p>`,
   md=>{
@@ -2585,12 +2523,15 @@ function pickMe(){
   md=>{
     md.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const id=b.dataset.pick;if(id===me){close();return}loginAs(id)});
     md.querySelector('#q').oninput=e=>{const q=e.target.value.toLowerCase();md.querySelectorAll('[data-pick]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')};
-    md.querySelector('#out').onclick=async()=>{if(live()&&AUTH){try{await AUTH.au.signOut(AUTH.auth)}catch(e){}try{localStorage.removeItem('fifa07_me')}catch(e){}location.reload();return}setMe(null);close()};
+    md.querySelector('#out').onclick=()=>{setMe(null);close()};
   });
 }
-function loginAs(id){const p=P(id);if(!p)return;
-  if(!hasPinP(p)){modal(`${mh('Falta el PIN')}<p class="muted">${esc(p.name)} todavía no tiene PIN. Pídeselo al admin: desde su perfil puede generarte uno.</p>`);return}
-  loginForm(p.name)}
+function loginAs(id){
+  const p=P(id);if(!p)return;
+  if(!p.pinHash){modal(`${mh('Falta el PIN')}<p class="muted">${esc(p.name)} todavía no tiene PIN. Pídeselo al admin: desde su perfil puede generarte uno.</p>`);return}
+  pinPrompt(`Hola, ${esc(p.name)}`,'Mete tu PIN de 4 cifras.',async v=>{if(await hashPin(v)===p.pinHash){setMe(id);close();toast(`¡Hola, ${p.name}! 👋`)}else return false});
+}
+
 function playerForm(id,asMe){
   const p=id?P(id):{name:'',pos:'',emoji:EMOJIS[Math.floor(Math.random()*EMOJIS.length)]};
   let emo=p.emoji,pos=p.pos&&p.pos!=='TODO'?p.pos:'',nat=p.nat||(id&&+(p.createdAt||0)<NAT_FROM?'ES':''),lv=Math.round(+p.level0||2),photo=okPhoto(p.photo)?p.photo:null;
@@ -2613,7 +2554,7 @@ function playerForm(id,asMe){
       <div class="opts" id="lvs">${[['','Automático'],...[1.5,2,2.5,3,3.5,4,4.5].map(v=>[String(v),String(v).replace('.',',')])].map(([v,t])=>`<button class="opt ${String(p.lvStart??'')===v?'on':''}" data-v="${v}">${t}</button>`).join('')}</div>
       <p class="muted small" style="margin-top:6px">Todos empiezan en ${String(START_LV).replace('.',',')} (y los que llegan después, con la media del grupo). Usa esto solo para casos especiales, como alguien que fue federado. La app recalcula todo desde su primer partido.</p>`:''}
     <label>${photo?'Emoji (si quitas la foto)':'O un emoji'}</label><div class="emojis" id="em">${EMOJIS.map(e=>`<button class="${e===emo?'on':''}" data-v="${e}">${e}</button>`).join('')}</div>
-    ${needPin?`<label>${id&&hasPinP(p)?'Cambiar PIN (déjalo vacío para no tocarlo)':'PIN de 6 cifras'}</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="new-password" style="letter-spacing:.35em;font-family:Anton;font-size:22px"><p class="muted small" style="margin-top:6px">Para que nadie vote o se baje en tu nombre.</p>`:''}
+    ${needPin?`<label>${id&&p.pinHash?'Cambiar PIN (déjalo vacío para no tocarlo)':'PIN de 4 cifras'}</label><input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" style="letter-spacing:.4em;font-family:Anton;font-size:22px"><p class="muted small" style="margin-top:6px">Para que nadie vote o se baje en tu nombre.</p>`:''}
     <button class="btn pri full" id="sv" style="margin-top:20px">${id?'Guardar':asMe?(firstEver?'Crear el grupo':'Enviar solicitud'):'Fichar e invitar'}</button>`,
   md=>{
     const grp=(sel,set)=>md.querySelectorAll(sel+' .opt, '+sel+' button').forEach(b=>b.onclick=()=>{set(b.dataset.v);md.querySelectorAll(sel+' .opt, '+sel+' button').forEach(x=>x.classList.toggle('on',x===b))});
@@ -2629,18 +2570,15 @@ function playerForm(id,asMe){
       if(id&&md.querySelector('#pos')&&!pos){toast('Elige tu posición');return}
       if(Object.values(S.players).some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){toast('Ese nombre ya está pillado');return}
       const pinEl=md.querySelector('#pin');const pin=pinEl?pinEl.value.trim():'';
-      if(pinEl&&pin&&!/^\d{6}$/.test(pin)){toast('El PIN son 6 números');return}
-      if(pinEl&&!pin&&!(id&&hasPinP(p))){toast('Ponte un PIN de 6 cifras');return}
+      if(pinEl&&pin&&!/^\d{4}$/.test(pin)){toast('El PIN son 4 números');return}
+      if(pinEl&&!pin&&!(id&&p.pinHash)){toast('Ponte un PIN de 4 cifras');return}
       e.target.disabled=true;
       try{
-        const upd={gk:!!md.querySelector('#gkc')?.checked,name,emoji:emo,photo:photo||null};if(pos)upd.pos=pos;if(id&&nat)upd.nat=nat;if(isAdmin()&&md.querySelector('#lvs'))upd.lvStart=lvs===''?null:+lvs;const phEl=md.querySelector('#ph');if(phEl){const pv=phEl.value.trim();if(pv&&!phoneDigits(pv)){toast('Ese teléfono no parece válido');e.target.disabled=false;return}upd.phone=pv}if(pin&&!live())upd.pinHash=await hashPin(pin);
-        if(id){await store.doc('players/'+id).update(upd);if(pin&&live()){const msg=await savePin(id,pin);if(msg){toast('Guardado, pero el PIN no: '+msg);e.target.disabled=false;return}}close();toast('Guardado');return}
+        const upd={gk:!!md.querySelector('#gkc')?.checked,name,emoji:emo,photo:photo||null};if(pos)upd.pos=pos;if(id&&nat)upd.nat=nat;if(isAdmin()&&md.querySelector('#lvs'))upd.lvStart=lvs===''?null:+lvs;const phEl=md.querySelector('#ph');if(phEl){const pv=phEl.value.trim();if(pv&&!phoneDigits(pv)){toast('Ese teléfono no parece válido');e.target.disabled=false;return}upd.phone=pv}if(pin)upd.pinHash=await hashPin(pin);
+        if(id){await store.doc('players/'+id).update(upd);close();toast('Guardado');return}
         const nidv=nid();const first=!Object.keys(S.players).length&&(store.mode==='demo'||S.conn?.ok);
-        let invitePin=null;if(!asMe){invitePin=randPin();if(!live())upd.pinHash=await hashPin(invitePin)}
-        if(live()&&AUTH&&asMe)upd.createdUid=AUTH.auth.currentUser?.uid||null;
+        let invitePin=null;if(!asMe){invitePin=randPin();upd.pinHash=await hashPin(invitePin)}
         await store.doc('players/'+nidv).set({...upd,yellow:0,red:0,cardLog:[],admin:first,status:(first||!asMe)?'approved':'pending',createdAt:Date.now()});
-        if(live()&&AUTH){const pn=asMe?pin:invitePin;const msg=await savePin(nidv,pn);if(msg){e.target.disabled=false;toast('Creado, pero el PIN no se guardó: '+msg);return}
-          if(asMe){const lm=await doLogin({id:nidv,hasPin:true},pn);if(lm){toast(lm);e.target.disabled=false}return}}
         if(asMe){setMe(nidv);close();toast(first?'¡Grupo creado! Eres el admin 👑':'Solicitud enviada ⏳')}
         else{close();showInvite(name,invitePin)}
       }catch(x){e.target.disabled=false;err(x)}
@@ -3394,7 +3332,7 @@ function profile(id){
       ${isAdmin()&&id!==me?`<button class="btn sm" id="adm">${p.admin?'Quitar admin':'Hacer admin'}</button>`:''}
       ${isAdmin()&&id!==me&&p.guest?`<button class="btn sm" id="mrg">🔗 Ya tiene usuario: fusionar</button>`:''}
       ${isAdmin()&&id!==me?`<button class="btn sm dan" id="del">Borrar</button>`:''}
-      ${isAdmin()&&id!==me?`<button class="btn sm" id="rpin">${hasPinP(p)?'Nuevo PIN':'Generar PIN'}</button>`:''}${id===me&&live()?`<button class="btn sm" id="mpin">🔐 Cambiar mi PIN</button>`:''}
+      ${isAdmin()&&id!==me?`<button class="btn sm" id="rpin">${p.pinHash?'Nuevo PIN':'Generar PIN'}</button>`:''}
     </div>`,
   md=>{
     const q=x=>md.querySelector(x);
@@ -3403,8 +3341,7 @@ function profile(id){
     q('#unc')&&(q('#unc').onclick=async()=>{const log=[...(p.cardLog||[])];const last=log.pop();const t=last?.type||(p.red?'red':'yellow');
       try{await store.doc('players/'+id).update(t==='red'?{red:Math.max(0,(p.red||0)-1),cardLog:log}:{yellow:Math.max(0,(p.yellow||0)-1),cardLog:log});close();toast('Tarjeta perdonada 🙏')}catch(e){err(e)}});
     q('#adm')&&(q('#adm').onclick=async()=>{try{await store.doc('players/'+id).update({admin:!p.admin});close();toast(p.admin?'Ya no es admin':'Ahora es admin')}catch(e){err(e)}});
-    q('#mpin')&&(q('#mpin').onclick=()=>newPinForm(me,false));
-    q('#rpin')&&(q('#rpin').onclick=async()=>{const np=randPin();const msg=await savePin(id,np);if(msg){toast(msg);return}close();showInvite(p.name,np,true)});
+    q('#rpin')&&(q('#rpin').onclick=async()=>{const np=randPin();try{await store.doc('players/'+id).update({pinHash:await hashPin(np)});close();showInvite(p.name,np,true)}catch(e){err(e)}});
     q('#mrg')&&(q('#mrg').onclick=()=>mergeForm(id));
     q('#del')&&(q('#del').onclick=()=>{const n=matchesWith(id).length;confirmBox('Borrar jugador',`¿Seguro que quieres borrar a <b>${esc(p.name)}</b>?${n?`<br><br>⚠️ Sale en <b>${n} ${n===1?'partido':'partidos'}</b>: ahí se quedará como “???”. Si se ha registrado con otro usuario, mejor usa <b>🔗 Fusionar</b>.`:''}`,'Borrar',async()=>{await store.doc('players/'+id).delete()},true)});
   });
@@ -3458,17 +3395,14 @@ function shrinkImage(file,size){
   });
 }
 // 🔎 Busco jugadores (idea de los partidos abiertos de Playtomic): mensaje para fuera del grupo con día, campo, plazas y nivel.
-function cancelForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;let why=CANCEL_WHY[0];const past=hoursTo(m)<=0;
-  modal(`${mh(past?'No se jugó':'Cancelar partido')}<p class="muted small">${esc(fmtShort(m))} a las ${esc(m.time)} · ${esc(m.venue||'')}. No se borra: queda como cancelado y no cuenta para nada (ni puntos, ni votos, ni tarjetas). Se puede reactivar.${past?'':' A los apuntados les llega un aviso.'}</p>
+function cancelForm(mid){const m=S.matches[mid];if(!m)return;let why=CANCEL_WHY[0];
+  modal(`${mh('Cancelar partido')}<p class="muted small">${esc(fmtShort(m))} · ${esc(m.venue||'')}. No se borra: queda como cancelado y no cuenta para nada (ni puntos, ni votos, ni tarjetas). Se puede reactivar.</p>
     <h3>¿Por qué?</h3><div class="opts" id="cw">${CANCEL_WHY.map((w,i)=>`<button class="opt ${i===0?'on':''}" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>
-    <input id="cwo" maxlength="60" placeholder="Cuéntalo en pocas palabras" style="display:none;margin-top:10px">
-    <button class="btn pri full" id="sv" style="margin-top:18px">❌ ${past?'Marcar como no jugado':'Cancelar partido'}</button>`,
-  md=>{const wo=md.querySelector('#cwo');md.querySelectorAll('#cw .opt').forEach(b=>b.onclick=()=>{why=b.dataset.v;wo.style.display=why===CANCEL_WHY[CANCEL_WHY.length-1]?'':'none';if(wo.style.display==='')wo.focus();md.querySelectorAll('#cw .opt').forEach(x=>x.classList.toggle('on',x===b))});
-    md.querySelector('#sv').onclick=async e=>{let w=why;if(w===CANCEL_WHY[CANCEL_WHY.length-1]&&wo.value.trim())w='🤷 '+wo.value.trim();
-      e.target.disabled=true;try{await store.doc('matches/'+mid).update({status:'cancelled',cancel:{why:w,by:me,at:Date.now()},open:null});close();
-      const txt=`❌ *Partido cancelado*: ${fmtShort(m)} a las ${m.time} en ${m.venue||'el campo'}. Motivo: ${w.replace(/^\S+\s/,'')}. ¡Otra vez será!`;
-      if(past){toast('Marcado como no jugado');return}
-      modal(`${mh('Cancelado')}<p class="muted">A los apuntados les llega un aviso al móvil. Si quieres, pásalo también por el grupo:</p><textarea rows="3" readonly style="margin-top:10px">${esc(txt)}</textarea><button class="btn pri full" id="cp" style="margin-top:12px">📲 Copiar aviso</button>`,md2=>md2.querySelector('#cp').onclick=()=>copyText(txt,'Copiado 📲',md2.querySelector('textarea')))}catch(x){e.target.disabled=false;err(x)}}})}
+    <button class="btn pri full" id="sv" style="margin-top:18px">🌧️ Cancelar partido</button>`,
+  md=>{md.querySelectorAll('#cw .opt').forEach(b=>b.onclick=()=>{why=b.dataset.v;md.querySelectorAll('#cw .opt').forEach(x=>x.classList.toggle('on',x===b))});
+    md.querySelector('#sv').onclick=async e=>{e.target.disabled=true;try{await store.doc('matches/'+mid).update({status:'cancelled',cancel:{why,by:me,at:Date.now()},open:null});close();
+      const txt=`${why.split(' ')[0]} *Partido cancelado*: ${fmtShort(m)} a las ${m.time}h en ${m.venue||'el campo'}. Motivo: ${why.replace(/^\S+\s/,'')}. ¡Otra vez será!`;
+      modal(`${mh('Cancelado')}<p class="muted">Avisa al grupo:</p><textarea rows="3" readonly style="margin-top:10px">${esc(txt)}</textarea><button class="btn pri full" id="cp" style="margin-top:12px">📲 Copiar aviso</button>`,md2=>md2.querySelector('#cp').onclick=()=>copyText(txt,'Copiado 📲',md2.querySelector('textarea')))}catch(x){e.target.disabled=false;err(x)}}})}
 function buscoText(m,note){const L=lineup(m),n=m.slots||10,need=n-L.in.length;const st=computeStats();
   const lv=L.in.map(p=>st[p]?.level||START_LV);const avg=lv.length?lv.reduce((a,b)=>a+b,0)/lv.length:START_LV;
   const word=avg<2.5?'tranquilo (de risas)':avg<3.5?'medio':'alto (se corre)';const org=m.createdBy&&P(m.createdBy)?m.createdBy:me;const ph=P(org)?.phone;
@@ -4293,7 +4227,7 @@ function pollCard(p){
   const{c,n}=pollCounts(p);const mine=(S.pollVotes[`${p.id}__${me}`]?.picks)||[];const max=Math.max(1,...c.map(a=>a.length));const free=pollFree(p);
   const vs=[...new Set((p.options||[]).map(o=>optVenue(p,o)))];
   const sub=free?`${p.multi?'Puedes marcar varias':'Una respuesta'} · cierra ${esc(ago2(+p.until||((p.createdAt||0)+POLL_FREE_DAYS*864e5)))}`:`${vs.length===1?esc(vs[0]||'Campo por decidir'):'Varios campos'}${p.format?` · ${esc(p.format)}`:''}`;
-  let x=`<div class="poll"><div class="row"><span class="sp"><span class="pill red">${free?'💬 Encuesta':'⚽ Encuesta'}</span><div class="t1" style="margin-top:8px;white-space:pre-line">${esc(p.title||'¿Qué día os viene?')}</div><div class="muted small" style="margin-top:2px">${sub} · ${n} ${n===1?'ha respondido':'han respondido'}${p.createdBy&&P(p.createdBy)?` · de ${esc(pname(p.createdBy))}`:''}</div></span></div>`;
+  let x=`<div class="poll"><div class="row"><span class="sp"><span class="pill red">${free?'💬 Encuesta':'⚽ Encuesta'}</span><div class="t1" style="margin-top:8px">${esc(p.title||'¿Qué día os viene?')}</div><div class="muted small" style="margin-top:2px">${sub} · ${n} ${n===1?'ha respondido':'han respondido'}${p.createdBy&&P(p.createdBy)?` · de ${esc(pname(p.createdBy))}`:''}</div></span></div>`;
   (p.options||[]).forEach((o,i)=>{const on=mine.includes(i);const top=c[i].length===max&&c[i].length>0;
     x+=`<button class="popt ${on?'on':''} ${top?'top':''}" data-act="pollVote" data-id="${esc(p.id)}" data-i="${i}">
       <span class="pchk">${on?'✓':''}</span>
@@ -4302,7 +4236,6 @@ function pollCard(p){
       <span class="pfaces">${c[i].slice(0,7).map(q=>`<span class="f">${face(q)}</span>`).join('')}${c[i].length>7?`<span class="more">+${c[i].length-7}</span>`:''}</span>
       ${c[i].length?`<span class="pnames">${c[i].slice(0,6).map(q=>esc(q===me?'Tú':pname(q))).join(', ')}${c[i].length>6?` y ${c[i].length-6} más`:''}</span>`:''}</span>
       <span class="pn">${c[i].length}</span></button>`});
-  if(free&&p.addOk&&me&&(p.options||[]).length<12)x+=`<button class="btn sm ghost" style="margin-top:8px;margin-right:6px" data-act="pollAdd" data-id="${esc(p.id)}">＋ Añadir opción</button>`;
   if(n)x+=`<button class="btn sm ghost" style="margin-top:8px" data-act="pollWho" data-id="${esc(p.id)}">👀 Ver quién ha votado</button>`;
   x+=`<p class="small muted" style="margin-top:8px">${free?(p.multi?'Marca todas las que quieras.':'Marca una. Puedes cambiarla cuando quieras.'):'Marca todas las opciones que te vengan bien.'}</p>`;
   if(isAdmin()||p.createdBy===me)x+=`<div class="pacts">${free?'':`<button class="btn pri sm" data-act="pollConvoke" data-id="${esc(p.id)}">✅ Convocar el más votado</button>`}<button class="btn sm ghost" data-act="pollShare" data-id="${esc(p.id)}">📲 WhatsApp</button><button class="btn sm ghost" data-act="pollClose" data-id="${esc(p.id)}">Cerrar</button></div>`;
@@ -4325,33 +4258,29 @@ async function pollVote(pid,i){
 function pollForm(){
   if(!me){pickMe();return}
   const base=new Date();const opts=[2,3,4].map(k=>{const d=new Date(base);d.setDate(d.getDate()+((k-d.getDay()+7)%7||7));return{date:ymd(d),time:'21:00'}});
-  let fmt='Fut7',kind='free',multi=false,dur=POLL_FREE_DAYS,addOk=true;
+  let fmt='Fut7',kind='match',multi=false;
   const vopts=sel=>`<option value="">${sel===undefined?'Campo por decidir':'Mismo campo que arriba'}</option>${VENUES.map(v=>`<option>${esc(v.n)}</option>`).join('')}`;
   const row=(o,i)=>`<div class="popr popr2" data-i="${i}"><div class="grid2" style="grid-template-columns:1fr 1fr auto"><input type="date" value="${o.date}" class="pd" min="${dateMin()}" max="${dateMax()}"><input type="time" value="${o.time}" class="pt"><button class="iconbtn prm" style="width:44px">✕</button></div><select class="pvv" style="margin-top:8px">${vopts(1)}</select></div>`;
-  const frow=(t,i)=>`<div class="popf grid2" style="margin-top:8px;grid-template-columns:1fr auto"><input class="pft" maxlength="100" placeholder="Opción ${i+1}" value="${esc(t||'')}"><button class="iconbtn prm" style="width:44px">✕</button></div>`;
+  const frow=(t,i)=>`<div class="popf grid2" style="margin-top:8px;grid-template-columns:1fr auto"><input class="pft" maxlength="60" placeholder="Opción ${i+1}" value="${esc(t||'')}"><button class="iconbtn prm" style="width:44px">✕</button></div>`;
   modal(`${mh('Nueva encuesta')}
-    <div class="ptype opts" id="pk"><button class="opt on" data-v="free">💬 Lo que quieras</button><button class="opt" data-v="match">⚽ Elegir día de partido</button></div>
-    <div id="kMatch" style="display:none"><p class="muted small">Propón opciones (como mucho a una semana vista). Puedes repetir el mismo día con otra hora o en otro campo. Cada uno marca las que puede y luego convocas la más votada con un toque.</p>
+    <div class="ptype opts" id="pk"><button class="opt on" data-v="match">⚽ Convocar partido</button><button class="opt" data-v="free">💬 Pregunta libre</button></div>
+    <div id="kMatch"><p class="muted small">Propón opciones (como mucho a una semana vista). Puedes repetir el mismo día con otra hora o en otro campo. Cada uno marca las que puede y luego convocas la más votada con un toque.</p>
       <label>Pregunta</label><input id="pq" value="¿Qué día os viene?" maxlength="60">
       <label>Campo para todas (opcional)</label><select id="pv">${vopts()}</select>
       <label>Opciones</label><div id="rows">${opts.map(row).join('')}</div>
       <button class="btn sm ghost" id="add" style="margin-top:8px">＋ Añadir opción</button>
       <label>Formato</label><div class="opts" id="pf">${Object.keys(FORMATS).map(k=>`<button class="opt ${k===fmt?'on':''}" data-v="${k}">${k}</button>`).join('')}</div></div>
-    <div id="kFree"><p class="muted small">Cualquier cosa: cena de Navidad, camisetas, cambiar de campo, quién lleva el balón…</p>
-      <label>Pregunta</label><textarea id="fq" rows="2" placeholder="¿Cena de Navidad el 20 o el 27?" maxlength="200"></textarea>
+    <div id="kFree" style="display:none"><p class="muted small">Pregunta lo que quieras: cena de Navidad, camisetas nuevas, cambiar de campo… Se cierra sola a los ${POLL_FREE_DAYS} días.</p>
+      <label>Pregunta</label><input id="fq" placeholder="¿Cena de Navidad el 20 o el 27?" maxlength="80">
       <label>Opciones</label><div id="frows">${['',''].map(frow).join('')}</div>
-      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm ghost" id="fadd">＋ Añadir opción</button><button class="btn sm ghost" id="fyn">👍 Sí / 👎 No</button></div>
-      <label>Respuestas</label><div class="opts" id="pm"><button class="opt on" data-v="0">☝️ Solo una</button><button class="opt" data-v="1">✌️ Varias</button></div>
-      <label>Abierta durante</label><div class="opts" id="pdur">${[[1,'1 día'],[3,'3 días'],[7,'1 semana'],[14,'2 semanas']].map(([d,t])=>`<button class="opt ${d===POLL_FREE_DAYS?'on':''}" data-v="${d}">${t}</button>`).join('')}</div>
-      <label class="row" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--txt);gap:10px;margin-top:14px;font-weight:600"><input type="checkbox" id="padd" checked style="width:22px;height:22px;flex-shrink:0"> Que cualquiera pueda añadir opciones</label></div>
+      <button class="btn sm ghost" id="fadd" style="margin-top:8px">＋ Añadir opción</button>
+      <label>Respuestas</label><div class="opts" id="pm"><button class="opt on" data-v="0">☝️ Solo una</button><button class="opt" data-v="1">✌️ Varias</button></div></div>
     <button class="btn pri full" id="sv" style="margin-top:20px">Lanzar encuesta</button>`,
   md=>{
     const bind=()=>{md.querySelectorAll('#rows .prm').forEach(b=>b.onclick=()=>{if(md.querySelectorAll('.popr').length>2)b.closest('.popr').remove();else toast('Mínimo 2 opciones')});
       md.querySelectorAll('#frows .prm').forEach(b=>b.onclick=()=>{if(md.querySelectorAll('.popf').length>2)b.closest('.popf').remove();else toast('Mínimo 2 opciones')})};bind();
     md.querySelectorAll('#pk .opt').forEach(b=>b.onclick=()=>{kind=b.dataset.v;md.querySelectorAll('#pk .opt').forEach(x=>x.classList.toggle('on',x===b));md.querySelector('#kMatch').style.display=kind==='match'?'':'none';md.querySelector('#kFree').style.display=kind==='free'?'':'none'});
     md.querySelectorAll('#pm .opt').forEach(b=>b.onclick=()=>{multi=b.dataset.v==='1';md.querySelectorAll('#pm .opt').forEach(x=>x.classList.toggle('on',x===b))});
-    md.querySelectorAll('#pdur .opt').forEach(b=>b.onclick=()=>{dur=+b.dataset.v;md.querySelectorAll('#pdur .opt').forEach(x=>x.classList.toggle('on',x===b))});
-    md.querySelector('#fyn').onclick=()=>{md.querySelector('#frows').innerHTML=['👍 Sí','👎 No'].map(frow).join('');bind()};
     md.querySelector('#add').onclick=()=>{const rs=md.querySelectorAll('.popr');const n=rs.length;if(n>=8){toast('Máximo 8 opciones');return}
       const last=rs[n-1];const o=last?{date:last.querySelector('.pd').value,time:last.querySelector('.pt').value||'21:00'}:{date:ymd(new Date()),time:'21:00'};
       md.querySelector('#rows').insertAdjacentHTML('beforeend',row(o,n));bind()};
@@ -4364,7 +4293,7 @@ function pollForm(){
         const options=[...md.querySelectorAll('.pft')].map(i=>i.value.trim()).filter(Boolean).map(text=>({text}));
         if(options.length<2){toast('Pon al menos 2 opciones');return}
         if(new Set(options.map(o=>o.text.toLowerCase())).size!==options.length){toast('Hay opciones repetidas');return}
-        doc={kind:'free',title,options,multi,until:Date.now()+dur*864e5,addOk:!!md.querySelector('#padd')?.checked};
+        doc={kind:'free',title,options,multi,until:Date.now()+POLL_FREE_DAYS*864e5};
       }else{
         const options=[...md.querySelectorAll('.popr')].map(r=>{const o={date:r.querySelector('.pd').value,time:r.querySelector('.pt').value||'21:00'};const v=r.querySelector('.pvv').value;if(v)o.venue=v;return o}).filter(o=>o.date);
         if(options.length<2){toast('Pon al menos 2 opciones');return}
@@ -4552,25 +4481,22 @@ function gateView(){
       <button class="btn pri full" style="margin-top:16px" data-act="gateJoin">Crear mi jugador</button></div>`;
   }else{
     h+=`<div class="gcard"><div style="font-size:40px">🔒</div><h2 style="justify-content:center;margin:8px 0 4px">Grupo privado</h2><p class="muted">Solo pueden entrar los jugadores aprobados por el admin.</p>
-      ${live()&&S.hintMe?'<div class="banner" style="margin-top:14px;text-align:left;border-color:rgba(255,212,0,.6);background:rgba(255,212,0,.1)"><span class="e">🔐</span><span class="small"><b>Seguridad nueva.</b> Entra una vez con tu nombre y tu PIN de siempre: te pedirá uno nuevo de 6 cifras.</span></div>':''}
       <button class="btn wht full" style="margin-top:16px" data-act="gateLogin">🔑 Ya soy del grupo</button>
-      <button class="btn pri full" style="margin-top:10px" data-act="gateJoin">🙋 Quiero entrar</button>
-      ${live()?'<button class="btn ghost sm full" style="margin-top:10px" data-act="gAdmin">👑 Soy admin: entrar con Google</button>':''}</div>`;
+      <button class="btn pri full" style="margin-top:10px" data-act="gateJoin">🙋 Quiero entrar</button></div>`;
   }
   h+=`<button class="btn ghost sm" style="margin-top:18px" data-act="install">📲 Cómo instalar la app</button>
     <div class="small muted" style="margin-top:22px">Un proyecto creado por <b style="color:var(--txt)">${esc(CREATOR)}</b></div></div>`;
   return h;
 }
-function loginForm(pre){if(pre===undefined&&S.hintMe&&P(S.hintMe))pre=P(S.hintMe).name;
-  modal(`${mh('Entrar')}<p class="muted small">Escribe tu nombre o mote tal y como está en el grupo y tu PIN.${live()?' Si aún tienes el PIN viejo de 4 cifras, mételo: te pedirá uno nuevo de 6.':''}</p>
-    <label>Nombre</label><input id="ln" autocomplete="off" autocapitalize="words" placeholder="Tu nombre o mote" value="${esc(pre||'')}"><div id="sug"></div>
-    <label>PIN</label><input id="lp" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="current-password" style="letter-spacing:.35em;font-family:Anton;font-size:22px">
+function loginForm(){
+  modal(`${mh('Entrar')}<p class="muted small">Escribe tu nombre o mote tal y como está en el grupo y tu PIN.</p>
+    <label>Nombre</label><input id="ln" autocomplete="off" autocapitalize="words" placeholder="Tu nombre o mote"><div id="sug"></div>
+    <label>PIN</label><input id="lp" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" style="letter-spacing:.4em;font-family:Anton;font-size:22px">
     <p class="small" id="lerr" style="color:var(--red2);min-height:18px;margin-top:8px"></p>
     <button class="btn pri full" id="sv" style="margin-top:6px">Entrar</button>
-    <p class="muted small" style="margin-top:12px">¿No tienes PIN o lo has olvidado? Pídeselo al admin.</p>
-    ${live()?'<button class="btn ghost sm full" style="margin-top:10px" data-act="gAdmin">👑 Soy admin: entrar con Google</button>':''}`,
+    <p class="muted small" style="margin-top:12px">¿No tienes PIN o lo has olvidado? Pídeselo al admin.</p>`,
   md=>{
-    const ln=md.querySelector('#ln'),lp=md.querySelector('#lp'),er=md.querySelector('#lerr');setTimeout(()=>(pre?lp:ln).focus(),60);
+    const ln=md.querySelector('#ln'),lp=md.querySelector('#lp'),er=md.querySelector('#lerr');setTimeout(()=>ln.focus(),60);
     ln.oninput=()=>{const q=ln.value.trim().toLowerCase();const s=q.length<2?[]:Object.values(S.players).filter(p=>p.name.toLowerCase().startsWith(q)).slice(0,4);
       md.querySelector('#sug').innerHTML=s.map(p=>`<button class="opt" style="margin:6px 6px 0 0" data-n="${esc(p.name)}">${esc(p.name)}</button>`).join('');
       md.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ln.value=b.dataset.n;md.querySelector('#sug').innerHTML='';lp.focus()})};
@@ -4578,11 +4504,10 @@ function loginForm(pre){if(pre===undefined&&S.hintMe&&P(S.hintMe))pre=P(S.hintMe
       er.textContent='';const n=ln.value.trim().toLowerCase(),pin=lp.value.trim();
       const p=Object.values(S.players).find(x=>x.name.toLowerCase()===n);
       if(!p){er.textContent='No encuentro ese nombre en el grupo.';return}
-      if(!hasPinP(p)){er.textContent='Ese jugador no tiene PIN todavía. Pídeselo al admin.';return}
-      if(!/^\d{4}(\d{2})?$/.test(pin)){er.textContent='El PIN son 6 números (o 4 si es el viejo).';return}
-      e.target.disabled=true;e.target.textContent='Comprobando…';
-      const msg=await doLogin(p,pin);if(msg){er.textContent=msg;lp.value='';e.target.disabled=false;e.target.textContent='Entrar';return}
-      if(!live()){close();toast(isPending(p.id)?'Tu solicitud sigue pendiente ⏳':`¡Hola, ${p.name}! 👋`)}
+      if(!p.pinHash){er.textContent='Ese jugador no tiene PIN todavía. Pídeselo al admin.';return}
+      if(!/^\d{4}$/.test(pin)){er.textContent='El PIN son 4 números.';return}
+      if(await hashPin(pin)!==p.pinHash){er.textContent='PIN incorrecto.';lp.value='';return}
+      setMe(p.id);close();toast(isPending(p.id)?'Tu solicitud sigue pendiente ⏳':`¡Hola, ${p.name}! 👋`);
     };
   });
 }
@@ -4817,11 +4742,6 @@ function adminSection(){
       <div class="cambar"><i style="width:${pc}%"></i></div><div class="small muted">Cobrado <b style="color:var(--txt)">${eur2(c.got)}</b> de ${eur2(c.cost)}${c.owed?` · pendiente de pagar ${eur2(c.owed)}`:''} · ${c.n} ${c.n===1?'partido grabado':'partidos grabados'} · ${c.subs} ${c.subs===1?'suscrito':'suscritos'}${c.got<c.cost&&c.subs?` · al ritmo de ${c.subs} suscritos, faltan unos ${Math.ceil((c.cost-c.got)/(c.subs*VID_FEE))} partidos grabados`:''}</div></div>`})():''}
     <div class="box" style="margin-bottom:10px"><b>✏️ Contenido de la app</b><div class="small muted" style="margin-top:2px">Cámbialo aquí y se actualiza para todos al momento, sin tocar el HTML.</div>
       <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="bcast">📣 Aviso al grupo</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
-    ${(()=>{const ids=approvedIds().filter(i=>!P(i).guest),ok=ids.filter(i=>P(i).authAt),adm=Object.values(S.players).filter(p=>p.admin&&p.status!=='pending'),g=adm.filter(p=>p.googleAt),ab=S.config.app?.autoBackup;
-      return `<div class="box" style="margin-bottom:10px"><b>🔐 Seguridad</b><div class="small muted" style="margin-top:4px;line-height:1.6">
-        ${ok.length}/${ids.length} jugadores ya han entrado con el sistema nuevo${ok.length<ids.length?` · faltan: ${ids.filter(i=>!P(i).authAt).slice(0,8).map(i=>esc(pname(i))).join(', ')}${ids.length-ok.length>8?'…':''}`:' ✅'}<br>
-        Admins con Google: ${g.length}/${adm.length}${adm.length>g.length?` · falta: ${adm.filter(p=>!p.googleAt).map(p=>esc(p.name)).join(', ')}`:' ✅'}<br>
-        Copia automática diaria: ${ab?`última ${ago(ab)}`:'<b style="color:var(--txt)">todavía no se ha hecho</b> (se hace a las 4:00)'}</div></div>`})()}
     <div class="box" style="margin-bottom:10px"><div class="row"><span class="sp"><b>💾 Copia de seguridad</b><br><span class="small muted">${S.config.app?.lastBackup?`Última: ${new Date(S.config.app.lastBackup).toLocaleDateString('es-ES')}${(Date.now()-S.config.app.lastBackup)>30*864e5?' · ⚠️ hace más de un mes':''}`:'Nunca se ha hecho'}</span></span><button class="btn sm wht" data-act="backup">Descargar</button></div></div>
     <div class="box" style="margin-bottom:10px"><b>🔁 Partidos fijos</b>
     ${recRules().map((r,i)=>{const occ=nextOcc(r),oa=openAt(r,occ);return `<button class="pay" style="width:100%;text-align:left" data-act="recEdit" data-i="${i}"><span class="sp"><b>${WD[r.wd]}s ${esc(r.time)}</b> · ${esc(r.venue)}<br><span class="small muted" style="font-weight:500">${r.active?`Se abre el ${DIA[r.openWd]} a las ${esc(r.openTime)} · próximo ${occ.getDate()}/${occ.getMonth()+1}`:'Pausado'}</span></span><span class="muted">›</span></button>`}).join('')||'<p class="small muted" style="margin-top:6px">Ninguno todavía.</p>'}
@@ -5001,7 +4921,7 @@ document.addEventListener('click',e=>{
     case'duelVoid':confirmBox('Anular duelo','Se anula el reto y nadie paga. Úsalo si se ha quedado atascado.','Anular',async()=>{await store.doc('duels/'+id).update({status:'cancelled',voidBy:me,voidAt:Date.now()})},true);break;
     case'duelCancel':confirmBox('Retirar duelo','Se anula el reto.','Retirar',async()=>{await store.doc('duels/'+id).update({status:'cancelled'})},true);break;
     case'arcNow':a.disabled=true;archiveOld(true).then(n=>{toast(n?`Archivados ${n} documentos 📦`:'No hay nada que archivar todavía (se archivan los meses cerrados hace más de '+ARC_DAYS+' días)');render()});break;
-    case'guestAccess':{const p=P(id);confirmBox('Darle acceso a '+esc(p.name),'Le creamos un PIN para que entre en la app con su nombre. Conserva sus partidos, goles y nivel.','🔑 Crear PIN',async()=>{const np=randPin();if(live()){const msg=await savePin(id,np);if(msg){toast(msg);return}await store.doc('players/'+id).update({guest:false,accessAt:Date.now()})}else await store.doc('players/'+id).update({pinHash:await hashPin(np),guest:false,accessAt:Date.now()});showInvite(p.name,np);S.keepModal=true},false);break}
+    case'guestAccess':{const p=P(id);confirmBox('Darle acceso a '+esc(p.name),'Le creamos un PIN para que entre en la app con su nombre. Conserva sus partidos, goles y nivel.','🔑 Crear PIN',async()=>{const np=randPin();await store.doc('players/'+id).update({pinHash:await hashPin(np),guest:false,accessAt:Date.now()});showInvite(p.name,np);S.keepModal=true},false);break}
     case'board':boardModal();break;
     case'paper':paperModal();break;
     case'keepers':keeperForm(id);break;
@@ -5040,9 +4960,6 @@ document.addEventListener('click',e=>{
       store.doc('feedback/'+nid()).set({text:t,pid:me||null,at:Date.now()}).then(()=>{$('#fbt').value='';toast('¡Gracias! Recibido 🙌')}).catch(err);break}
     case'fbDel':store.doc('feedback/'+id).delete().catch(err);break;
     case'pollVote':pollVote(id,+a.dataset.i);break;
-    case'pollAdd':{const p=S.polls[id];if(!p||!me)break;const t=(prompt('Nueva opción:')||'').trim().slice(0,100);if(!t)break;
-      if((p.options||[]).some(o=>(o.text||'').toLowerCase()===t.toLowerCase())){toast('Esa opción ya está');break}
-      store.doc('polls/'+id).update({options:[...(p.options||[]),{text:t,by:me}]}).then(()=>toast('Opción añadida ✅')).catch(err);break}
     case'pollConvoke':pollConvoke(id);break;
     case'pollShare':copyPoll(id);break;
     case'fixGhost':ghostForm(id);break;
@@ -5058,7 +4975,6 @@ document.addEventListener('click',e=>{
     case'cal':calModal(id);break;
     case'wrapped':if(!wrapOn()&&!isAdmin())break;openWrapped(id,a.closest('.md')?seasonOfDate(new Date()):S.season);break;
     case'gateLogin':loginForm();break;
-    case'gAdmin':googleAdmin();break;
     case'gateJoin':playerForm(null,true);break;
     case'pendCancel':confirmBox('Cancelar solicitud','Se borra tu solicitud para entrar.','Cancelar solicitud',async()=>{await store.doc('players/'+me).delete();setMe(null)},true);break;
     case'pendCopy':{const adm=Object.values(S.players).filter(p=>p.admin).map(p=>p.name)[0]||'';copyText(`Hola ${adm}, he pedido entrar en ${APP_NAME.join('')} como "${pname(me)}". ¿Me apruebas? 🙏`,'Copiado. Mándaselo por WhatsApp 📲');break}
@@ -5074,7 +4990,6 @@ document.addEventListener('click',e=>{
     case'subMsg':subModal(id,(P(me)?.cardLog||[]).some(c=>c.prov&&c.mid===id&&c.type==='red'));break;
     case'voteSkip':S._voteSkip=true;render();break;
     case'updNav':{const t=document.getElementById('updt');if(t)t.scrollBy({left:t.clientWidth*(+a.dataset.d),behavior:'smooth'});break}
-    case'updHideAll':{let s={};try{s=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){};liveUpdates().forEach(u=>s[updKey(u)]=1);try{localStorage.setItem('fifa07_upd',JSON.stringify(s))}catch(e){};render();break}
     case'updHide':{let s={};try{s=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){};s[id]=1;try{localStorage.setItem('fifa07_upd',JSON.stringify(s))}catch(e){};render();break}
     case'instHide':S.instHidden=true;try{localStorage.setItem('fifa07_insthide','1')}catch(e){};render();break;
     case'goAdmin':S.tab='info';render();setTimeout(()=>document.getElementById('admin')?.scrollIntoView({behavior:'smooth'}),50);break;
@@ -5102,15 +5017,6 @@ async function firebaseStore(cfg){
   const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
   const fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const fb=app.initializeApp(cfg);
-  // 🔐 Sesión: cada móvil entra (anónimo) y el servidor le pone la etiqueta del jugador al meter su PIN
-  try{const [au,fn]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-functions.js`)]);
-    const auth=au.getAuth(fb);await new Promise(r=>{const u=au.onAuthStateChanged(auth,()=>{u();r()})});
-    if(!auth.currentUser)await au.signInAnonymously(auth);
-    const fns=fn.getFunctions(fb,'us-central1');
-    const readClaims=async force=>{try{S.claims=(await auth.currentUser.getIdTokenResult(!!force)).claims||{}}catch(e){S.claims={}}};
-    await readClaims(false);
-    AUTH={au,auth,call:async(n,d)=>(await fn.httpsCallable(fns,n)(d||{})).data,refresh:async()=>{await auth.currentUser.getIdToken(true);await readClaims(true)}};
-  }catch(e){console.warn('auth',e);S.claims={};S.authErr=(e&&e.code)||'auth'}
   // Caché en el móvil (IndexedDB): al abrir, la app pinta al instante con lo guardado y luego se sincroniza.
   const mk=(id,cache)=>{const o={ignoreUndefinedProperties:true};if(cache){try{o.localCache=fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}catch(e){}}
     try{return id==='(default)'?fs.initializeFirestore(fb,o):fs.initializeFirestore(fb,o,id)}catch(e){delete o.localCache;return id==='(default)'?fs.initializeFirestore(fb,o):fs.initializeFirestore(fb,o,id)}};
@@ -5280,7 +5186,6 @@ function sub(col){
     S.ready[col]=1;
     if(isAdmin()){setTimeout(()=>archiveOld(false),4000);setTimeout(penalizeNoVote,2500)}setTimeout(fixLateCards,3500);
     if(col==='players'&&me&&!o[me]&&snap.docs.length)me=null;
-    if(col==='players'&&live()&&AUTH&&me&&o[me]&&o[me].status!=='pending'&&!S.claims?.m&&!S._refr){S._refr=1;setTimeout(async()=>{try{await AUTH.refresh();if(S.claims?.m)location.reload()}catch(e){}S._refr=0},2500)}
     scheduleRender();
     if(col==='matches'||col==='config'||col==='players')setTimeout(ensureRecurring,500);
     if(col==='matches'&&!S._deep){const q=new URLSearchParams(location.search).get('m');if(q){S._deep=1;setTimeout(()=>{if(S.matches[q]&&me)openMatch(q)},600)}}
@@ -5291,7 +5196,6 @@ function sub(col){
   $('#logo').innerHTML=`${esc(APP_NAME[0])}<b>${esc(APP_NAME[1])}</b>${BETA?'<span class="beta">BETA</span>':''}<small>${esc(SLOGAN)}</small>`;document.title=APP_NAME.join('')+' · Pachangas';
   try{store=wrapStore(FIREBASE_CONFIG?await firebaseStore(FIREBASE_CONFIG):demoStore())}
   catch(e){console.error(e);storeErr=true;render();return}
-  if(live()&&AUTH){const cp=S.claims?.pid||null;if(me!==cp){S.hintMe=me;me=cp}}
   ALLCOLS.forEach(sub);
   setInterval(()=>{ensureRecurring();penalizeNoVote();fixLateCards();if(!S.sheet&&!document.querySelector('.md'))render()},60000);
 })();
