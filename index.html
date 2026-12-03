@@ -2229,6 +2229,7 @@ function matchDetail(m,st){
   if(played&&canManage(m))x+=`<button class="btn sm" data-act="result" data-id="${esc(m.id)}">✏️ Editar resultado</button>`;
   if(!played&&h>0)x+=`<button class="btn sm" data-act="cal" data-id="${esc(m.id)}">📅 Calendario</button>`;
   if(!played)x+=`<button class="btn sm" data-act="editMatch" data-id="${esc(m.id)}">✏️ Editar</button>`;
+  else if(isAdmin())x+=`<button class="btn sm" data-act="editMatch" data-id="${esc(m.id)}">✏️ Editar datos</button>`; // admins: formato, campo, hora… también de partidos ya jugados
   if(canManage(m)&&!played)x+=`<button class="btn sm" data-act="cancelMatch" data-id="${esc(m.id)}">❌ Cancelar partido</button>`;
   if(isAdmin()||m.createdBy===me)x+=`<button class="btn sm dan" data-act="delMatch" data-id="${esc(m.id)}">🗑 Borrar</button>`;
   x+=`</div>`;
@@ -2660,8 +2661,9 @@ function matchForm(id,pre){
   const t=new Date();t.setDate(t.getDate()+((4-t.getDay()+7)%7||7));
   let fmt=src.format||'Fut7';
   const known=!src.venue||VENUES.some(v=>v.n===src.venue);
-  modal(`${mh(m?'Editar partido':'Convocar pachanga')}
-    <div class="grid2"><div><label>Día</label><input type="date" id="d" value="${src.date||ymd(t)}" min="${dateMin()}" max="${dateMax()}"></div><div><label>Hora</label><input type="time" id="t" value="${src.time||'21:00'}"></div></div>
+  const wasPlayed=!!(m&&m.status==='played');
+  modal(`${mh(m?'Editar partido':'Convocar pachanga')}${wasPlayed?'<p class="muted small">Partido ya jugado: puedes corregir formato, campo, día y hora. Los puntos y rankings se recalculan solos.</p>':''}
+    <div class="grid2"><div><label>Día</label><input type="date" id="d" value="${src.date||ymd(t)}" ${wasPlayed?'':`min="${dateMin()}" max="${dateMax()}"`}></div><div><label>Hora</label><input type="time" id="t" value="${src.time||'21:00'}"></div></div>
     <label>Campo</label><select id="v">${(()=>{const fsx=fieldStats();return VENUES.map(v=>{const r=fsx[normV(v.n)];return `<option value="${esc(v.n)}" ${src.venue===v.n?'selected':''}>${esc(v.n)}${r?` · ★${r.avg.toFixed(1)}`:''}</option>`}).join('')})()}<option value="__" ${!known?'selected':''}>Otro…</option></select>
     <input id="vo" placeholder="Nombre del campo" value="${!known?esc(src.venue):''}" style="display:${!known?'':'none'};margin-top:6px">
     <label>Formato</label><div class="opts" id="f">${Object.keys(FORMATS).map(k=>`<button class="opt ${k===fmt?'on':''}" data-v="${k}">${k}</button>`).join('')}</div>
@@ -2681,7 +2683,7 @@ function matchForm(id,pre){
       const date=md.querySelector('#d').value,time=md.querySelector('#t').value;
       if(!date||!time){toast('Falta día u hora');return}
       const venue=v.value==='__'?vo.value.trim():v.value;
-      if(!m||m.date!==date||m.time!==time){const ae=aheadErr(date,time);if(ae){toast('📅 '+ae);return}}
+      if(!wasPlayed&&(!m||m.date!==date||m.time!==time)){const ae=aheadErr(date,time);if(ae){toast('📅 '+ae);return}}
       const dup=findDup(date,time,venue,id);
       if(dup){modal(`${mh('Ya existe ese partido')}<p class="muted">Ya hay una pachanga el <b style="color:var(--txt)">${esc(fmtShort(dup))} a las ${esc(dup.time)}</b> en <b style="color:var(--txt)">${esc(dup.venue||'')}</b>. No se pueden crear dos iguales.</p><button class="btn pri full" style="margin-top:16px" data-act="open" data-id="${esc(dup.id)}">Ver ese partido</button>`);return}
       const data={date,time,venue,format:fmt,slots:Math.max(2,+md.querySelector('#sl').value||FORMATS[fmt]),price:md.querySelector('#pr').value.trim().replace(',','.'),bizum:md.querySelector('#bz').value.trim(),notes:md.querySelector('#no').value.trim()};
