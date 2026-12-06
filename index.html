@@ -210,7 +210,7 @@ h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
 .promo .cd{background:var(--red);color:#fff;border-radius:12px;padding:6px 10px;text-align:center;line-height:1}
 .promo .cd b{display:block;font-size:22px}.promo .cd span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
 .promo .tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;letter-spacing:.15em;font-weight:800;padding:5px 9px;border-radius:99px;text-transform:uppercase}
-.updc{margin-bottom:12px}.updt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}.updt::-webkit-scrollbar{display:none}
+.updc{margin-bottom:12px}.updt{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}.updt::-webkit-scrollbar{display:none}
 .updt .banner.upd{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}.banner.upd{align-items:flex-start}.banner.upd .e{margin-top:2px}
 .updx{background:none;border:0;color:var(--mut);font-size:12px;font-weight:700;text-decoration:underline;margin-left:auto;padding:4px}
 .updn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}.updb{width:34px;height:34px;border-radius:50%;background:#fff6bf;color:#2a2200;font-size:20px;font-weight:800;line-height:1;border:1px solid #f3dc5c;display:flex;align-items:center;justify-content:center}
@@ -736,7 +736,9 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
-  {at:'2026-12-06T18:00:00+01:00', e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
+  {at:'2026-12-06T22:00:00+01:00', e:'📣', t:'Busca jugadores con enlace', d:'Si falta gente: partido → 🔎 Busco. El mensaje lleva un enlace; el de fuera crea su ficha y, al aprobarlo, queda apuntado.'},
+  {at:'2026-12-06T22:00:00+01:00', e:'📰', t:'Adiós al periódico', d:'Se retira porque casi nadie lo leía. Menos cosas, más fútbol.'},
+  {at:'2026-12-06T18:00:00+01:00', h:72, pin:true, e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🧤', t:'El Muro en el ranking', d:'Ranking → Temporada → Premios: ya sale quién ha sido El Muro más veces.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🟨', t:'Amarilla sin excusas', d:'Bajarte con menos de 24 h es amarilla aunque suba alguien de la reserva. Solo se quita si traes a alguien nuevo.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🧤', t:'Portero o jugador', d:'Adiós a defensa, medio y delantero. En el equipo del mes, el portero tiene que ganárselo; si no, va a portería el mejor Muro de campo.'},
@@ -972,6 +974,7 @@ const wrapOn=()=>!!S.config?.app?.wrapped; // "Tu temporada" (estilo Spotify): o
 
 /* ============ ESTADO ============ */
 const S={tours:{},tourId:null,tab:'hoy',month:ym(new Date()),season:null,players:{},matches:{},signups:{},votes:{},voted:{},galaVotes:{},galaVoted:{},config:{},polls:{},pollVotes:{},feedback:{},stats:{},duels:{},interviews:{},ready:{},sheet:null};
+S.joinInv=null;setTimeout(()=>{S.joinInv=joinInv();if(S.joinInv)render()},0);
 // Caché por versión de datos: cada vez que llega algo de la base de datos sube S.ver y se recalcula lo necesario.
 S.ver=0;S.seen={};const _memo=new Map();
 function memo(k,f){const c=_memo.get(k);if(c&&c.v===S.ver)return c.r;const r=f();_memo.set(k,{v:S.ver,r});return r}
@@ -1543,7 +1546,9 @@ function boardItems(days){
       it.push(...items)}}
   const v=it.filter(i=>i.t>=from&&i.t<=now+6e4).sort((a,b)=>b.t-a.t);
   boardCache[days]={k:key,v};return v}
-function boardBlock(items){return `<button class="btn full" data-act="paper" style="margin-top:14px;justify-content:center">📰 El periódico de hoy · ${esc(paperOf(new Date()).p.n)}</button>`+(items.length?`<h2>📢 Tablón ${items.length>5?`<button class="sub" data-act="board" style="background:none;color:var(--red2);font-weight:700">Ver todo ›</button>`:''}</h2>${boardHTML(items.slice(0,5))}`:'')}
+// 📰 El periódico está oculto (no se usaba). Para recuperarlo: PAPER_ON=true.
+const PAPER_ON=false;
+function boardBlock(items){return (PAPER_ON?`<button class="btn full" data-act="paper" style="margin-top:14px;justify-content:center">📰 El periódico de hoy · ${esc(paperOf(new Date()).p.n)}</button>`:'')+(items.length?`<h2>📢 Tablón ${items.length>5?`<button class="sub" data-act="board" style="background:none;color:var(--red2);font-weight:700">Ver todo ›</button>`:''}</h2>${boardHTML(items.slice(0,5))}`:'')}
 function boardHTML(items){return `<div class="board">${items.map(i=>`<div class="bi ${i.neg?'neg':''}"><span class="be">${i.e}</span><span class="bt">${i.x}</span><span class="bw">${ago(i.t)}</span></div>`).join('')}</div>`}
 function boardModal(){const items=boardItems(30);modal(`${mh('📢 Tablón')}<p class="muted small">Lo que ha pasado en el grupo en los últimos 30 días.</p>${items.length?boardHTML(items):'<div class="empty">Nada por aquí todavía.</div>'}`)}
 /* ============ 🔔 NOTIFICACIONES (Firebase Cloud Messaging) ============
@@ -1640,6 +1645,10 @@ function billBox(m){const b=m.cancel?.bill;if(!b||!b.amt)return'';const pd=m.bil
 function debts(){return memo('debts',()=>{const d={};for(const m of Object.values(S.matches)){const b=isCanc(m)&&m.cancel?.bill;if(!b||!b.amt)continue;const pd=m.billPaid||{};
   for(const[p,a]of Object.entries(b.amt))if(!pd[p]&&a>0)(d[p]=d[p]||{t:0,ms:[]}),d[p].t+=a,d[p].ms.push(m)}return d})}
 const debtOf=pid=>Math.round((debts()[pid]?.t||0)*100)/100;
+async function approveP(id){const p=P(id);if(!p||!isAdmin())return;const m=p.wantMid&&S.matches[p.wantMid];const ok=m&&!isCanc(m)&&m.status!=='played'&&hoursTo(m)>0;
+  try{await store.doc('players/'+id).update({status:'approved',approvedAt:Date.now(),wantMid:null,wantInfo:null});
+    if(ok)await store.doc(`signups/${m.id}__${id}`).set({mid:m.id,pid:id,at:Date.now()});
+    toast(ok?`${pname(id)} dentro y apuntado al partido ✅`:`${pname(id)} ya está dentro ✅`)}catch(e){err(e)}}
 async function billPay(mid,p){const m=S.matches[mid];if(!m||!canManage(m))return;const np={...(m.billPaid||{})};if(np[p])delete np[p];else np[p]=true;m.billPaid=np;S.ver++;render();try{await store.doc('matches/'+mid).update({billPaid:np})}catch(e){err(e)}}
 const isIndoor=m=>{const f=String(m?.format||'')+' '+String(m?.venue||'');return /5|sala|futsal|pabell|indoor/i.test(f)};
 const dorsalOf=id=>+P(id)?.dorsal||((hashStr(id)%22)+2);
@@ -1784,21 +1793,26 @@ function interviewModal(wk){const qs=ivQuestions(me,wk);const pp=paperOf(new Dat
       try{await withTimeout(store.doc('interviews/iv_'+wk).set(skip?{pid:me,wk,skipped:true,at:Date.now()}:{pid:me,wk,qs,as,at:Date.now(),paper:pp.n}));close();toast(skip?'«Sin comentarios». También saldrá en el periódico 😏':'¡Entrevista enviada! Sale en el periódico 🗞️')}catch(x){err(x)}};
     md.querySelector('#ivok').onclick=()=>save(false);md.querySelector('#ivno').onclick=()=>save(true)});
 }
-function maybeInterview(){if(S._ivDone||!me||!P(me)||!allReady()||needsGate())return;const wd=new Date().getDay();if(wd===0||wd===6)return;
+function maybeInterview(){if(!PAPER_ON||S._ivDone||!me||!P(me)||!allReady()||needsGate())return;const wd=new Date().getDay();if(wd===0||wd===6)return;
   const wk=weekKey();if(S.interviews['iv_'+wk]){S._ivDone=1;return}if(interviewee(wk)!==me){S._ivDone=1;return}
   setTimeout(()=>{if(S._ivDone||document.querySelector('.md')||S.interviews['iv_'+wk])return;S._ivDone=1;interviewModal(wk)},4500)}
 function paperModal(day){const today=!day||ymd(day)===ymd(new Date());modal(`<i data-auto hidden></i>`+buildPaper(day)+`${today?'<button class="btn wht full" style="margin-top:14px" id="ppsh">📸 Compartir la portada</button>':''}<button class="btn pri full" style="margin-top:10px" id="ppok">Cerrar el periódico</button>`,md=>{md.querySelector('#ppok').onclick=close;const b=md.querySelector('#ppsh');if(b)b.onclick=()=>shareImage('paper')})}
 // El periódico ya no salta solo al abrir: está en su botón "📰 El periódico de hoy".
 function maybePaper(){}
+// Invitado por enlace que ya era del grupo: al entrar, le abro el partido
+function maybeJoinOpen(){const j=S.joinInv;if(!j||!me||!P(me)||isPending(me)||needsGate()||!allReady())return;joinClear();if(S.matches[j.mid])setTimeout(()=>openMatch(j.mid),400)}
+// Fichado por otro (nunca vio la bienvenida): se la enseño una vez
+function maybeWelcome(){const p=me&&P(me);if(S._wDone||!p||isPending(me)||needsGate()||!allReady()||p.seenWelcome||p.guest||!((p.createdAt||0)>Date.parse('2026-12-07T00:00:00+01:00')))return;
+  S._wDone=1;setTimeout(()=>{if(document.querySelector('.md'))return;store.doc('players/'+me).update({seenWelcome:true}).catch(()=>{});welcomeSlides()},1500)}
 // iPhone guarda una "foto" de la pantalla al salir de la app y la enseña al volver a abrirla. Si el periódico
 // estaba abierto, se veía un amago de periódico que desaparecía al recargar. Al salir se cierra (se puede reabrir con el botón).
 const autoClose=()=>{if(document.querySelector('#modalRoot [data-auto]'))close()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autoClose()});window.addEventListener('pagehide',autoClose);
 const updKey=u=>u.at+'|'+u.t; // varios avisos pueden compartir hora: se cierran uno a uno
 function liveUpdates(){const now=Date.now();let seen={};try{seen=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){}
-  return UPDATES.filter(u=>{const t=Date.parse(u.at);return now>=t&&now-t<UPDATE_HOURS*3600e3&&!seen[updKey(u)]&&!(seen[u.at]===1&&t<Date.parse('2026-11-24T00:00:00+01:00'))})}
+  return UPDATES.filter(u=>{const t=Date.parse(u.at);return now>=t&&now-t<(u.h||UPDATE_HOURS)*3600e3&&(u.pin||!seen[updKey(u)])&&!(seen[u.at]===1&&t<Date.parse('2026-11-24T00:00:00+01:00'))}).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0))}
 // Carrusel de avisos: se pasan en horizontal (deslizando o con las flechas)
-document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.id!=='updt')return;const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));const n=t.children.length;
+document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.id!=='updt')return;const n=t.children.length,step=(t.children[1]?.offsetLeft-t.children[0]?.offsetLeft)||t.clientWidth;const i=Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/Math.max(1,step)))); // iPhone: el rebote al final pasaba de la última
   const c=t.parentNode;const lab=c.querySelector('#updi');if(lab)lab.textContent=`${i+1}/${n}`;c.querySelectorAll('.upddots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
 // 📰 Portadas especiales (memes, exclusivas…). Las que suben los admins (config/content.special) mandan sobre las de aquí.
 const PAPER_SPECIALS=[
@@ -1846,6 +1860,7 @@ function _render(){applyContent();
   maybeSponAd();
   maybePaper();
   maybeInterview();
+  maybeJoinOpen();maybeWelcome();
   if(fbKeep&&$('#fbt')){$('#fbt').value=fbKeep;if(fbFocus)$('#fbt').focus()}
   if(S.sheet&&S.sheet.type==='match'){
     const m=S.matches[S.sheet.id];const body=document.querySelector('#sheetBody');
@@ -1871,7 +1886,7 @@ function viewMatches(st,mode='list'){
   if(pushReady()&&me&&P(me)&&['ask','install','denied'].includes(pushState())){let hid=0;try{hid=+localStorage.getItem('fifa07_pushask')||0}catch(e){}
     if(Date.now()-hid>(pushState()==='install'?3:7)*864e5)h+=`<div class="banner" style="border-color:#f3dc5c"><span class="e">🔔</span><span class="sp"><b>${pushState()==='install'?'Añade la app a tu pantalla de inicio':pushState()==='denied'?'Tienes los avisos bloqueados':'Activa los avisos'}</b><br><span class="small">${pushState()==='install'?'En iPhone es la única forma de recibir avisos: subir de la reserva, que falta gente, tu turno en el draft…':pushState()==='denied'?'Te estás perdiendo los avisos del grupo. Toca y te digo cómo desbloquearlos.':'Para enterarte al momento si subes de la reserva, falta gente o te toca elegir en el draft.'}</span></span><button class="btn sm pri" data-act="push">Activar</button><button class="x" data-act="pushHide" style="width:28px;height:28px;font-size:14px;margin-left:6px" aria-label="Ahora no">✕</button></div>`}
   if(me&&P(me)&&bannedFor(me))h+=`<div class="banner" style="border-color:#e10600;background:rgba(225,6,0,.16)"><span class="e">🟥</span><span class="sp"><b>Estás sancionado</b><br><span class="small">Por la roja no puedes apuntarte hasta el ${esc(fmtBan(me))}. A reflexionar 🙃</span></span></div>`;
-  {const U=liveUpdates().slice(0,5);const card=u=>`<div class="banner upd"><span class="e">${u.e}</span><span class="sp"><b>${esc(u.t)}</b><br><span class="small">${esc(u.d)}</span></span><button class="x" data-act="updHide" data-id="${esc(updKey(u))}" style="width:28px;height:28px;font-size:14px" aria-label="Cerrar">✕</button></div>`;
+  {const U=liveUpdates().slice(0,5);const card=u=>`<div class="banner upd"><span class="e">${u.e}</span><span class="sp"><b>${esc(u.t)}</b><br><span class="small">${esc(u.d)}</span></span>${u.pin?'':`<button class="x" data-act="updHide" data-id="${esc(updKey(u))}" style="width:28px;height:28px;font-size:14px" aria-label="Cerrar">✕</button>`}</div>`;
    if(U.length===1)h+=card(U[0]);
    else if(U.length>1)h+=`<div class="updc"><div class="updt" id="updt">${U.map(card).join('')}</div><div class="updn"><button class="updb" data-act="updNav" data-d="-1" aria-label="Anterior">‹</button><span class="upddots">${U.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span class="updi" id="updi">1/${U.length}</span><button class="updb" data-act="updNav" data-d="1" aria-label="Siguiente">›</button><button class="updx" data-act="updHideAll">Cerrar todas</button></div></div>`}
   const npend=Object.values(S.players).filter(p=>p.status==='pending').length;
@@ -2226,8 +2241,9 @@ function matchDetail(m,st){
          :`<div class="pl empty-slot"><span class="num">${i+1}</span><span class="av" style="opacity:.3">·</span><span class="nm">Libre</span></div>`}
     x+=`</div>`;
     if(cnt<n&&hoursTo(m)>0&&(canManage(m)||(me&&L.in.includes(me)))){const need=n-cnt;
-      x+=`<div class="busco ${m.open?'on':''}"><div class="sp"><b>🔎 ${m.open?`Buscando ${need} ${need===1?'jugador':'jugadores'} fuera del grupo`:`Faltan ${need}: ¿buscamos fuera?`}</b><div class="small muted">${m.open?`Lo lanzó ${esc(pname(m.open.by))}. Si alguien se apunta, añádelo como invitado.`:'Mensaje listo para mandar a otros grupos o amigos de amigos, con el nivel del partido.'}</div></div>
+      x+=`<div class="busco ${m.open?'on':''}"><div class="sp"><b>🔎 ${m.open?`Buscando ${need} ${need===1?'jugador':'jugadores'} fuera del grupo`:`Faltan ${need}: ¿buscamos fuera?`}</b><div class="small muted">${m.open?`Lo lanzó ${esc(pname(m.open.by))}. Si alguien se apunta, añádelo como invitado.`:'Mensaje con enlace: el de fuera se apunta solo y un admin lo aprueba.'}</div></div>
         <button class="btn sm pri" data-act="busco" data-id="${esc(m.id)}">${m.open?'📲 Reenviar':'🔎 Busco'}</button></div>`}
+    {const rq=Object.values(S.players).filter(p=>p.status==='pending'&&p.wantMid===m.id);if(rq.length&&(canManage(m)||isAdmin()))x+=`<div class="box small" style="margin-top:8px;border-color:#f3dc5c"><b>🙋 Quieren jugar desde el enlace · ${rq.length}</b>${rq.map(p=>`<div class="row" style="padding:6px 0;gap:8px"><span>${face(p.id)}</span><span class="sp">${esc(p.name)}${p.phone?` <span class="muted">· ${esc(p.phone)}</span>`:''}</span>${isAdmin()?`<button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar y apuntar</button>`:''}</div>`).join('')}${isAdmin()?'':'<p class="muted" style="margin:4px 0 0">Avisa a un admin para que los apruebe: al hacerlo quedan apuntados.</p>'}</div>`}
     if(L.res.length){x+=`<h3>🪑 Reserva</h3>`;L.res.forEach((p,i)=>x+=`<button class="pl res ${p===me?'me':''}" data-act="profile" data-id="${esc(p)}"><span class="num">R${i+1}</span><span class="av">${face(p)}</span><span class="nm">${esc(pname(p))}${m.bumped?.pid===p?' <span class="pill">⬇️ bajó</span>':''}${qTag(p,m)}</span></button>`)}
   }
 
@@ -2278,11 +2294,12 @@ function monthView(st){
     <div style="font-family:Anton;font-size:30px;color:var(--red2);margin-top:6px">${t.pts} <span style="font-size:14px;font-family:Archivo;color:var(--mut)">pts</span></div>
     <div class="muted small" style="line-height:1.6">${t.pj} PJ · ${t.g} goles${astOn()?` · ${t.a} asist.`:''}<br>${AWARDS.filter(A=>t.aw[A.k]).map(A=>`${A.e}×${t.aw[A.k]}`).join('  ')}${t.aw.muro?`  ${GK_AWARD.e}×${t.aw.muro}`:''}${t.avg!=null?` · Nota ${t.avg.toFixed(1)}`:''}</div></div></div>`;
   const lines=totmLines(stM,st);
-  h+=`<h2>Equipo del mes <span class="sub">4 de campo + portero</span></h2><div class="pitch rombo"><div class="area"></div>`;
+  h+=`<h2>Equipo del mes <span class="sub">4 de campo + portero</span></h2>${sponBy('premios','eq'+S.month)}<div class="pitch rombo"><div class="area"></div>`;
   const spots=rombo(lines);
   spots.forEach(([id,x,y,lab])=>{h+=`<div class="spot" style="left:${x}%;top:${y}%">${futCard(id,st,false,{noVaya:true,noInform:true,...(y===73&&lines.gk!=='gk'?{pos:'JUG'}:{})})}<div class="slab">${y===73&&lines.gk!=='gk'?`${lines.gk==='muro'?'🧤 ':''}`:''}${stM[id].pts} pts</div></div>`});
-  if(lines.gk!=='gk')h+=`<p class="small muted" style="margin-top:6px;text-align:center">${lines.gk==='muro'?'🧤 Ningún portero llegó al mínimo este mes: a portería va el jugador de campo que más veces ha sido El Muro.':'🧤 Ningún portero llegó al mínimo este mes y nadie de campo fue El Muro: sale el 5º mejor.'}</p>`;
-  h+=`</div><button class="btn wht full" style="margin-top:12px" data-act="share" data-kind="month">📸 Compartir equipo del mes</button>`;
+  h+=`</div>`;
+  if(lines.gk!=='gk')h+=`<p class="small muted" style="margin:8px 0 0;text-align:center">${lines.gk==='muro'?'🧤 Ningún portero llegó al mínimo este mes: a portería va el jugador de campo que más veces ha sido El Muro.':'🧤 Ningún portero llegó al mínimo este mes y nadie de campo fue El Muro: sale el 5º mejor.'}</p>`;
+  h+=`<button class="btn wht full" style="margin-top:12px" data-act="share" data-kind="month">📸 Compartir equipo del mes</button>`;
   const sc=ranked.filter(id=>stM[id].g>0).sort((a,b)=>stM[b].g-stM[a].g||stM[a].pj-stM[b].pj);
   h+=`<h2>Goleadores del mes</h2>`;
   if(!sc.length)h+=`<div class="empty">Nadie ha marcado este mes. Muy FIFA07. 🙃</div>`;
@@ -2674,6 +2691,7 @@ function playerForm(id,asMe){
         const nidv=nid();const first=!Object.keys(S.players).length&&(store.mode==='demo'||S.conn?.ok);
         let invitePin=null;if(!asMe){invitePin=randPin();if(!live())upd.pinHash=await hashPin(invitePin)}
         if(live()&&AUTH&&asMe)upd.createdUid=AUTH.auth.currentUser?.uid||null;
+        if(asMe&&S.joinInv){upd.wantMid=S.joinInv.mid;upd.wantInfo=S.joinInv.info||null;upd.seenWelcome=true}
         await store.doc('players/'+nidv).set({...upd,yellow:0,red:0,cardLog:[],admin:first,status:(first||!asMe)?'approved':'pending',createdAt:Date.now()});
         if(live()&&AUTH){const pn=asMe?pin:invitePin;const msg=await savePin(nidv,pn);if(msg){e.target.disabled=false;toast('Creado, pero el PIN no se guardó: '+msg);return}
           if(asMe){const lm=await doLogin({id:nidv,hasPin:true},pn);if(lm){toast(lm);e.target.disabled=false}return}}
@@ -3529,9 +3547,24 @@ function cancelForm(mid){const m=S.matches[mid];if(!m||!canManage(m))return;let 
 function buscoText(m,note){const L=lineup(m),n=m.slots||10,need=n-L.in.length;const st=computeStats();
   const lv=L.in.map(p=>st[p]?.level||START_LV);const avg=lv.length?lv.reduce((a,b)=>a+b,0)/lv.length:START_LV;
   const word=avg<2.5?'tranquilo (de risas)':avg<3.5?'medio':'alto (se corre)';const org=m.createdBy&&P(m.createdBy)?m.createdBy:me;const ph=P(org)?.phone;
-  return `🔎 *Buscamos ${need} ${need===1?'jugador':'jugadores'}* para una pachanga\n\n📅 ${fmtShort(m)} a las ${m.time}h\n📍 ${m.venue||'Por decidir'} (${m.format})${m.price?`\n💶 ${m.price}€ por cabeza`:''}\n⚽ Nivel ${word}\n${note?`📝 ${note}\n`:''}\n¿Te apuntas? Escribe a ${pname(org)}${ph?` (${ph})`:''} 🙌`}
+  return `🔎 *Buscamos ${need} ${need===1?'jugador':'jugadores'}* para una pachanga\n\n📅 ${fmtShort(m)} a las ${m.time}h\n📍 ${m.venue||'Por decidir'} (${m.format})${m.price?`\n💶 ${m.price}€ por cabeza`:''}\n⚽ Nivel ${word}\n${note?`📝 ${note}\n`:''}\n👉 Apúntate aquí (1 minuto): ${joinLink(m)}\n\nDudas: ${pname(org)}${ph?` (${ph})`:''} 🙌`}
+// 📣 Partido abierto: enlace para gente de fuera. La info va en el propio enlace (los de fuera no pueden leer los partidos).
+const joinInfo=m=>`${fmtShort(m)} · ${m.time}h · ${m.venue||'Por decidir'} · ${m.format||''}`.replace(/ · $/,'');
+const joinLink=m=>`https://${APP_URL}/?j=${encodeURIComponent(m.id)}&i=${encodeURIComponent(joinInfo(m))}`;
+function joinInv(){try{const q=new URLSearchParams(location.search);if(q.get('j')){const v={mid:q.get('j').slice(0,80),info:(q.get('i')||'').slice(0,140),at:Date.now()};localStorage.setItem('f07_join',JSON.stringify(v));history.replaceState(null,'',location.pathname);return v}
+  const v=JSON.parse(localStorage.getItem('f07_join')||'null');if(v&&Date.now()-v.at<7*864e5)return v}catch(e){}return null}
+const joinClear=()=>{try{localStorage.removeItem('f07_join')}catch(e){}S.joinInv=null};
+// 👋 Bienvenida para los nuevos: 3 pantallas antes de pedir entrar (y una vez al entrar si te fichó otro)
+const WELCOME=[
+  {e:'⚽',t:()=>`Bienvenido a ${APP_NAME.join('')}`,d:'La comunidad de pachangas de fútbol y fútbol sala de Jerez. Aquí se convocan los partidos, se hacen los equipos y se votan los premios.'},
+  {e:'📅',t:()=>'Cómo funciona',d:'Te apuntas con un toque. Si está lleno, entras en la reserva y subes solo si alguien se baja. Los equipos salen equilibrados por nivel. Al acabar se vota (es anónimo) y todo suma puntos.'},
+  {e:'⚖️',t:()=>'Las normas',d:'La pista se paga allí, como diga quien organiza. Bajarte con menos de 24 h es amarilla. Ley Javilovic: si te bajas con menos de 48 h sin sustituto y el partido se cae, tu parte la pagas. Y buen rollo: es una pachanga.'}];
+function welcomeSlides(next,btn){let i=0;const draw=md=>{const W=WELCOME[i];md.querySelector('#wsl').innerHTML=`<div style="font-size:64px;line-height:1">${W.e}</div><h2 style="justify-content:center;margin:12px 0 8px">${esc(W.t())}</h2><p class="muted" style="line-height:1.55">${esc(W.d)}</p>
+    <div class="upddots" style="justify-content:center;margin:18px 0 4px">${WELCOME.map((_,k)=>`<i class="${k===i?'on':''}" style="background:${k===i?'var(--txt)':'var(--line2)'}"></i>`).join('')}</div>`;md.querySelector('#wn').textContent=i<WELCOME.length-1?'Siguiente':(btn||'Empezar')};
+  modal(`<div class="mh"><span class="pill out">Bienvenida</span><button class="x">✕</button></div><div id="wsl" style="text-align:center;padding:10px 4px 0"></div><button class="btn pri full" id="wn" style="margin-top:14px"></button>`,
+    md=>{draw(md);md.querySelector('#wn').onclick=()=>{if(i<WELCOME.length-1){i++;draw(md)}else{close();next&&next()}}})}
 function buscoForm(mid){const m=S.matches[mid];if(!m)return;
-  modal(`${mh('Buscar jugadores fuera')}<p class="muted small">Mensaje para otros grupos de WhatsApp o amigos de amigos. Cuando alguien diga que sí, el organizador o un admin lo añade como invitado desde la lista.</p>
+  modal(`${mh('Buscar jugadores fuera')}<p class="muted small">Mensaje para otros grupos de WhatsApp, Instagram o amigos de amigos. Lleva un enlace: quien lo abra crea su ficha en un minuto y, cuando un admin lo aprueba, queda apuntado a este partido y dentro de la comunidad.</p>
     <label>Nota (opcional)</label><input id="bn" maxlength="80" placeholder="Ej: buen rollo, nada de entradas fuertes" value="${esc(m.open?.note||'')}">
     <textarea id="bt" rows="9" readonly style="margin-top:12px;font-size:14px;line-height:1.45">${esc(buscoText(m,m.open?.note||''))}</textarea>
     <button class="btn pri full" id="cp" style="margin-top:12px">📲 Copiar y marcar "Buscando"</button>
@@ -4607,17 +4640,20 @@ function gateView(){
   if(me&&isPending(me)){
     const adm=Object.values(S.players).filter(p=>p.admin).map(p=>p.name)[0]||'el admin';
     h+=`<div class="gcard"><div style="font-size:44px">⏳</div><h2 style="justify-content:center;margin:8px 0 4px">Solicitud enviada</h2>
-      <p class="muted">Hola, <b style="color:var(--txt)">${esc(pname(me))}</b>. El grupo es privado: <b style="color:var(--txt)">${esc(adm)}</b> tiene que aprobarte. En cuanto lo haga, esta pantalla se abrirá sola.</p>
+      <p class="muted">Hola, <b style="color:var(--txt)">${esc(pname(me))}</b>. El grupo es privado: <b style="color:var(--txt)">${esc(adm)}</b> tiene que aprobarte.${P(me).wantInfo?` Al aprobarte quedas apuntado a <b style="color:var(--txt)">${esc(P(me).wantInfo)}</b>.`:''} En cuanto lo haga, esta pantalla se abrirá sola.</p>
       <button class="btn pri full" style="margin-top:16px" data-act="pendCopy">📋 Copiar aviso para ${esc(adm)}</button>
       <button class="btn ghost full" style="margin-top:8px" data-act="pendCancel">Cancelar solicitud</button></div>`;
   }else if(empty){
     h+=`<div class="gcard"><div style="font-size:44px">⚽</div><h2 style="justify-content:center;margin:8px 0 4px">Crea el grupo</h2><p class="muted">Todavía no hay nadie. Crea tu jugador y serás el admin: tú decides quién entra.</p>
       <button class="btn pri full" style="margin-top:16px" data-act="gateJoin">Crear mi jugador</button></div>`;
   }else{
-    h+=`<div class="gcard"><div style="font-size:40px">🔒</div><h2 style="justify-content:center;margin:8px 0 4px">Grupo privado</h2><p class="muted">Solo pueden entrar los jugadores aprobados por el admin.</p>
+    if(S.joinInv)h+=`<div class="gcard" style="border-color:#f3dc5c;margin-bottom:12px"><div style="font-size:40px">⚽</div><h2 style="justify-content:center;margin:8px 0 4px">Te invitan a jugar</h2>
+      <p style="font-weight:700">${esc(S.joinInv.info||'Un partido de la comunidad')}</p><p class="muted small" style="margin-top:6px">Crea tu ficha en un minuto (nombre, foto y PIN). Un admin te confirma y quedas apuntado.</p>
+      <button class="btn pri full" style="margin-top:14px" data-act="gateJoin">🙋 Quiero jugar</button></div>`;
+    h+=`<div class="gcard"><div style="font-size:40px">🔒</div><h2 style="justify-content:center;margin:8px 0 4px">${S.joinInv?'¿Ya eres del grupo?':'Grupo privado'}</h2><p class="muted">${S.joinInv?'Entra con tu nombre y tu PIN y te llevo al partido.':'Solo pueden entrar los jugadores aprobados por el admin.'}</p>
       ${live()&&S.hintMe?'<div class="banner" style="margin-top:14px;text-align:left;border-color:rgba(255,212,0,.6);background:rgba(255,212,0,.1)"><span class="e">🔐</span><span class="small"><b>Seguridad nueva.</b> Entra una vez con tu nombre y tu PIN de siempre: te pedirá uno nuevo de 6 cifras.</span></div>':''}
       <button class="btn wht full" style="margin-top:16px" data-act="gateLogin">🔑 Ya soy del grupo</button>
-      <button class="btn pri full" style="margin-top:10px" data-act="gateJoin">🙋 Quiero entrar</button>
+      ${S.joinInv?'':'<button class="btn pri full" style="margin-top:10px" data-act="gateJoin">🙋 Quiero entrar</button>'}
       ${live()?'<button class="btn ghost sm full" style="margin-top:10px" data-act="gAdmin">👑 Soy admin: entrar con Google</button>':''}</div>`;
   }
   h+=`<button class="btn ghost sm" style="margin-top:18px" data-act="install">📲 Cómo instalar la app</button>
@@ -4872,14 +4908,14 @@ function adminSection(){
   const pend=Object.values(S.players).filter(p=>p.status==='pending').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   return `<h2 id="admin" style="scroll-margin-top:90px">Panel de admin</h2>
     <div class="box" style="margin-bottom:10px"><b>🙋 Solicitudes para entrar · ${pend.length}</b>
-    ${pend.map(p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}<br><span class="small muted" style="font-weight:500">${esc(POS[p.gk?'POR':p.pos]||'')}</span></span><button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar</button><button class="tog" data-act="reject" data-id="${esc(p.id)}">✕</button></div>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguna pendiente. Para meter a alguien directamente: Jugadores → "Fichar e invitar".</p>'}</div>
+    ${pend.map(p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}<br><span class="small muted" style="font-weight:500">${esc(POS[p.gk?'POR':p.pos]||'')}${p.wantInfo?` · ⚽ quiere jugar: ${esc(p.wantInfo)}`:''}${p.phone?` · ${esc(p.phone)}`:''}</span></span><button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar</button><button class="tog" data-act="reject" data-id="${esc(p.id)}">✕</button></div>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguna pendiente. Para meter a alguien directamente: Jugadores → "Fichar e invitar".</p>'}</div>
     ${tourCards(true)}
     ${sponAdminBox()}
     ${bookAdminBox()}
     ${vidOn()?(()=>{const c=camStats(),pc=Math.min(100,Math.round(c.got/c.cost*100));return `<div class="box" style="margin-bottom:10px"><div class="row"><b class="sp">📹 Cámara · amortizada ${pc}%</b><button class="btn sm" data-act="camCost">✏️ ${eur2(c.cost)}</button></div>
       <div class="cambar"><i style="width:${pc}%"></i></div><div class="small muted">Cobrado <b style="color:var(--txt)">${eur2(c.got)}</b> de ${eur2(c.cost)}${c.owed?` · pendiente de pagar ${eur2(c.owed)}`:''} · ${c.n} ${c.n===1?'partido grabado':'partidos grabados'} · ${c.subs} ${c.subs===1?'suscrito':'suscritos'}${c.got<c.cost&&c.subs?` · al ritmo de ${c.subs} suscritos, faltan unos ${Math.ceil((c.cost-c.got)/(c.subs*VID_FEE))} partidos grabados`:''}</div></div>`})():''}
     <div class="box" style="margin-bottom:10px"><b>✏️ Contenido de la app</b><div class="small muted" style="margin-top:2px">Cámbialo aquí y se actualiza para todos al momento, sin tocar el HTML.</div>
-      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="bcast">📣 Aviso al grupo</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button><button class="btn sm" data-act="cSpecial">📰 Portada especial</button><button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
+      <div class="cgrid"><button class="btn sm" data-act="pushWho">🔔 Quién tiene avisos</button><button class="btn sm" data-act="bcast">📣 Aviso al grupo</button><button class="btn sm" data-act="cVenues">🏟️ Campos · ${VENUES.length}</button><button class="btn sm" data-act="cRules">⏱️ Plazos y normas</button>${PAPER_ON?'<button class="btn sm" data-act="cSpecial">📰 Portada especial</button>':''}<button class="btn sm" data-act="cList" data-k="tags">🏷️ Etiquetas del campo</button><button class="btn sm" data-act="cList" data-k="injuries">🤕 Parte médico</button></div></div>
     ${(()=>{const ids=approvedIds().filter(i=>!P(i).guest),ok=ids.filter(i=>P(i).authAt),adm=Object.values(S.players).filter(p=>p.admin&&p.status!=='pending'),g=adm.filter(p=>p.googleAt),ab=S.config.app?.autoBackup;
       return `<div class="box" style="margin-bottom:10px"><b>🔐 Seguridad</b><div class="small muted" style="margin-top:4px;line-height:1.6">
         ${ok.length}/${ids.length} jugadores ya han entrado con el sistema nuevo${ok.length<ids.length?` · faltan: ${ids.filter(i=>!P(i).authAt).slice(0,8).map(i=>esc(pname(i))).join(', ')}${ids.length-ok.length>8?'…':''}`:' ✅'}<br>
@@ -5124,10 +5160,10 @@ document.addEventListener('click',e=>{
     case'wrapped':if(!wrapOn()&&!isAdmin())break;openWrapped(id,a.closest('.md')?seasonOfDate(new Date()):S.season);break;
     case'gateLogin':loginForm();break;
     case'gAdmin':googleAdmin();break;
-    case'gateJoin':playerForm(null,true);break;
+    case'gateJoin':if(Object.keys(S.players).length)welcomeSlides(()=>playerForm(null,true),'Crear mi ficha');else playerForm(null,true);break;
     case'pendCancel':confirmBox('Cancelar solicitud','Se borra tu solicitud para entrar.','Cancelar solicitud',async()=>{await store.doc('players/'+me).delete();setMe(null)},true);break;
-    case'pendCopy':{const adm=Object.values(S.players).filter(p=>p.admin).map(p=>p.name)[0]||'';copyText(`Hola ${adm}, he pedido entrar en ${APP_NAME.join('')} como "${pname(me)}". ¿Me apruebas? 🙏`,'Copiado. Mándaselo por WhatsApp 📲');break}
-    case'approve':store.doc('players/'+id).update({status:'approved',approvedAt:Date.now()}).then(()=>toast(`${pname(id)} ya está dentro ✅`)).catch(err);break;
+    case'pendCopy':{const adm=Object.values(S.players).filter(p=>p.admin).map(p=>p.name)[0]||'';copyText(`Hola ${adm}, he pedido entrar en ${APP_NAME.join('')} como "${pname(me)}"${P(me)?.wantInfo?` para jugar el ${P(me).wantInfo}`:''}. ¿Me apruebas? 🙏`,'Copiado. Mándaselo por WhatsApp 📲');break}
+    case'approve':approveP(id);break;
     case'reject':confirmBox('Rechazar solicitud',`Se borra la solicitud de <b>${esc(pname(id))}</b>.`,'Rechazar',async()=>{await store.doc('players/'+id).delete()},true);break;
     case'install':installModal();break;
     case'promoEdit':promoForm();break;
@@ -5138,7 +5174,7 @@ document.addEventListener('click',e=>{
       S.rematchOf=d.id;duelForm(nx.id,rival);break}
     case'subMsg':subModal(id,(P(me)?.cardLog||[]).some(c=>c.prov&&c.mid===id&&c.type==='red'));break;
     case'voteSkip':S._voteSkip=true;render();break;
-    case'updNav':{const t=document.getElementById('updt');if(t)t.scrollBy({left:t.clientWidth*(+a.dataset.d),behavior:'smooth'});break}
+    case'updNav':{const t=document.getElementById('updt');if(t){const st=(t.children[1]?.offsetLeft-t.children[0]?.offsetLeft)||t.clientWidth;const i=Math.max(0,Math.min(t.children.length-1,Math.round(t.scrollLeft/st)+(+a.dataset.d)));t.scrollTo({left:i*st,behavior:'smooth'})}break}
     case'updHideAll':{let s={};try{s=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){};liveUpdates().forEach(u=>s[updKey(u)]=1);try{localStorage.setItem('fifa07_upd',JSON.stringify(s))}catch(e){};render();break}
     case'updHide':{let s={};try{s=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){};s[id]=1;try{localStorage.setItem('fifa07_upd',JSON.stringify(s))}catch(e){};render();break}
     case'instHide':S.instHidden=true;try{localStorage.setItem('fifa07_insthide','1')}catch(e){};render();break;
