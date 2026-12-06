@@ -737,6 +737,7 @@ const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
   {at:'2026-12-06T18:00:00+01:00', e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
+  {at:'2026-12-06T18:00:00+01:00', e:'🧤', t:'El Muro en el ranking', d:'Ranking → Temporada → Premios: ya sale quién ha sido El Muro más veces.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🟨', t:'Amarilla sin excusas', d:'Bajarte con menos de 24 h es amarilla aunque suba alguien de la reserva. Solo se quita si traes a alguien nuevo.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🧤', t:'Portero o jugador', d:'Adiós a defensa, medio y delantero. En el equipo del mes, el portero tiene que ganárselo; si no, va a portería el mejor Muro de campo.'},
   {at:'2026-12-03T21:00:00+01:00', e:'🔐', t:'Más seguridad', d:'El PIN pasa a tener 6 cifras. La primera vez entra con el de siempre y la app te pedirá uno nuevo.'},
@@ -2275,7 +2276,7 @@ function monthView(st){
   <div class="box potm">${futCard(top,st,false,{noVaya:true,badge:'🏆 Jugador del mes'})}
     <div><div style="font-family:Anton;font-size:26px;text-transform:uppercase;line-height:1">${esc(pname(top))}</div>
     <div style="font-family:Anton;font-size:30px;color:var(--red2);margin-top:6px">${t.pts} <span style="font-size:14px;font-family:Archivo;color:var(--mut)">pts</span></div>
-    <div class="muted small" style="line-height:1.6">${t.pj} PJ · ${t.g} goles${astOn()?` · ${t.a} asist.`:''}<br>${AWARDS.filter(A=>t.aw[A.k]).map(A=>`${A.e}×${t.aw[A.k]}`).join('  ')}${t.avg!=null?` · Nota ${t.avg.toFixed(1)}`:''}</div></div></div>`;
+    <div class="muted small" style="line-height:1.6">${t.pj} PJ · ${t.g} goles${astOn()?` · ${t.a} asist.`:''}<br>${AWARDS.filter(A=>t.aw[A.k]).map(A=>`${A.e}×${t.aw[A.k]}`).join('  ')}${t.aw.muro?`  ${GK_AWARD.e}×${t.aw.muro}`:''}${t.avg!=null?` · Nota ${t.avg.toFixed(1)}`:''}</div></div></div>`;
   const lines=totmLines(stM,st);
   h+=`<h2>Equipo del mes <span class="sub">4 de campo + portero</span></h2><div class="pitch rombo"><div class="area"></div>`;
   const spots=rombo(lines);
@@ -2310,6 +2311,7 @@ function seasonView(stAll){
   const top=(f,fmt=v=>v,flt=()=>true)=>rows.filter(flt).sort((a,b)=>f(b)-f(a)).filter(r=>f(r)>0).slice(0,5).map(r=>`<div class="l">${face(r.id)} ${esc(pname(r.id))}<b>${fmt(f(r))}</b></div>`).join('')||'<div class="muted small">Nadie aún</div>';
   h+=`<h2>Premios</h2><div class="lb">
     ${AWARDS.map(A=>`<div class="lbc"><div class="tt">${A.e} ${A.n}</div>${top(r=>r.aw[A.k])}</div>`).join('')}
+    <div class="lbc"><div class="tt">${GK_AWARD.e} ${GK_AWARD.n}</div>${top(r=>r.aw.muro)}</div>
     <div class="lbc"><div class="tt">⚽ Pichichi</div>${top(r=>r.g)}</div>
     ${astOn()?`<div class="lbc"><div class="tt">🎯 Asistencias</div>${top(r=>r.a)}</div>`:''}
     <div class="lbc"><div class="tt">📈 Mejor media</div>${top(r=>r.ovr,v=>v,r=>r.pj>=5)}</div>
@@ -4473,7 +4475,7 @@ function wrappedSlides(pid,y){
   sl.push({c:'red',h:`<div class="wk">${APP_NAME.join('')} · Temporada ${L}</div><div class="wface">${face(pid)}</div><div class="wbig" style="font-size:54px">TU TEMPORADA</div><div class="wsub">${esc(p.name)}, vamos a repasar tu año de mal fútbol.</div><div class="wtap">Toca para seguir →</div><div class="wtap" style="margin-top:auto;position:absolute;bottom:0">Un proyecto de ${esc(CREATOR)}</div>`});
   sl.push({c:'black',h:`<div class="wk">Partidos</div><div class="wbig">${s.pj}</div><div class="wsub">partidos jugados</div><div class="wrow"><span>✅ ${s.v}</span><span>🤝 ${s.e}</span><span>❌ ${s.d}</span></div><div class="wline">${wr>=60?'Ganas más que pierdes. Sospechoso.':wr>=40?'Ni fu ni fa. Muy de este grupo.':'Perder también es un arte. Y tú eres un artista.'}</div>`});
   sl.push({c:'white',h:`<div class="wk">Goles</div><div class="wbig">${s.g}</div><div class="wsub">${s.g===1?'gol':'goles'}${astOn()?` · ${s.a} asistencias`:''}</div>${s.g?`<div class="wline">Tu mejor noche: <b>${W.goalM.g} ${W.goalM.g===1?'gol':'goles'}</b> en ${esc(W.goalM.m.venue||'')} el ${esc(fmtShort(W.goalM.m))}.</div><div class="wline">Nº ${W.gpos} en la tabla de goleadores.</div>`:'<div class="wline">Cero goles. Lo tuyo es otra cosa. No sabemos el qué.</div>'}`});
-  sl.push({c:'black',h:`<div class="wk">Lo que opina el vestuario</div><div class="wawards">${AWARDS.map(A=>`<div><span>${A.e}</span><b>${s.aw[A.k]}</b><small>${A.n}</small></div>`).join('')}</div><div class="wline">${s.avg!=null?`Te pusieron de media <b>${s.avg.toFixed(1)} ★</b>.`:''} ${s.aw.crack>s.aw.vaya?'Te quieren. O te temen.':s.aw.vaya>s.aw.crack?'Te quieren, pero de otra manera.':'Opiniones divididas.'}</div>`});
+  sl.push({c:'black',h:`<div class="wk">Lo que opina el vestuario</div><div class="wawards">${AWARDS.map(A=>`<div><span>${A.e}</span><b>${s.aw[A.k]}</b><small>${A.n}</small></div>`).join('')}${s.aw.muro?`<div><span>${GK_AWARD.e}</span><b>${s.aw.muro}</b><small>${GK_AWARD.n}</small></div>`:''}</div><div class="wline">${s.avg!=null?`Te pusieron de media <b>${s.avg.toFixed(1)} ★</b>.`:''} ${s.aw.crack>s.aw.vaya?'Te quieren. O te temen.':s.aw.vaya>s.aw.crack?'Te quieren, pero de otra manera.':'Opiniones divididas.'}</div>`});
   const dl=W.endLv-W.startLv;
   sl.push({c:'red',h:`<div class="wk">Tu media</div><div class="wlv"><span>${lvOvr(W.startLv)}</span><span class="war">→</span><b>${lvOvr(W.endLv)}</b></div><div class="wsub">${dl>=0?`Has subido ${dl.toFixed(2)}`:`Has bajado ${(-dl).toFixed(2)}`}</div><div class="wline">${dl>0.3?'Progresión de crack. Casi pareces futbolista.':dl>=0?'Subiendo poquito a poco.':dl>-0.3?'Ligera bajada. Nada que una buena racha no arregle.':'Caída libre. Pero con estilo.'}</div>`});
   const c=W.chem;
