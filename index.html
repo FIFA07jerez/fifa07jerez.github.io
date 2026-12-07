@@ -736,6 +736,7 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-07T11:00:00+01:00', e:'🚑', t:'Lesión en el partido', d:'Al apuntar el resultado se puede marcar quién se lesionó: suma por jugar, pero sin victoria ni derrota, sin votos y sin tocar su nivel.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📣', t:'Busca jugadores con enlace', d:'Si falta gente: partido → 🔎 Busco. El mensaje lleva un enlace; el de fuera crea su ficha y, al aprobarlo, queda apuntado.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📰', t:'Adiós al periódico', d:'Se retira porque casi nadie lo leía. Menos cosas, más fútbol.'},
   {at:'2026-12-06T18:00:00+01:00', h:72, pin:true, e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
@@ -1059,7 +1060,7 @@ let VOTE_HOURS=24;const NOVOTE_FROM=Date.parse('2026-11-21T13:00:00+01:00');
 const newVoteRule=m=>(+m.playedAt||0)>=NOVOTE_FROM;
 const voteEnd=m=>Math.max(+m.playedAt||0,+mdt(m)+2*36e5)+VOTE_HOURS*36e5;
 const voteClosed=m=>m.status==='played'&&newVoteRule(m)&&Date.now()>voteEnd(m);
-const voteMissing=m=>attendees(m).filter(p=>P(p)&&!P(p).guest&&!(m.noShow||[]).includes(p)&&!hasVoted(m.id,p));
+const voteMissing=m=>attendees(m).filter(p=>P(p)&&!P(p).guest&&!(m.noShow||[]).includes(p)&&!injIn(m,p)&&!hasVoted(m.id,p));
 const hLeft=t=>{const h=Math.max(0,(t-Date.now())/36e5);return h>=1?`${Math.floor(h)} h`:`${Math.max(1,Math.round(h*60))} min`};
 let DUEL_HOURS=24; // los retos de nota y caño se cierran 24 h después del partido
 const duelLocked=m=>(Date.now()-mdt(m).getTime())>DUEL_HOURS*36e5;
@@ -1068,7 +1069,7 @@ const phoneDigits=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d=
 const waLink=(pid,text)=>{const d=phoneDigits(P(pid)?.phone);return d?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''};
 const promoText=(m,pid)=>`⬆️ ¡${pname(pid)}, entras en la pachanga del ${fmtShort(m)} a las ${m.time} en ${m.venue||'el campo'}! Alguien se ha bajado y has subido de la reserva. Cuentan contigo 💪\n${appUrl()}`;
 // Para apuntarse hay que haber votado el último partido jugado (si ya tiene resultado).
-const pendingVote=pid=>{if(!pid)return null;const last=Object.values(S.matches).filter(m=>m.status==='played'&&attendees(m).includes(pid)).sort((a,b)=>mdt(b)-mdt(a))[0];return last&&!hasVoted(last.id,pid)&&!voteClosed(last)?last:null};
+const pendingVote=pid=>{if(!pid)return null;const last=Object.values(S.matches).filter(m=>m.status==='played'&&attendees(m).includes(pid)).sort((a,b)=>mdt(b)-mdt(a))[0];return last&&!hasVoted(last.id,pid)&&!voteClosed(last)&&!injIn(last,pid)?last:null};
 // Valoraciones de campos (vienen de los votos, anónimas): {nombreNormalizado:{name,n,avg,tags:{tag:n}}}
 // 👑 Leyenda del campo (idea de Strava): el que más partidos ha jugado en cada campo en los últimos 90 días.
 // No gana el mejor, sino el que más va. Empate: el que jugó ahí más recientemente.
@@ -1245,10 +1246,13 @@ function matchAwardsRaw(m){
   if(!fix.muro&&!win.muro.length&&mnone)cnt2.muro={none:true,votes:mnone};
   return{win,avg,gkAvg,nVotes:vs.length,rat,info:cnt2};
 }
+// 🚑 Lesionado durante el partido: suma por jugar, pero sin resultado, sin votar ni ser votado, y su nivel no se mueve
+const injIn=(m,pid)=>!!m&&(m.injured||[]).includes(pid);
 function resultFor(m,pid){
   if(m.status!=='played')return null;
   const inA=(m.teamA||[]).includes(pid),inB=(m.teamB||[]).includes(pid);
   if(!inA&&!inB)return null;
+  if(injIn(m,pid))return'L'; // 🚑 se lesionó en el partido: ni gana ni pierde
   const a=+m.scoreA||0,b=+m.scoreB||0;if(a===b)return'E';
   return(inA?a>b:b>a)?'V':'D';
 }
@@ -1272,8 +1276,8 @@ function computeLevelsRaw(){
   const act=new Set(played.map(m=>wkOf(+mdt(m)))),OFF={};const off=p=>OFF[p]||(OFF[p]=offRanges(p));
   const idle=(p,t)=>{const x=L[p];if(x.last==null||S.players[p]?.guest)return;const n=idleDays(p,x.last,t,act,off(p)),k=Math.floor(n/IDLE_DAYS);x.idleN=n;if(k){x.level=Math.max(LV.MIN,x.level-k*IDLE_LV);x.idle=(x.idle||0)+k;(x.idleEv=x.idleEv||[]).push({t,k})}};
   for(const m of played){
-    const A=m.teamA.filter(p=>L[p]),B=m.teamB.filter(p=>L[p]);if(!A.length||!B.length)continue;
-    for(const p of [...A,...B])idle(p,+mdt(m));
+    const A=m.teamA.filter(p=>L[p]&&!injIn(m,p)),B=m.teamB.filter(p=>L[p]&&!injIn(m,p));if(!A.length||!B.length)continue;
+    for(const p of [...m.teamA,...m.teamB])if(L[p])idle(p,+mdt(m));
     {const ga=groupAvg();for(const p of [...A,...B])if(L[p].level==null){L[p].level=ga;L[p].start=ga}}
     const avg=t=>t.reduce((s,p)=>s+L[p].level,0)/t.length;
     const la=avg(A),lb=avg(B);
@@ -2132,6 +2136,7 @@ function matchDetail(m,st){
     x+=`<div class="box" style="margin-top:14px"><div class="scoreline" style="margin:0"><div class="tw"><i class="sq ${TM(m).A.cls}"></i>${TM(m).A.n}</div><div class="n">${+m.scoreA||0}</div><div class="dash">–</div><div class="n">${+m.scoreB||0}</div><div class="tb">${TM(m).B.n}<i class="sq ${TM(m).B.cls}"></i></div></div>`;
     const sc=Object.entries(goalsOf(m)).filter(([p,g])=>g>0&&P(p)).sort((a,b)=>b[1]-a[1]);
     if((m.noShow||[]).length)x+=`<p class="small" style="margin-top:10px;color:#ff8a92">🚫 No vino: ${(m.noShow||[]).filter(P).map(pname).map(esc).join(', ')} · 🟥</p>`;
+    if((m.injured||[]).length)x+=`<p class="small" style="margin-top:6px;color:#f3dc5c">🚑 Se lesionó en el partido: ${(m.injured||[]).filter(P).map(pname).map(esc).join(', ')} · suma por jugar, sin resultado ni votos</p>`;
     {const c=goalCheck(m);const line=(n,dec,sc)=>dec===sc?`<span style="color:#4ade80">✓ ${n}: ${dec}/${sc}</span>`:dec<sc?`<span style="color:var(--yel)">${n}: faltan ${sc-dec}</span>`:`<span style="color:var(--red2)">${n}: sobran ${dec-sc} ⚠️</span>`;
       x+=`<p class="small" style="margin-top:10px">Goles apuntados · ${line(TM(m).A.n,c.A,c.sa)} · ${line(TM(m).B.n,c.B,c.sb)}</p>`;
       if((c.A!==c.sa||c.B!==c.sb)&&canManage(m))x+=`<p class="small muted" style="margin-top:4px">Cuando hayan votado todos, si sigue sin cuadrar, corrígelo en "Editar resultado".</p>`}
@@ -3240,12 +3245,15 @@ function resultForm(mid){
   let A=[...(m.teamA||[])],B=[...(m.teamB||[])];
   if(!A.length&&!B.length){const T=balance(lineup(m).in,computeStats());A=T.A;B=T.B}
   const goals={...goalsOf(m)},ast={...assistsOf(m)},ogs={...ogsOf(m)},kit={...(m.kit||{})};
-  const prevNS=new Set(m.noShow||[]),ns=new Set(prevNS);
+  const prevNS=new Set(m.noShow||[]),ns=new Set(prevNS),inj=new Set(m.injured||[]);
   const nsPool=[...new Set([...lineup(m).in,...(m.teamA||[]),...(m.teamB||[]),...prevNS])].filter(P);
   const team={};A.forEach(p=>team[p]='A');B.forEach(p=>team[p]='B');(m.noShow||[]).forEach(p=>delete team[p]);A=A.filter(p=>!(m.noShow||[]).includes(p));B=B.filter(p=>!(m.noShow||[]).includes(p));
   const sync=()=>{A=Object.keys(team).filter(x=>team[x]==='A');B=Object.keys(team).filter(x=>team[x]==='B')};
   const draw=md=>{
     md.querySelector('#ns').innerHTML=nsPool.map(p=>`<button class="opt ${ns.has(p)?'onr':''}" data-ns="${esc(p)}">${ns.has(p)?'🟥 ':''}${esc(pname(p))}</button>`).join('');
+    [...inj].forEach(p=>{if(!team[p])inj.delete(p)});
+    md.querySelector('#inj').innerHTML=[...A,...B].map(p=>`<button class="opt ${inj.has(p)?'on':''}" data-inj="${esc(p)}">${inj.has(p)?'🚑 ':''}${esc(pname(p))}</button>`).join('');
+    md.querySelectorAll('[data-inj]').forEach(b=>b.onclick=()=>{const p=b.dataset.inj;inj.has(p)?inj.delete(p):inj.add(p);draw(md)});
     md.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{const p=b.dataset.ns;if(ns.has(p)){ns.delete(p);team[p]=A.length<=B.length?'A':'B'}else{ns.add(p);delete team[p]}sync();draw(md)});
     const og=arr=>arr.reduce((t,p)=>t+(ogs[p]||0),0);const ga=A.reduce((t,p)=>t+(goals[p]||0),0)+og(B),gb=B.reduce((t,p)=>t+(goals[p]||0),0)+og(A);
     md.querySelector('#rows').innerHTML=[...A,...B].map(p=>`<div class="prow prow2">
@@ -3266,6 +3274,7 @@ function resultForm(mid){
     <div class="box"><div class="scoreline" style="margin:0"><div class="tw"><i class="sq ${TM(m).A.cls}"></i>${TM(m).A.n}</div><input id="sa" ${sIn(+m.scoreA||0)}><div class="dash">–</div><input id="sb" ${sIn(+m.scoreB||0)}><div class="tb">${TM(m).B.n}<i class="sq ${TM(m).B.cls}"></i></div></div></div>
     <p class="small" style="margin:12px 0 0;line-height:1.45">✍️ Tú solo tienes que poner el <b>resultado</b>. Los goles${astOn()?' y asistencias':''} los apunta <b>cada jugador</b> al votar; aquí abajo puedes <b>corregirlos</b> si algo no cuadra.</p>
     <h3>🚫 ¿Faltó alguien sin avisar?</h3><p class="small muted" style="margin-top:-4px">Se le quita del partido y se lleva 🟥 directa.</p><div class="opts" id="ns"></div>
+    <h3>🚑 ¿Se lesionó alguien en el partido?</h3><p class="small muted" style="margin-top:-4px">Suma por jugar, pero no le cuenta ni victoria ni derrota, no vota ni le votan y su nivel no se mueve.</p><div class="opts" id="inj"></div>
     <details class="fix"><summary>✏️ Corregir equipos, goles${astOn()?', asistencias':''} o en propia</summary>
     <p class="muted small" id="hint" style="margin:8px 0 2px"></p>${kitOn()?`<p class="muted small">👕 = vino con la camiseta oficial (+${PTS.kit} pt)</p>`:''}
     <div id="rows"></div>
@@ -3291,7 +3300,8 @@ function resultForm(mid){
       const g={},a={},o={},k={};[...A,...B].forEach(p=>{const s=myStat(mid,p)||{};if((goals[p]||0)!==(+s.g||0))g[p]=goals[p]||0;if((ast[p]||0)!==(+s.a||0))a[p]=ast[p]||0;if((ogs[p]||0)!==(+s.og||0))o[p]=ogs[p]||0;if(kit[p])k[p]=true});
       try{
         if(m.rec&&!Array.isArray(m.recSubs))await store.doc('matches/'+mid).update({recSubs:[...A,...B].filter(vidSub)});
-        await store.doc('matches/'+mid).update({teamA:A,teamB:B,scoreA:Math.max(0,+md.querySelector('#sa').value||0),scoreB:Math.max(0,+md.querySelector('#sb').value||0),goals:g,assists:a,ogs:o,kit:k,noShow:[...ns],status:'played',playedAt:m.playedAt||Date.now()});
+        await store.doc('matches/'+mid).update({teamA:A,teamB:B,scoreA:Math.max(0,+md.querySelector('#sa').value||0),scoreB:Math.max(0,+md.querySelector('#sb').value||0),goals:g,assists:a,ogs:o,kit:k,noShow:[...ns],injured:[...inj].filter(p=>team[p]),status:'played',playedAt:m.playedAt||Date.now()});
+        for(const p of inj)if(team[p]&&P(p)&&!injOf(p)&&!(m.injured||[]).includes(p))await store.doc('players/'+p).update({injury:{e:'🚑',label:'Lesionado en el partido',note:'',at:Date.now()}});
         // Tarjeta roja por no presentarse (y se quita si se desmarca).
         for(const p of ns)if(!prevNS.has(p)&&P(p)){const pl=P(p);await store.doc('players/'+p).update({red:(pl.red||0)+1,cardLog:[...(pl.cardLog||[]),{type:'red',mid,reason:'noshow',at:Date.now()}]})}
         for(const p of prevNS)if(!ns.has(p)&&P(p)){const pl=P(p);const log=(pl.cardLog||[]).filter(c=>!(c.mid===mid&&c.reason==='noshow'));if(log.length!==(pl.cardLog||[]).length)await store.doc('players/'+p).update({red:Math.max(0,(pl.red||0)-1),cardLog:log})}
@@ -3324,8 +3334,9 @@ function voteForm(mid){
   if(m&&voteClosed(m)&&!hasVoted(mid,me)){toast(`🔒 La votación se cerró ${VOTE_HOURS} h después del partido`);return}
   if(hasVoted(mid,me)){toast('Ya has votado este partido ✅');return}
   if(!attendees(m).includes(me)){toast('Solo votan los que jugaron');return}
-  const others=attendees(m).filter(p=>p!==me&&P(p));
-  const KPm=keepersOf(m);const gkO=['A','B'].map(k=>KPm[k]).filter(k=>k.mode==='fixed'&&k.pid!==me&&P(k.pid)).map(k=>k.pid);const gr={};let muro=null,colad=null;
+  if(injIn(m,me)){toast('🚑 Te lesionaste en este partido: no lo votas. ¡Recupérate!');return}
+  const others=attendees(m).filter(p=>p!==me&&P(p)&&!injIn(m,p));
+  const KPm=keepersOf(m);const gkO=['A','B'].map(k=>KPm[k]).filter(k=>k.mode==='fixed'&&k.pid!==me&&P(k.pid)&&!injIn(m,k.pid)).map(k=>k.pid);const gr={};let muro=null,colad=null;
   const gkC=gkO.filter(p=>concOf(m,p)>=COLAD_MIN); // Coladero: opcional si un portero fijo encajó 5+
   const muroO=[...gkO,...others.filter(p=>!gkO.includes(p))]; // El Muro: cualquiera (porteros primero) o Nadie
   const r={},aw={};const ms=myStat(mid,me)||{};let myG=+ms.g||0,myA=+ms.a||0,myO=+ms.og||0;let fs=0;const ftags=new Set();
@@ -3444,7 +3455,7 @@ function profile(id){
         <h3>Antilogros 😅 · ${gn.length}/${N.length}</h3><div class="ach">${gn.map(card).join('')}${N.length>gn.length?hid(N.length-gn.length):''}</div>`})()}
 
     <h3>Historial</h3>
-    ${s.hist.slice().reverse().map(h=>`<div class="hist"><span>${esc(fmtShort(h.m))} · ${esc(h.m.venue||'')}</span><span>${h.res==='V'?'✅':h.res==='E'?'🤝':h.res==='D'?'❌':''} ${h.g?'⚽'.repeat(Math.min(h.g,5)):''} ${h.aws.join('')} ${h.dl!=null?(h.dl>=0?`<span class="up">▲${h.dl.toFixed(2)}</span>`:`<span class="down">▼${(-h.dl).toFixed(2)}</span>`):''} <span class="muted">${h.pts>0?'+':''}${h.pts}pts</span></span></div>`).join('')||'<p class="muted small">Aún no ha jugado.</p>'}
+    ${s.hist.slice().reverse().map(h=>`<div class="hist"><span>${esc(fmtShort(h.m))} · ${esc(h.m.venue||'')}</span><span>${h.res==='V'?'✅':h.res==='E'?'🤝':h.res==='D'?'❌':h.res==='L'?'🚑':''} ${h.g?'⚽'.repeat(Math.min(h.g,5)):''} ${h.aws.join('')} ${h.dl!=null?(h.dl>=0?`<span class="up">▲${h.dl.toFixed(2)}</span>`:`<span class="down">▼${(-h.dl).toFixed(2)}</span>`):''} <span class="muted">${h.pts>0?'+':''}${h.pts}pts</span></span></div>`).join('')||'<p class="muted small">Aún no ha jugado.</p>'}
     <div class="row wrapr" style="margin-top:18px">
       ${id!==me?`<button class="btn sm" id="isme">Soy yo</button>`:''}
       ${id===me||isAdmin()?`<button class="btn sm" id="ed">✏️ Editar${id===me?' / PIN':''}</button>`:''}
@@ -4188,7 +4199,7 @@ async function shareImage(kind,arg){
 /* ============ SUBIDA / BAJADA DE CARTA ============ */
 // Aviso de carta: UNA vez por partido, cuando el partido queda cerrado (han votado todos los que jugaron,
 // o han pasado 48 h). Compara la media con la del último aviso, calculada solo con partidos cerrados.
-const matchClosed=m=>m.status==='played'&&(voteClosed(m)||(!newVoteRule(m)&&goalsLocked(m))||attendees(m).filter(p=>P(p)&&!P(p).guest).every(p=>hasVoted(m.id,p)));
+const matchClosed=m=>m.status==='played'&&(voteClosed(m)||(!newVoteRule(m)&&goalsLocked(m))||attendees(m).filter(p=>P(p)&&!P(p).guest&&!injIn(m,p)).every(p=>hasVoted(m.id,p)));
 // 🏅 Logros nuevos: se avisa con una ventana la primera vez que aparecen (la primera vez que se abre esta versión, se guardan sin avisar)
 function checkAch(){if(!me||!P(me)||!allReady()||document.querySelector('.md'))return;
   const st=computeStats();const s=st[me];if(!s)return;const list=achList();
