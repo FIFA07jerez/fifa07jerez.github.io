@@ -736,6 +736,8 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-07T14:00:00+01:00', e:'⭐', t:'Mandan las votaciones', d:'Tu media ahora depende sobre todo de las estrellas que te ponen. Ganar o perder solo suma o resta un poco.'},
+  {at:'2026-12-07T14:00:00+01:00', e:'🏟️', t:'El campo, una vez', d:'Si ya valoraste un campo, no te lo vuelve a preguntar al votar.'},
   {at:'2026-12-07T12:00:00+01:00', e:'✏️', t:'Rectificar voto', d:'¿Te has liado de nombre? Abre el partido → ✏️ Rectificar mi voto. Desde el mismo móvil y mientras la votación siga abierta.'},
   {at:'2026-12-07T11:00:00+01:00', e:'🚑', t:'Lesión en el partido', d:'Al apuntar el resultado se puede marcar quién se lesionó: suma por jugar, sin victoria ni derrota, nadie le puede votar y su nivel no se toca. Él sí vota.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📣', t:'Busca jugadores con enlace', d:'Si falta gente: partido → 🔎 Busco. El mensaje lleva un enlace; el de fuera crea su ficha y, al aprobarlo, queda apuntado.'},
@@ -911,7 +913,8 @@ const START_LV=3; // nivel con el que empieza todo el mundo (escala 1–5)
 const LV_VER=3;   // versión del cálculo de niveles (para no disparar el aviso de carta al cambiarlo)
 const LEVELS={1:'Paquete integral',2:'Me defiendo',3:'Normalito',4:'Apañado',5:'El bueno del grupo'};
 // Motor de nivel tipo Playtomic: empiezas con tus estrellas y cada partido te sube o baja.
-const LV={K:0.15,K_NEW:0.28,NEW_MATCHES:5,SCALE:1.5,STARS_PULL:0.08,GOAL_W:0.06,MIN:1,MAX:5,FULL:10};
+// La media la mandan las VOTACIONES (estrellas de los compañeros). El resultado y los goles solo matizan.
+const LV={K:0.05,K_NEW:0.10,NEW_MATCHES:5,SCALE:1.5,STARS_PULL:0.25,STARS_NEW:0.40,GOAL_W:0.03,MIN:1,MAX:5,FULL:10};
 // ⚽ Contexto de cada partido: un gol en un 18-17 no vale lo mismo que en un 3-2.
 const GOAL_REF=12; // goles totales de una pachanga "normal"; por encima, cada gol vale proporcionalmente menos en los puntos
 function matchCtx(m){const tot=(+m.scoreA||0)+(+m.scoreB||0);const n=Math.max(1,(m.teamA||[]).length+(m.teamB||[]).length);
@@ -1290,7 +1293,7 @@ function computeLevelsRaw(){
     const apply=(p,s,e)=>{const x=L[p];x.pre[m.id]=x.level;const k=x.n<LV.NEW_MATCHES?LV.K_NEW:LV.K;let d=k*mult*(s-e);
       // aportación personal: goles (+ media asistencia) por encima de lo normal en ESE partido
       if(C.tot){const c=(+GG[p]||0)+.5*(+AA[p]||0)-(+OG[p]||0);d+=LV.GOAL_W*Math.max(0,Math.min(1.5,(c-C.avgG)/(C.avgG+1)))}
-      {const sv=gkIn(m,p)&&aw.gkAvg[p]!=null?(aw.avg[p]!=null?(aw.avg[p]+aw.gkAvg[p]*2)/3:aw.gkAvg[p]):aw.avg[p];if(sv!=null)d+=LV.STARS_PULL*(sv-x.level)}
+      {const sv=gkIn(m,p)&&aw.gkAvg[p]!=null?(aw.avg[p]!=null?(aw.avg[p]+aw.gkAvg[p]*2)/3:aw.gkAvg[p]):aw.avg[p];if(sv!=null)d+=(x.n<LV.NEW_MATCHES?LV.STARS_NEW:LV.STARS_PULL)*(sv-x.level)}
       const nl=Math.max(LV.MIN,Math.min(LV.MAX,x.level+d));x.d[m.id]=nl-x.level;x.level=nl;x.n++};
     A.forEach(p=>apply(p,sA,eA));B.forEach(p=>apply(p,1-sA,1-eA));
     for(const p of [...A,...B])L[p].last=+mdt(m);
@@ -2455,7 +2458,7 @@ function viewInfo(){
     <li>Y cada uno vota de forma <b>anónima</b> 1–5 ★ a sus compañeros más ⭐ El Crack, 🎩 El Dandy, 🪨 El Duro y 🤦 Vaya día.</li>
     <li>El buen fútbol no es bienvenido. 😄</li></ul></div>`;
   h+=`<h2>Puntos fantasy</h2><div class="box small" style="line-height:1.8">Jugar <b>+${PTS.play}</b> · Ganar <b>+${PTS.win}</b> · Empatar <b>+${PTS.draw}</b> · Gol <b>+${PTS.goal}</b> ${astOn()?`· Asistencia <b>+${PTS.assist}</b> `:''}· 🙈 En propia <b>${PTS.og}</b> (cuenta para el rival) · 🎯 Objetivo cumplido <b>+1 / +2 / +4</b> · fallado <b>${OBJ_FAIL}</b> · ${AWARDS.map(A=>`${A.e} <b>${A.pts>0?'+':''}${A.pts}</b>`).join(' · ')} · Estrellas: <b>(media − 3) × 2</b> · 🟨 <b>${PTS.yellow}</b> · 🟥 <b>${PTS.red}</b><br>⚖️ <b>Partidos con muchos goles:</b> si se marcan más de ${GOAL_REF} entre los dos equipos, cada gol${astOn()?' y asistencia':''} vale proporcionalmente menos (en un 18-17, un gol vale un tercio). Así no compensa inflar el marcador.<br>🧤 <b>Porteros fijos:</b> portería a cero <b>+${GK_PTS.cs}</b> · encajar 2 o menos <b>+${GK_PTS.low}</b> · nota de portero <b>(media − 3) × 2</b> · ${GK_AWARD.e} ${GK_AWARD.n} <b>+${GK_AWARD.pts}</b> · ${GK_COLAD.e} ${GK_COLAD.n} <b>${GK_COLAD.pts}</b> (se puede votar si le meten ${COLAD_MIN} o más; solo se lo lleva si le vota la mitad del vestuario). Los premios de portería van aparte: un portero puede ganar El Muro <i>y</i> El Crack. </div>`;
-  h+=`<h2>Tu carta</h2><div class="box small" style="line-height:1.6"><b>La media</b> es el número grande, como en el FIFA:<ul class="rules" style="margin-top:6px"><li><b>Ganar sube, perder baja.</b> Ganar a un equipo más fuerte sube más; perder contra uno más flojo baja más.</li><li><b>Cuenta cómo ganas:</b> un 5-2 es una victoria clara; un 18-17 cuenta como una victoria por la mínima y mueve poco.</li><li><b>Tu aportación:</b> si marcas bastante más que lo normal en ese partido, subes aunque pierdas. Se compara con el partido: 4 goles en un 3-2 valen mucho más que en un 18-17.</li><li>Las estrellas que te ponen tus compañeros (de 1 a 5) empujan hacia arriba o hacia abajo.</li><li>😴 <b>Inactividad:</b> cada ${IDLE_DAYS} días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en las que el grupo jugó, y no cuentan los días de baja (✚ parte médico) ni de vacaciones (🧳 ausencia con fechas).</li><li>Un pequeño extra por goles por partido, veces Crack y % de victorias; y resta ser Vaya día a menudo.</li><li>En tus primeros ${LV.NEW_MATCHES} partidos se mueve más rápido, hasta que encuentra tu sitio. A los ${LV.FULL} partidos tu media es 100% precisa.</li></ul>
+  h+=`<h2>Tu carta</h2><div class="box small" style="line-height:1.6"><b>La media</b> es el número grande, como en el FIFA:<ul class="rules" style="margin-top:6px"><li>⭐ <b>Mandan las votaciones.</b> Las estrellas que te ponen tus compañeros (de 1 a 5) son lo que más mueve tu media: cada partido se acerca a la nota que te han dado.</li><li><b>Ganar suma un poco, perder resta un poco.</b> Ganar a un equipo más fuerte suma algo más; y un 5-2 cuenta más que un 18-17.</li><li><b>Tu aportación:</b> marcar bastante más que lo normal en ese partido suma un pelín, aunque pierdas.</li><li>😴 <b>Inactividad:</b> cada ${IDLE_DAYS} días sin jugar baja 1 de media, y no vuelve sola: hay que ganarla jugando. Solo cuentan las semanas en las que el grupo jugó, y no cuentan los días de baja (✚ parte médico) ni de vacaciones (🧳 ausencia con fechas).</li><li>Un pequeño extra por goles por partido, veces Crack y % de victorias; y resta ser Vaya día a menudo.</li><li>En tus primeros ${LV.NEW_MATCHES} partidos se mueve más rápido, hasta que encuentra tu sitio. A los ${LV.FULL} partidos tu media es 100% precisa.</li></ul>
   <b>Las 6 estadísticas</b> describen tu estilo y <b>no cambian la media</b>. Van de 40 a 95 y son <b>por partido</b>: no se inflan por jugar más. Con pocos partidos estás cerca de la media del grupo, y te vas separando según juegas.<ul class="rules" style="margin-top:6px"><li><b>CRK</b> · veces Crack por partido</li><li><b>GOL</b> · goles por partido, comparados con lo que se marca en cada partido (así futsal y fútbol 7 son comparables)</li><li><b>DAN</b> · veces Dandy por partido</li><li><b>VIC</b> · % de victorias (el empate cuenta medio)</li><li><b>DUR</b> · veces Duro por partido</li><li><b>FIA</b> · fiabilidad: baja con las tarjetas de los últimos ${FIA_DAYS} días</li></ul>
   🧤 <b>Porteros:</b> IMB (partidos encajando 2 o menos) · ENC (pocos goles encajados) · PAR (nota bajo palos) · VIC · MUR (veces Muro) · FIA.<br>
   Carta <b style="color:#f1d27a">oro</b> 75+ · <b style="color:#cfd5da">plata</b> 65–74 · <b style="color:#d69767">bronce</b> menos de 65. Los equipos se hacen equilibrados con esta valoración.</div>`;
@@ -3334,6 +3337,8 @@ function myStatsForm(mid){
 }
 // ✏️ Rectificar voto: el voto sigue siendo anónimo; solo ESTE móvil recuerda cuál es el suyo (nunca se guarda en el servidor).
 const myVote=mid=>{try{return JSON.parse(localStorage.getItem('f07_vote_'+mid)||'null')}catch(e){return null}};
+// 🏟️ El campo se vota una vez por campo (se vuelve a preguntar a los 6 meses)
+const fieldRated=venue=>!!venue&&Object.values(S.voted||{}).some(v=>v.pid===me&&v.fv===venue&&Date.now()-(v.fat||0)<180*864e5);
 const canFixVote=m=>!!m&&!!me&&hasVoted(m.id,me)&&!voteClosed(m)&&!!myVote(m.id)?.vid&&!!S.votes[myVote(m.id).vid];
 function voteForm(mid,edit){
   const m=S.matches[mid];if(!me){pickMe();return}
@@ -3345,6 +3350,7 @@ function voteForm(mid,edit){
   const KPm=keepersOf(m);const gkO=['A','B'].map(k=>KPm[k]).filter(k=>k.mode==='fixed'&&k.pid!==me&&P(k.pid)&&!injIn(m,k.pid)).map(k=>k.pid);const gr={};let muro=null,colad=null;
   const gkC=gkO.filter(p=>concOf(m,p)>=COLAD_MIN); // Coladero: opcional si un portero fijo encajó 5+
   const muroO=[...gkO,...others.filter(p=>!gkO.includes(p))]; // El Muro: cualquiera (porteros primero) o Nadie
+  const askField=fix?!!mv.vd?.field:!fieldRated(m.venue);
   const r={},aw={};const ms=myStat(mid,me)||{};let myG=+ms.g||0,myA=+ms.a||0,myO=+ms.og||0;let fs=0;const ftags=new Set();
   const SL={1:'Tronco',2:'Flojito',3:'Cumplió',4:'Muy bien',5:'Crack'};
   modal(`${mh(fix?'Rectificar mi voto':'Puntúa el partido')}<p class="muted small">${esc(fmtShort(m))} · ${esc(m.venue||'')}<br>🔒 <b>Voto anónimo:</b> nadie, ni los admins, puede ver qué has votado. ${fix?'Cambia lo que necesites y guarda: tu voto anterior se sustituye.':'Si te equivocas, puedes rectificar desde este móvil mientras la votación siga abierta.'}</p>
@@ -3354,9 +3360,9 @@ function voteForm(mid,edit){
       ${astOn()?`<div style="text-align:center"><div class="lbl" style="font-size:11px;color:var(--mut);font-weight:800">ASISTENCIAS</div><div class="stepper" style="margin-top:6px"><button data-ma="-1">−</button><span id="ma">${myA}</span><button data-ma="1">+</button></div></div>`:''}
       <div style="text-align:center"><div class="lbl" style="font-size:11px;color:var(--mut);font-weight:800">EN PROPIA 🙈</div><div class="stepper" style="margin-top:6px"><button data-mo="-1">−</button><span id="mo">${myO}</span><button data-mo="1">+</button></div></div></div>
     </div>
-    <h3 id="vqField">🏟️ ¿Qué tal el campo? <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${esc(m.venue||'')}</span></h3>
+    ${askField?`<h3 id="vqField">🏟️ ¿Qué tal el campo? <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${esc(m.venue||'')}</span></h3>
     <div class="row"><div class="starpick" id="fst">${[1,2,3,4,5].map(i=>`<button data-fs="${i}">★</button>`).join('')}</div></div>
-    <div class="opts" id="ftg" style="margin-top:8px">${FIELD_TAGS.map(t=>`<button class="opt" data-ft="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <div class="opts" id="ftg" style="margin-top:8px">${FIELD_TAGS.map(t=>`<button class="opt" data-ft="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
     <h3>Nivel de hoy <span style="text-transform:none;letter-spacing:0;font-weight:500">· valora cómo ha jugado, no cuántos goles ha metido</span></h3>
     <p class="small muted" style="margin:-4px 0 8px">¿La pasaba? ¿Defendía? ¿Ayudaba al equipo? El que solo va a lo suyo, menos estrellas. 😉</p>
     ${others.map(p=>`<div class="prow"><span class="av">${face(p)}</span><span class="nm">${esc(pname(p))}</span><div class="starpick" data-p="${esc(p)}">${[1,2,3,4,5].map(i=>`<button data-s="${i}">★</button>`).join('')}</div><span class="sl"></span></div>`).join('')}
@@ -3365,7 +3371,7 @@ function voteForm(mid,edit){
       ${gkC.length?`<h3 id="vqColad">${GK_COLAD.e} ${GK_COLAD.n} <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${GK_COLAD.d}</span></h3><div class="opts" data-awc="1">${gkC.map(p=>`<button class="opt" data-v="${esc(p)}">${esc(pname(p))} <span class="muted">(${concOf(m,p)})</span></button>`).join('')}</div>`:''}`:''}
     <h3 id="vqMuro">${GK_AWARD.e} ${GK_AWARD.n} <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${GK_AWARD.d}</span></h3><div class="opts" data-awg="1">${muroO.map(p=>`<button class="opt" data-v="${esc(p)}">${gkO.includes(p)?'🧤 ':''}${esc(pname(p))}</button>`).join('')}<button class="opt" data-v="none">🚫 Nadie</button></div>
     ${AWARDS.map(A=>`<h3 id="vqAw_${A.k}">${A.e} ${A.n} <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${A.d}</span></h3><div class="opts" data-aw="${A.k}">${(A.self?[me,...others]:others).map(p=>`<button class="opt" data-v="${esc(p)}">${p===me?'Yo mismo 🙋':esc(pname(p))}</button>`).join('')}${A.k==='vaya'?'<button class="opt" data-v="none">🙌 Nadie, todos han jugado bien</button>':''}</div>`).join('')}
-    <p class="small muted" style="margin-top:18px">Hay que rellenarlo todo (las etiquetas del campo son opcionales).</p><button class="btn pri full" id="sv" style="margin-top:10px">Enviar votos</button>`,
+    <p class="small muted" style="margin-top:18px">${askField?'Hay que rellenarlo todo (las etiquetas del campo son opcionales).':'Hay que rellenarlo todo. 🏟️ Este campo ya lo valoraste: no se vuelve a preguntar.'}</p><button class="btn pri full" id="sv" style="margin-top:10px">Enviar votos</button>`,
   md=>{
     md.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{fs=+b.dataset.fs;md.querySelectorAll('[data-fs]').forEach(x=>x.classList.toggle('on',+x.dataset.fs<=fs))});
     md.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{const t=b.dataset.ft;ftags.has(t)?ftags.delete(t):ftags.add(t);b.classList.toggle('on',ftags.has(t))});
@@ -3391,7 +3397,7 @@ function voteForm(mid,edit){
     md.querySelector('#sv').onclick=async e=>{
       // Todo obligatorio: campo, estrellas de todos, porteros (si hay fijos) y todos los premios
       const go=(el,msg)=>{toast(msg);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('vqbad');void el.offsetWidth;el.classList.add('vqbad')}};
-      if(!fs)return go(md.querySelector('#vqField'),'⭐ Puntúa el campo');
+      if(askField&&!fs)return go(md.querySelector('#vqField'),'⭐ Puntúa el campo');
       const miss=others.filter(p=>!r[p]);
       if(miss.length)return go(md.querySelector(`.starpick[data-p="${CSS.escape(miss[0])}"]`)?.closest('.prow'),`Faltan estrellas para ${miss.map(pname).join(', ')}`);
       const gmiss=gkO.filter(p=>!gr[p]);
@@ -3408,7 +3414,7 @@ function voteForm(mid,edit){
         const vd={mid,ratings:r,awards};if(Object.keys(gr).length)vd.gk=gr;if(fs)vd.field={s:fs,tags:[...ftags],venue:m.venue||''};
         const vid=fix?mv.vid:Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(36).padStart(2,'0')).join('');
         await store.doc('votes/'+vid).set(vd);
-        if(!fix)await store.doc(`voted/${mid}__${me}`).set({mid,pid:me});
+        if(!fix)await store.doc(`voted/${mid}__${me}`).set({mid,pid:me,...(fs?{fv:m.venue||'',fat:Date.now()}:{})});
         try{localStorage.setItem('f07_vote_'+mid,JSON.stringify({vid,vd}))}catch(x){}
         if(!goalsLocked(m))await store.doc(`stats/${mid}__${me}`).set({mid,pid:me,g:myG,a:myA,og:myO,at:Date.now()});
         close();toast(fix?'Voto rectificado ✏️':'Votos enviados 🗳️');
