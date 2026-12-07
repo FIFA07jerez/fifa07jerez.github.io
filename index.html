@@ -736,7 +736,8 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
-  {at:'2026-12-07T11:00:00+01:00', e:'🚑', t:'Lesión en el partido', d:'Al apuntar el resultado se puede marcar quién se lesionó: suma por jugar, pero sin victoria ni derrota, sin votos y sin tocar su nivel.'},
+  {at:'2026-12-07T12:00:00+01:00', e:'✏️', t:'Rectificar voto', d:'¿Te has liado de nombre? Abre el partido → ✏️ Rectificar mi voto. Desde el mismo móvil y mientras la votación siga abierta.'},
+  {at:'2026-12-07T11:00:00+01:00', e:'🚑', t:'Lesión en el partido', d:'Al apuntar el resultado se puede marcar quién se lesionó: suma por jugar, sin victoria ni derrota, nadie le puede votar y su nivel no se toca. Él sí vota.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📣', t:'Busca jugadores con enlace', d:'Si falta gente: partido → 🔎 Busco. El mensaje lleva un enlace; el de fuera crea su ficha y, al aprobarlo, queda apuntado.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📰', t:'Adiós al periódico', d:'Se retira porque casi nadie lo leía. Menos cosas, más fútbol.'},
   {at:'2026-12-06T18:00:00+01:00', h:72, pin:true, e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
@@ -1060,7 +1061,7 @@ let VOTE_HOURS=24;const NOVOTE_FROM=Date.parse('2026-11-21T13:00:00+01:00');
 const newVoteRule=m=>(+m.playedAt||0)>=NOVOTE_FROM;
 const voteEnd=m=>Math.max(+m.playedAt||0,+mdt(m)+2*36e5)+VOTE_HOURS*36e5;
 const voteClosed=m=>m.status==='played'&&newVoteRule(m)&&Date.now()>voteEnd(m);
-const voteMissing=m=>attendees(m).filter(p=>P(p)&&!P(p).guest&&!(m.noShow||[]).includes(p)&&!injIn(m,p)&&!hasVoted(m.id,p));
+const voteMissing=m=>attendees(m).filter(p=>P(p)&&!P(p).guest&&!(m.noShow||[]).includes(p)&&!hasVoted(m.id,p));
 const hLeft=t=>{const h=Math.max(0,(t-Date.now())/36e5);return h>=1?`${Math.floor(h)} h`:`${Math.max(1,Math.round(h*60))} min`};
 let DUEL_HOURS=24; // los retos de nota y caño se cierran 24 h después del partido
 const duelLocked=m=>(Date.now()-mdt(m).getTime())>DUEL_HOURS*36e5;
@@ -1069,7 +1070,7 @@ const phoneDigits=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d=
 const waLink=(pid,text)=>{const d=phoneDigits(P(pid)?.phone);return d?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''};
 const promoText=(m,pid)=>`⬆️ ¡${pname(pid)}, entras en la pachanga del ${fmtShort(m)} a las ${m.time} en ${m.venue||'el campo'}! Alguien se ha bajado y has subido de la reserva. Cuentan contigo 💪\n${appUrl()}`;
 // Para apuntarse hay que haber votado el último partido jugado (si ya tiene resultado).
-const pendingVote=pid=>{if(!pid)return null;const last=Object.values(S.matches).filter(m=>m.status==='played'&&attendees(m).includes(pid)).sort((a,b)=>mdt(b)-mdt(a))[0];return last&&!hasVoted(last.id,pid)&&!voteClosed(last)&&!injIn(last,pid)?last:null};
+const pendingVote=pid=>{if(!pid)return null;const last=Object.values(S.matches).filter(m=>m.status==='played'&&attendees(m).includes(pid)).sort((a,b)=>mdt(b)-mdt(a))[0];return last&&!hasVoted(last.id,pid)&&!voteClosed(last)?last:null};
 // Valoraciones de campos (vienen de los votos, anónimas): {nombreNormalizado:{name,n,avg,tags:{tag:n}}}
 // 👑 Leyenda del campo (idea de Strava): el que más partidos ha jugado en cada campo en los últimos 90 días.
 // No gana el mejor, sino el que más va. Empate: el que jugó ahí más recientemente.
@@ -1211,11 +1212,13 @@ function tally(o){let max=0,w=[];for(const[k,v]of Object.entries(o)){if(v>max){m
 function matchAwards(m){return memo('aw:'+m.id,()=>matchAwardsRaw(m))}
 function matchAwardsRaw(m){
   const vs=votesOf(m.id),cnt={},rat={},grat={},mcnt={},ccnt={};let mnone=0,vnone=0;AWARDS.forEach(a=>cnt[a.k]={});
-  vs.forEach(v=>{const aw=v.awards||{};AWARDS.forEach(a=>{const p=aw[a.k];if(a.k==='vaya'&&p==='none'){vnone++;return}if(p)cnt[a.k][p]=(cnt[a.k][p]||0)+1});
-    for(const[p,x]of Object.entries(v.ratings||{})){const n=+x;if(n>=1&&n<=5)(rat[p]=rat[p]||[]).push(n)}
-    for(const[p,x]of Object.entries(v.gk||{})){const n=+x;if(n>=1&&n<=5)(grat[p]=grat[p]||[]).push(n)}
-    const mu=(v.awards||{}).muro;if(mu==='none')mnone++;else if(mu)mcnt[mu]=(mcnt[mu]||0)+1;
-    const co=(v.awards||{}).colad;if(co&&concOf(m,co)>=COLAD_MIN)ccnt[co]=(ccnt[co]||0)+1});
+  // 🚑 Los votos que recibió un lesionado no cuentan (aunque le votaran antes de marcarlo)
+  const X=p=>injIn(m,p);
+  vs.forEach(v=>{const aw=v.awards||{};AWARDS.forEach(a=>{const p=aw[a.k];if(a.k==='vaya'&&p==='none'){vnone++;return}if(p&&!X(p))cnt[a.k][p]=(cnt[a.k][p]||0)+1});
+    for(const[p,x]of Object.entries(v.ratings||{})){const n=+x;if(n>=1&&n<=5&&!X(p))(rat[p]=rat[p]||[]).push(n)}
+    for(const[p,x]of Object.entries(v.gk||{})){const n=+x;if(n>=1&&n<=5&&!X(p))(grat[p]=grat[p]||[]).push(n)}
+    const mu=(v.awards||{}).muro;if(mu==='none')mnone++;else if(mu&&!X(mu))mcnt[mu]=(mcnt[mu]||0)+1;
+    const co=(v.awards||{}).colad;if(co&&!X(co)&&concOf(m,co)>=COLAD_MIN)ccnt[co]=(ccnt[co]||0)+1});
   const gkAvg={};for(const[p,a]of Object.entries(grat))gkAvg[p]=a.reduce((x,y)=>x+y,0)/a.length;
   const avg={};for(const[p,a]of Object.entries(rat))avg[p]=a.reduce((x,y)=>x+y,0)/a.length;
   // Un ganador por premio y UN premio por jugador. Se reparte de mayor a menor número de votos:
@@ -2136,7 +2139,7 @@ function matchDetail(m,st){
     x+=`<div class="box" style="margin-top:14px"><div class="scoreline" style="margin:0"><div class="tw"><i class="sq ${TM(m).A.cls}"></i>${TM(m).A.n}</div><div class="n">${+m.scoreA||0}</div><div class="dash">–</div><div class="n">${+m.scoreB||0}</div><div class="tb">${TM(m).B.n}<i class="sq ${TM(m).B.cls}"></i></div></div>`;
     const sc=Object.entries(goalsOf(m)).filter(([p,g])=>g>0&&P(p)).sort((a,b)=>b[1]-a[1]);
     if((m.noShow||[]).length)x+=`<p class="small" style="margin-top:10px;color:#ff8a92">🚫 No vino: ${(m.noShow||[]).filter(P).map(pname).map(esc).join(', ')} · 🟥</p>`;
-    if((m.injured||[]).length)x+=`<p class="small" style="margin-top:6px;color:#f3dc5c">🚑 Se lesionó en el partido: ${(m.injured||[]).filter(P).map(pname).map(esc).join(', ')} · suma por jugar, sin resultado ni votos</p>`;
+    if((m.injured||[]).length)x+=`<p class="small" style="margin-top:6px;color:#f3dc5c">🚑 Se lesionó en el partido: ${(m.injured||[]).filter(P).map(pname).map(esc).join(', ')} · suma por jugar, sin resultado y sin recibir votos</p>`;
     {const c=goalCheck(m);const line=(n,dec,sc)=>dec===sc?`<span style="color:#4ade80">✓ ${n}: ${dec}/${sc}</span>`:dec<sc?`<span style="color:var(--yel)">${n}: faltan ${sc-dec}</span>`:`<span style="color:var(--red2)">${n}: sobran ${dec-sc} ⚠️</span>`;
       x+=`<p class="small" style="margin-top:10px">Goles apuntados · ${line(TM(m).A.n,c.A,c.sa)} · ${line(TM(m).B.n,c.B,c.sb)}</p>`;
       if((c.A!==c.sa||c.B!==c.sb)&&canManage(m))x+=`<p class="small muted" style="margin-top:4px">Cuando hayan votado todos, si sigue sin cuadrar, corrígelo en "Editar resultado".</p>`}
@@ -2152,7 +2155,7 @@ function matchDetail(m,st){
       <p class="small muted" style="margin-top:6px">Un ganador por premio y <b>un premio por jugador</b>: si alguien gana varios, se queda el que más votos tiene y el otro pasa al siguiente más votado. Si hay empate a votos, gana quien tenga mejor nota del partido (en Vaya día, peor), y luego más goles (en Vaya día, menos).</p>`;
     else x+=`<p class="muted small">Todavía nadie ha votado.</p>${isAdmin()?`<button class="btn sm" style="margin-top:6px" data-act="awardFix" data-id="${esc(m.id)}">✏️ Poner premios a mano</button>`:''}`;
     if(me&&att.includes(me)&&hasVoted(m.id,me)){const s=myStat(m.id,me);x+=`<button class="btn sm" style="margin-top:10px" data-act="myStats" data-id="${esc(m.id)}">⚽ Mis goles: ${s?`${+s.g||0}${astOn()?` · 🎯 ${+s.a||0}`:''}`:'sin apuntar'} ${goalsLocked(m)?'🔒':'✏️'}</button>`}
-    if(me&&att.includes(me))x+=hasVoted(m.id,me)?`<p class="small muted" style="margin-top:10px">✅ Ya has votado (de forma anónima).</p>`:voteClosed(m)?`<p class="small" style="margin-top:10px;color:var(--red2)">🔒 No votaste a tiempo: amarilla y a la cola en tu próximo partido.</p>`:`<button class="btn pri full" style="margin-top:12px" data-act="vote" data-id="${esc(m.id)}">⭐ Puntuar partido${newVoteRule(m)?` · quedan ${hLeft(voteEnd(m))}`:''}</button>`;
+    if(me&&att.includes(me))x+=hasVoted(m.id,me)?`<p class="small muted" style="margin-top:10px">✅ Ya has votado (de forma anónima).</p>${canFixVote(m)?`<button class="btn sm" style="margin-top:6px" data-act="voteFix" data-id="${esc(m.id)}">✏️ Rectificar mi voto</button>`:''}`:voteClosed(m)?`<p class="small" style="margin-top:10px;color:var(--red2)">🔒 No votaste a tiempo: amarilla y a la cola en tu próximo partido.</p>`:`<button class="btn pri full" style="margin-top:12px" data-act="vote" data-id="${esc(m.id)}">⭐ Puntuar partido${newVoteRule(m)?` · quedan ${hLeft(voteEnd(m))}`:''}</button>`;
     if(newVoteRule(m)){const miss=voteMissing(m);
       if(!voteClosed(m))x+=miss.length?`<div class="vmiss"><b>🗳️ Faltan por votar (${miss.length})</b> · cierra en ${hLeft(voteEnd(m))}<div class="pfaces" style="margin-top:6px">${miss.map(q=>`<span class="vm" data-act="profile" data-id="${esc(q)}">${face(q)} ${esc(pname(q))}</span>`).join('')}</div></div>`:`<p class="small muted" style="margin-top:10px">🗳️ Ya ha votado todo el mundo 👏</p>`;
       else{const nv=(m.novote||miss).filter(P);if(nv.length)x+=`<div class="vmiss bad"><b>🟨 No votaron a tiempo</b><div class="pfaces" style="margin-top:6px">${nv.map(q=>`<span class="vm" data-act="profile" data-id="${esc(q)}">${face(q)} ${esc(pname(q))}</span>`).join('')}</div></div>`}}
@@ -3274,7 +3277,7 @@ function resultForm(mid){
     <div class="box"><div class="scoreline" style="margin:0"><div class="tw"><i class="sq ${TM(m).A.cls}"></i>${TM(m).A.n}</div><input id="sa" ${sIn(+m.scoreA||0)}><div class="dash">–</div><input id="sb" ${sIn(+m.scoreB||0)}><div class="tb">${TM(m).B.n}<i class="sq ${TM(m).B.cls}"></i></div></div></div>
     <p class="small" style="margin:12px 0 0;line-height:1.45">✍️ Tú solo tienes que poner el <b>resultado</b>. Los goles${astOn()?' y asistencias':''} los apunta <b>cada jugador</b> al votar; aquí abajo puedes <b>corregirlos</b> si algo no cuadra.</p>
     <h3>🚫 ¿Faltó alguien sin avisar?</h3><p class="small muted" style="margin-top:-4px">Se le quita del partido y se lleva 🟥 directa.</p><div class="opts" id="ns"></div>
-    <h3>🚑 ¿Se lesionó alguien en el partido?</h3><p class="small muted" style="margin-top:-4px">Suma por jugar, pero no le cuenta ni victoria ni derrota, no vota ni le votan y su nivel no se mueve.</p><div class="opts" id="inj"></div>
+    <h3>🚑 ¿Se lesionó alguien en el partido?</h3><p class="small muted" style="margin-top:-4px">Suma por jugar, pero no le cuenta ni victoria ni derrota, nadie puede votarle (los votos que ya tuviera se anulan) y su nivel no se mueve. Él sí puede votar a los demás.</p><div class="opts" id="inj"></div>
     <details class="fix"><summary>✏️ Corregir equipos, goles${astOn()?', asistencias':''} o en propia</summary>
     <p class="muted small" id="hint" style="margin:8px 0 2px"></p>${kitOn()?`<p class="muted small">👕 = vino con la camiseta oficial (+${PTS.kit} pt)</p>`:''}
     <div id="rows"></div>
@@ -3329,19 +3332,22 @@ function myStatsForm(mid){
     md.querySelector('#sv').onclick=async e=>{if(g>gR){toast('⚽ '+capMsg(m,me,'g'));return}if(a>aR){toast('🎯 '+capMsg(m,me,'a'));return}e.target.disabled=true;try{await store.doc(`stats/${mid}__${me}`).set({mid,pid:me,g,a,og,at:Date.now()});close();toast('Apuntado ⚽')}catch(x){e.target.disabled=false;err(x)}};
   });
 }
-function voteForm(mid){
+// ✏️ Rectificar voto: el voto sigue siendo anónimo; solo ESTE móvil recuerda cuál es el suyo (nunca se guarda en el servidor).
+const myVote=mid=>{try{return JSON.parse(localStorage.getItem('f07_vote_'+mid)||'null')}catch(e){return null}};
+const canFixVote=m=>!!m&&!!me&&hasVoted(m.id,me)&&!voteClosed(m)&&!!myVote(m.id)?.vid&&!!S.votes[myVote(m.id).vid];
+function voteForm(mid,edit){
   const m=S.matches[mid];if(!me){pickMe();return}
   if(m&&voteClosed(m)&&!hasVoted(mid,me)){toast(`🔒 La votación se cerró ${VOTE_HOURS} h después del partido`);return}
-  if(hasVoted(mid,me)){toast('Ya has votado este partido ✅');return}
+  const fix=edit&&canFixVote(m),mv=fix?myVote(mid):null;
+  if(hasVoted(mid,me)&&!fix){toast(edit?'Solo se puede rectificar desde el móvil con el que votaste y mientras la votación siga abierta':'Ya has votado este partido ✅');return}
   if(!attendees(m).includes(me)){toast('Solo votan los que jugaron');return}
-  if(injIn(m,me)){toast('🚑 Te lesionaste en este partido: no lo votas. ¡Recupérate!');return}
   const others=attendees(m).filter(p=>p!==me&&P(p)&&!injIn(m,p));
   const KPm=keepersOf(m);const gkO=['A','B'].map(k=>KPm[k]).filter(k=>k.mode==='fixed'&&k.pid!==me&&P(k.pid)&&!injIn(m,k.pid)).map(k=>k.pid);const gr={};let muro=null,colad=null;
   const gkC=gkO.filter(p=>concOf(m,p)>=COLAD_MIN); // Coladero: opcional si un portero fijo encajó 5+
   const muroO=[...gkO,...others.filter(p=>!gkO.includes(p))]; // El Muro: cualquiera (porteros primero) o Nadie
   const r={},aw={};const ms=myStat(mid,me)||{};let myG=+ms.g||0,myA=+ms.a||0,myO=+ms.og||0;let fs=0;const ftags=new Set();
   const SL={1:'Tronco',2:'Flojito',3:'Cumplió',4:'Muy bien',5:'Crack'};
-  modal(`${mh('Puntúa el partido')}<p class="muted small">${esc(fmtShort(m))} · ${esc(m.venue||'')}<br>🔒 <b>Voto anónimo:</b> nadie, ni los admins, puede ver qué has votado. Solo se puede votar una vez.</p>
+  modal(`${mh(fix?'Rectificar mi voto':'Puntúa el partido')}<p class="muted small">${esc(fmtShort(m))} · ${esc(m.venue||'')}<br>🔒 <b>Voto anónimo:</b> nadie, ni los admins, puede ver qué has votado. ${fix?'Cambia lo que necesites y guarda: tu voto anterior se sustituye.':'Si te equivocas, puedes rectificar desde este móvil mientras la votación siga abierta.'}</p>
     ${goalsLocked(m)?`<p class="small muted" style="margin-top:14px">🔒 Ya han pasado ${GOALS_EDIT_HOURS} h: tus goles no se pueden cambiar.</p><div style="display:none">`:'<div>'}
     <h3>⚽ Tus números <span style="text-transform:none;letter-spacing:0;font-weight:500">· revisa que estén bien, sé honesto 😏</span></h3>
     <div class="box row nums3" style="justify-content:space-around;flex-wrap:wrap;gap:10px 6px"><div style="text-align:center"><div class="lbl" style="font-size:11px;color:var(--mut);font-weight:800">GOLES</div><div class="stepper" style="margin-top:6px"><button data-mg="-1">−</button><span id="mg">${myG}</span><button data-mg="1">+</button></div></div>
@@ -3375,6 +3381,13 @@ function voteForm(mid){
       const p=sp.dataset.p,v=+b.dataset.s;r[p]=v;sp.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.s<=v));sp.nextElementSibling.textContent=SL[v]}));
     md.querySelectorAll('[data-aw]').forEach(g=>{const k=g.dataset.aw,neg=AWARDS.find(a=>a.k===k).pts<0;
       g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{aw[k]=aw[k]===b.dataset.v?null:b.dataset.v;g.querySelectorAll('.opt').forEach(x=>{x.classList.remove('on','onw');if(x.dataset.v===aw[k])x.classList.add(neg?'onw':'on')})})});
+    if(fix&&mv.vd){const v=mv.vd,ck=sel=>{const b=md.querySelector(sel);if(b)b.click()},q=x=>CSS.escape(String(x));
+      if(v.field?.s)ck(`[data-fs="${v.field.s}"]`);(v.field?.tags||[]).forEach(t=>ck(`[data-ft="${q(t)}"]`));
+      for(const[p,n]of Object.entries(v.ratings||{}))ck(`.starpick[data-p="${q(p)}"] [data-s="${n}"]`);
+      for(const[p,n]of Object.entries(v.gk||{}))ck(`.starpick[data-g="${q(p)}"] [data-s="${n}"]`);
+      const a=v.awards||{};if(a.muro)ck(`[data-awg] .opt[data-v="${q(a.muro)}"]`);if(a.colad)ck(`[data-awc] .opt[data-v="${q(a.colad)}"]`);
+      AWARDS.forEach(A=>{if(a[A.k])ck(`[data-aw="${A.k}"] .opt[data-v="${q(a[A.k])}"]`)});
+      md.querySelector('#sv').textContent='Guardar cambios'}
     md.querySelector('#sv').onclick=async e=>{
       // Todo obligatorio: campo, estrellas de todos, porteros (si hay fijos) y todos los premios
       const go=(el,msg)=>{toast(msg);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('vqbad');void el.offsetWidth;el.classList.add('vqbad')}};
@@ -3387,16 +3400,18 @@ function voteForm(mid){
       const am=AWARDS.find(A=>!aw[A.k]);
       if(am)return go(md.querySelector('#vqAw_'+am.k),`${am.e} Elige ${am.n}`);
       if(!goalsLocked(m)){if(myG>gR){toast('⚽ '+capMsg(m,me,'g'));return}if(myA>aR){toast('🎯 '+capMsg(m,me,'a'));return}}
-      if(hasVoted(mid,me)){toast('Ya has votado este partido ✅');close();return}
+      if(hasVoted(mid,me)&&!fix){toast('Ya has votado este partido ✅');close();return}
       e.target.disabled=true;
       const awards={};AWARDS.forEach(A=>{if(aw[A.k])awards[A.k]=aw[A.k]});if(muro)awards.muro=muro;if(colad)awards.colad=colad;
       try{
         // El voto se guarda SIN identificar a quien vota; aparte solo se marca que ya ha votado.
         const vd={mid,ratings:r,awards};if(Object.keys(gr).length)vd.gk=gr;if(fs)vd.field={s:fs,tags:[...ftags],venue:m.venue||''};
-        await store.doc('votes/'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(36).padStart(2,'0')).join('')).set(vd);
-        await store.doc(`voted/${mid}__${me}`).set({mid,pid:me});
+        const vid=fix?mv.vid:Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(36).padStart(2,'0')).join('');
+        await store.doc('votes/'+vid).set(vd);
+        if(!fix)await store.doc(`voted/${mid}__${me}`).set({mid,pid:me});
+        try{localStorage.setItem('f07_vote_'+mid,JSON.stringify({vid,vd}))}catch(x){}
         if(!goalsLocked(m))await store.doc(`stats/${mid}__${me}`).set({mid,pid:me,g:myG,a:myA,og:myO,at:Date.now()});
-        close();toast('Votos enviados 🗳️');
+        close();toast(fix?'Voto rectificado ✏️':'Votos enviados 🗳️');
       }catch(x){e.target.disabled=false;err(x)}
     };
   });
@@ -4199,7 +4214,7 @@ async function shareImage(kind,arg){
 /* ============ SUBIDA / BAJADA DE CARTA ============ */
 // Aviso de carta: UNA vez por partido, cuando el partido queda cerrado (han votado todos los que jugaron,
 // o han pasado 48 h). Compara la media con la del último aviso, calculada solo con partidos cerrados.
-const matchClosed=m=>m.status==='played'&&(voteClosed(m)||(!newVoteRule(m)&&goalsLocked(m))||attendees(m).filter(p=>P(p)&&!P(p).guest&&!injIn(m,p)).every(p=>hasVoted(m.id,p)));
+const matchClosed=m=>m.status==='played'&&(voteClosed(m)||(!newVoteRule(m)&&goalsLocked(m))||attendees(m).filter(p=>P(p)&&!P(p).guest).every(p=>hasVoted(m.id,p)));
 // 🏅 Logros nuevos: se avisa con una ventana la primera vez que aparecen (la primera vez que se abre esta versión, se guardan sin avisar)
 function checkAch(){if(!me||!P(me)||!allReady()||document.querySelector('.md'))return;
   const st=computeStats();const s=st[me];if(!s)return;const list=achList();
@@ -5161,6 +5176,7 @@ document.addEventListener('click',e=>{
     case'awardFix':awardFixForm(id);break;
     case'cancelMatch':cancelForm(id);break;
     case'billPay':billPay(id,a.dataset.p);break;
+    case'voteFix':voteForm(id,true);break;
     case'uncancel':confirmBox('Reactivar partido','Vuelve a estar abierto con la misma gente apuntada.','Reactivar',async()=>{await store.doc('matches/'+id).update({status:'open',cancel:null});toast('Partido reactivado ✅')});break;
     case'cVenues':venuesAdmin();break;
     case'cRules':rulesForm();break;
