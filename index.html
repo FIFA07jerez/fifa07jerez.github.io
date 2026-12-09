@@ -736,6 +736,7 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-09T20:00:00+01:00', admin:true, e:'📈', t:'Estadísticas (admins)', d:'Panel → 📈 Estadísticas de la app: usuarios, crecimiento, visitas y pantallas, con resumen para patrocinadores.'},
   {at:'2026-12-09T20:00:00+01:00', e:'📋', t:'Juega el que se apunta primero', d:'Se acabó la prioridad del reserva: entra quien antes se apunta. Si se llena, a la reserva por orden.'},
   {at:'2026-12-09T20:00:00+01:00', e:'⚡', t:'App más rápida', d:'Rankings, estadísticas y pantallas cargan mucho más rápido.'},
   {at:'2026-12-07T14:00:00+01:00', e:'⭐', t:'Mandan las votaciones', d:'Tu media ahora depende sobre todo de las estrellas que te ponen. Ganar o perder solo suma o resta un poco.'},
@@ -1831,7 +1832,7 @@ const autoClose=()=>{if(document.querySelector('#modalRoot [data-auto]'))close()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autoClose()});window.addEventListener('pagehide',autoClose);
 const updKey=u=>u.at+'|'+u.t; // varios avisos pueden compartir hora: se cierran uno a uno
 function liveUpdates(){const now=Date.now();let seen={};try{seen=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){}
-  return UPDATES.filter(u=>{const t=Date.parse(u.at);return now>=t&&(u.until?now<Date.parse(u.until):now-t<(u.h||UPDATE_HOURS)*3600e3)&&(u.pin||!seen[updKey(u)])&&!(seen[u.at]===1&&t<Date.parse('2026-11-24T00:00:00+01:00'))}).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0))}
+  return UPDATES.filter(u=>{const t=Date.parse(u.at);return now>=t&&(u.until?now<Date.parse(u.until):now-t<(u.h||UPDATE_HOURS)*3600e3)&&(u.pin||!seen[updKey(u)])&&(!u.admin||isAdmin())&&!(seen[u.at]===1&&t<Date.parse('2026-11-24T00:00:00+01:00'))}).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0))}
 // Carrusel de avisos: se pasan en horizontal (deslizando o con las flechas)
 document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.id!=='updt')return;const n=t.children.length,step=(t.children[1]?.offsetLeft-t.children[0]?.offsetLeft)||t.clientWidth;const i=Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/Math.max(1,step)))); // iPhone: el rebote al final pasaba de la última
   const c=t.parentNode;const lab=c.querySelector('#updi');if(lab)lab.textContent=`${i+1}/${n}`;c.querySelectorAll('.upddots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
@@ -1882,6 +1883,7 @@ function _render(){applyContent();
   maybePaper();
   maybeInterview();
   maybeJoinOpen();maybeWelcome();
+  if(!S._tv&&me&&P(me)&&!needsGate()){S._tv=1;trackView(S.tab||'hoy')}
   if(fbKeep&&$('#fbt')){$('#fbt').value=fbKeep;if(fbFocus)$('#fbt').focus()}
   if(S.sheet&&S.sheet.type==='match'){
     const m=S.matches[S.sheet.id];const body=document.querySelector('#sheetBody');
@@ -2597,7 +2599,7 @@ function confirmBox(title,text,okLabel,onOk,danger){
   modal(`${mh(title)}<p class="muted" style="margin:8px 0 20px">${text}</p><div class="row"><button class="btn full x" style="width:auto;flex:1;height:auto;font-size:14px;color:var(--txt);background:var(--s2)">Cancelar</button><button class="btn full ${danger?'dan':'pri'}" id="ok" style="flex:1">${okLabel}</button></div>`,
   md=>md.querySelector('#ok').onclick=async()=>{md.querySelector('#ok').disabled=true;try{await onOk()}catch(e){err(e)}if(!S.keepModal)close();S.keepModal=false});
 }
-function openMatch(id){modal(`<div class="mh">${isLive(S.matches[id])?LIVE_PILL:'<span class="pill out">Partido</span>'}<button class="x">✕</button></div><div id="sheetBody">${matchDetail(S.matches[id],computeStats())}</div>`,null,{type:'match',id})}
+function openMatch(id){trackView('partido');modal(`<div class="mh">${isLive(S.matches[id])?LIVE_PILL:'<span class="pill out">Partido</span>'}<button class="x">✕</button></div><div id="sheetBody">${matchDetail(S.matches[id],computeStats())}</div>`,null,{type:'match',id})}
 
 
 /* 🔐 Entrar y PIN (app real: lo comprueba el servidor, con límite de intentos; demo: en el móvil) */
@@ -3134,6 +3136,49 @@ function sponForm(id){if(!isAdmin())return;const L=sponAll(),x=L.find(s=>s.id===
     q('#sv').onclick=async e=>{const name=q('#sn').value.trim();if(!name){toast('Pon el nombre');return}let url=q('#su').value.trim();if(url&&!/^https?:\/\//.test(url))url='https://'+url;
       const nx={id:id||('s'+Date.now().toString(36)),name,logo,url,msg:q('#sm').value.trim(),slots:[...md.querySelectorAll('.spslots .opt.on')].map(b=>b.dataset.k),from:q('#sf').value||'',to:q('#st').value||'',on:q('#son').checked};
       e.target.disabled=true;try{await sponSave(id?L.map(s=>s.id===id?nx:s):[...L,nx]);close();toast('🤝 Guardado')}catch(x){e.target.disabled=false;err(x)}}})}
+/* 📈 ESTADÍSTICAS DE USO (solo admins). Cada móvil guarda en vis/{día}__{jugador}: visitas (aperturas, nueva si pasan 30 min), pantallas vistas y cuáles.
+   Lo escribe cada uno solo lo suyo; solo los admins pueden leerlo. */
+const VIS_FROM='2026-12-09';
+const dKey=(t=Date.now())=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function visLoad(){let v=null;try{v=JSON.parse(localStorage.getItem('f07_vis')||'null')}catch(e){}if(!v||v.d!==dKey())v={d:dKey(),s:0,v:0,t:{},last:v?.last||0};return v}
+function visSave(v){try{localStorage.setItem('f07_vis',JSON.stringify(v))}catch(e){}deb('vis',()=>{if(!me||!P(me)||isPending(me)||!store||P(me).guest)return;
+  store.doc(`vis/${v.d}__${me}`).set({d:v.d,pid:me,s:v.s,v:v.v,t:v.t,a:!!P(me).admin,at:Date.now()}).catch(()=>{})},4000)}
+function trackView(t){if(!me)return;const v=visLoad();const now=Date.now();if(now-(v.last||0)>30*60e3||!v.s)v.s++;v.v++;v.t[t]=(v.t[t]||0)+1;v.last=now;visSave(v)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&P(me))trackView(S.tab||'hoy')});
+const firstPlay=()=>memo('fplay',()=>{const o={};for(const m of Object.values(S.matches)){if(m.status!=='played')continue;const t=+mdt(m);for(const p of [...(m.teamA||[]),...(m.teamB||[])])if(!(o[p]<=t))o[p]=t}return o});
+// Alta de un jugador: la fecha más antigua que conste (alta, aprobación, primera inscripción o primer partido jugado)
+function userStart(p){const c=[+p.approvedAt,+p.createdAt].filter(x=>x>1e12);const sg=(S._sgBy||(S._sgBy={}),Object.values(S.signups).filter(x=>x.pid===p.id).map(x=>+x.at).filter(x=>x>1e12));const fp=firstPlay()[p.id];return Math.min(...c,...sg,...(fp?[fp]:[]),Infinity)}
+function barsSVG(rows,lab){const W=340,H=110,mx=Math.max(1,...rows.map(r=>r.y)),bw=W/rows.length;
+  return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block;margin-top:8px">${rows.map((r,i)=>{const h=Math.round(r.y/mx*H);return `<rect x="${(i*bw+1).toFixed(1)}" y="${H-h}" width="${Math.max(1,bw-2).toFixed(1)}" height="${h}" rx="2" fill="${r.hi?'#f3dc5c':'#4a8cff'}"><title>${esc(r.x)}: ${r.y}</title></rect>`}).join('')}
+  <text x="0" y="${H+14}" font-size="10" fill="#8a93a6">${esc(rows[0]?.x||'')}</text><text x="${W}" y="${H+14}" font-size="10" fill="#8a93a6" text-anchor="end">${esc(rows.at(-1)?.x||'')}</text><text x="${W}" y="10" font-size="10" fill="#8a93a6" text-anchor="end">máx ${mx} ${esc(lab)}</text></svg>`}
+async function appStats(){if(!isAdmin())return;let V=[],SV=[];try{[V,SV]=await Promise.all([store.collection('vis').get(),store.collection('sponViews').get().catch(()=>[])])}catch(e){toast('No se pudo leer: '+(e.message||e));return}
+  V=V.filter(r=>!r.a);const now=Date.now(),day=864e5;
+  const inD=(r,n)=>Date.parse(r.d+'T12:00:00')>=now-n*day;
+  const agg=n=>{const R=V.filter(r=>inD(r,n));return{u:new Set(R.map(r=>r.pid)).size,s:R.reduce((a,r)=>a+(+r.s||0),0),v:R.reduce((a,r)=>a+(+r.v||0),0)}};
+  const A1=agg(1),A7=agg(7),A30=agg(30);
+  const days=[];for(let i=29;i>=0;i--){const k=dKey(now-i*day);const R=V.filter(r=>r.d===k);days.push({x:k.slice(8)+'/'+k.slice(5,7),y:new Set(R.map(r=>r.pid)).size,hi:i===0})}
+  const tabs={};V.filter(r=>inD(r,30)).forEach(r=>{for(const[k,n]of Object.entries(r.t||{}))tabs[k]=(tabs[k]||0)+n});
+  const TN={hoy:'🏠 Hoy',partidos:'📅 Partidos',ranking:'🏆 Ranking',mas:'☰ Más',partido:'⚽ Detalle de partido'};
+  const users=Object.values(S.players).filter(p=>!p.guest&&p.status!=='pending'&&p.status!=='rejected');
+  const st=users.map(userStart).filter(x=>x<Infinity).sort((a,b)=>a-b);
+  const months=[];{const d=new Date(st[0]||now);d.setDate(1);const end=new Date(now);while(d<=end||months.length<1){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;const e=new Date(d);e.setMonth(e.getMonth()+1);months.push({x:MES[d.getMonth()]+' '+String(d.getFullYear()).slice(2),y:st.filter(t=>t<+e).length,n:st.filter(t=>t>=+d&&t<+e).length});d.setMonth(d.getMonth()+1);if(months.length>36)break}}
+  const new30=st.filter(t=>t>=now-30*day).length,prev=st.filter(t=>t<now-30*day).length,grow=prev?Math.round(new30/prev*100):0;
+  const sv30=SV.filter(r=>+r.at>=now-30*day).length;
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  const txt=`⚽ ${APP_NAME.join('')} · la comunidad de pachangas de Jerez\n👥 ${users.length} jugadores (${new30>0?'+'+new30+' en el último mes':'estable'})\n🔥 ${A7.u} usan la app cada semana (${pct(A7.u,users.length)} %)\n📲 ${A30.s} visitas y ${A30.v} pantallas vistas en 30 días${sv30?`\n🤝 ${sv30} vistas de patrocinadores en 30 días`:''}`;
+  const box=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
+  modal(`${mh('📈 Estadísticas de la app')}<p class="muted small">Sin contar a los admins. Las visitas se miden desde el ${VIS_FROM.split('-').reverse().join('/')}: los datos de antes no existen. Una visita = abrir la app (si pasan 30 min, cuenta otra).</p>
+    <h3>👥 Usuarios</h3><div class="spst">${box(users.length,'jugadores')}${box('+'+new30,'nuevos 30 días')}${box(grow+' %','crecimiento')}</div>
+    <p class="small muted" style="margin:8px 0 0">Jugadores acumulados por mes</p>${barsSVG(months.map((m,i)=>({x:m.x,y:m.y,hi:i===months.length-1})),'jugadores')}
+    <h3>🔥 Actividad</h3><div class="spst">${box(A1.u,'hoy')}${box(A7.u,'esta semana')}${box(A30.u,'este mes')}</div>
+    <p class="small muted" style="margin:6px 0 0">Usuarios distintos. Semana: ${pct(A7.u,users.length)} % de la comunidad.</p>
+    <p class="small muted" style="margin:8px 0 0">Usuarios activos por día (30 días)</p>${barsSVG(days,'usuarios')}
+    <h3>📲 Visitas y pantallas</h3><div class="spst">${box(A7.s,'visitas 7 días')}${box(A30.s,'visitas 30 días')}${box(A30.v,'pantallas 30 días')}</div>
+    <p class="small muted" style="margin:6px 0 0">${A30.u?`${(A30.s/A30.u).toFixed(1)} visitas por usuario al mes · ${A30.s?(A30.v/A30.s).toFixed(1):0} pantallas por visita`:'Aún no hay datos: empiezan a contar desde esta versión.'}</p>
+    ${Object.keys(tabs).length?`<div class="box small" style="margin-top:8px">${Object.entries(tabs).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row" style="padding:4px 0"><span class="sp">${esc(TN[k]||k)}</span><b>${n}</b></div>`).join('')}</div>`:''}
+    ${sv30?`<h3>🤝 Patrocinadores</h3><p class="small">${sv30} vistas de logos en 30 días · detalle en 📊 Números</p>`:''}
+    <button class="btn pri full" id="cpS" style="margin-top:14px">📋 Copiar resumen para patrocinadores</button>`,
+  md=>md.querySelector('#cpS').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Copiado 📋')}catch(e){prompt('Copia:',txt)}})}
 async function sponStats(){let V=[],C=[];try{[V,C]=await Promise.all([store.collection('sponViews').get(),store.collection('sponClicks').get()])}catch(e){toast('No se pudo leer: '+(e.message||e));return}
   const since=Date.now()-30*864e5;const L=sponAll();
   const rows=L.map(x=>{const v=V.filter(r=>r.sid===x.id),v30=v.filter(r=>+r.at>=since),c=C.filter(r=>r.sid===x.id),c30=c.filter(r=>+r.at>=since);
@@ -4953,6 +4998,7 @@ function adminSection(){
     <div class="box" style="margin-bottom:10px"><b>🙋 Solicitudes para entrar · ${pend.length}</b>
     ${pend.map(p=>`<div class="pay"><span class="av">${face(p.id)}</span><span class="nm">${esc(p.name)}<br><span class="small muted" style="font-weight:500">${esc(POS[p.gk?'POR':p.pos]||'')}${p.wantInfo?` · ⚽ quiere jugar: ${esc(p.wantInfo)}`:''}${p.phone?` · ${esc(p.phone)}`:''}</span></span><button class="tog on" data-act="approve" data-id="${esc(p.id)}">Aprobar</button><button class="tog" data-act="reject" data-id="${esc(p.id)}">✕</button></div>`).join('')||'<p class="small muted" style="margin-top:6px">Ninguna pendiente. Para meter a alguien directamente: Jugadores → "Fichar e invitar".</p>'}</div>
     ${tourCards(true)}
+    ${isAdmin()?`<div class="box" style="margin-bottom:10px"><b>📈 Estadísticas de la app</b><p class="small muted" style="margin:4px 0 8px">Usuarios, crecimiento, visitas y pantallas vistas. Con resumen para patrocinadores.</p><button class="btn sm" data-act="appStats">Ver estadísticas</button></div>`:''}
     ${sponAdminBox()}
     ${bookAdminBox()}
     ${vidOn()?(()=>{const c=camStats(),pc=Math.min(100,Math.round(c.got/c.cost*100));return `<div class="box" style="margin-bottom:10px"><div class="row"><b class="sp">📹 Cámara · amortizada ${pc}%</b><button class="btn sm" data-act="camCost">✏️ ${eur2(c.cost)}</button></div>
@@ -5069,7 +5115,7 @@ function kitForm(){
 function navHit(x,y){const nav=document.querySelector('nav.tabs');if(!nav||nav.offsetParent===null||document.querySelector('#modalRoot .ov,.wr,.wo,.natpk'))return null;
   const r=nav.getBoundingClientRect();if(y<r.top-2)return null;
   return [...nav.querySelectorAll('button')].find(b=>{const q=b.getBoundingClientRect();return x>=q.left&&x<=q.right})||null}
-function goTab(t){if(!t)return;S.tab=t;S.tourId=null;render();window.scrollTo({top:0})}
+function goTab(t){if(!t)return;S.tab=t;S.tourId=null;trackView(t);render();window.scrollTo({top:0})}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('nav.tabs'))return;
   const b=navHit(e.clientX,e.clientY);if(b){e.preventDefault();e.stopPropagation();goTab(b.dataset.tab)}},true);
 let navTouch=null;
@@ -5103,6 +5149,7 @@ document.addEventListener('click',e=>{
     case'sponStats':sponStats();break;
     case'sponToggle':confirmBox(sponOn()?'Ocultar patrocinadores':'Activar patrocinadores',sponOn()?'Dejan de verse para el grupo (vosotros los seguís viendo).':'Todo el grupo verá los patrocinadores en sus huecos y empezarán a contar las visitas.',sponOn()?'Ocultar':'📣 Activar',()=>store.doc('config/app').set({...(S.config.app||{}),spon:!sponOn()}));break;
     case'goTab':goTab(a.dataset.v);scrollTo(0,0);break;
+    case'appStats':appStats();break;
     case'prioToggle':store.doc('config/app').set({...(S.config.app||{}),prio:!prioOn()}).then(()=>toast(prioOn()?'⭐ Prioridad del reserva activada':'📋 Juega el que se apunta primero')).catch(err);break;
     case'bookToggle':store.doc('config/app').set({...(S.config.app||{}),book:!S.config?.app?.book}).then(()=>toast(S.config?.app?.book?'🏟️ Reservas activadas':'Reservas ocultas')).catch(err);break;
     case'bookWa':{const m=S.matches[id],v=m&&venueOf(m.venue);if(!m||!v||!canManage(m))break;window.open('https://wa.me/'+waNum(v.p)+'?text='+encodeURIComponent(bookMsg(m)),'_blank');
