@@ -736,13 +736,15 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-09T20:00:00+01:00', e:'📋', t:'Juega el que se apunta primero', d:'Se acabó la prioridad del reserva: entra quien antes se apunta. Si se llena, a la reserva por orden.'},
+  {at:'2026-12-09T20:00:00+01:00', e:'⚡', t:'App más rápida', d:'Rankings, estadísticas y pantallas cargan mucho más rápido.'},
   {at:'2026-12-07T14:00:00+01:00', e:'⭐', t:'Mandan las votaciones', d:'Tu media ahora depende sobre todo de las estrellas que te ponen. Ganar o perder solo suma o resta un poco.'},
   {at:'2026-12-07T14:00:00+01:00', e:'🏟️', t:'El campo, una vez', d:'Si ya valoraste un campo, no te lo vuelve a preguntar al votar.'},
   {at:'2026-12-07T12:00:00+01:00', e:'✏️', t:'Rectificar voto', d:'¿Te has liado de nombre? Abre el partido → ✏️ Rectificar mi voto. Desde el mismo móvil y mientras la votación siga abierta.'},
   {at:'2026-12-07T11:00:00+01:00', e:'🚑', t:'Lesión en el partido', d:'Al apuntar el resultado se puede marcar quién se lesionó: suma por jugar, sin victoria ni derrota, nadie le puede votar y su nivel no se toca. Él sí vota.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📣', t:'Busca jugadores con enlace', d:'Si falta gente: partido → 🔎 Busco. El mensaje lleva un enlace; el de fuera crea su ficha y, al aprobarlo, queda apuntado.'},
   {at:'2026-12-06T22:00:00+01:00', e:'📰', t:'Adiós al periódico', d:'Se retira porque casi nadie lo leía. Menos cosas, más fútbol.'},
-  {at:'2026-12-06T18:00:00+01:00', h:72, pin:true, e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
+  {at:'2026-12-06T18:00:00+01:00', until:'2026-12-13T23:59:00+01:00', pin:true, e:'⚖️', t:'LEY JAVILOVIC', d:'Si te bajas con menos de 48 h, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente: pagas tu parte de la pista igualmente. Y mientras no pagues, vas a la cola.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🧤', t:'El Muro en el ranking', d:'Ranking → Temporada → Premios: ya sale quién ha sido El Muro más veces.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🟨', t:'Amarilla sin excusas', d:'Bajarte con menos de 24 h es amarilla aunque suba alguien de la reserva. Solo se quita si traes a alguien nuevo.'},
   {at:'2026-12-06T18:00:00+01:00', e:'🧤', t:'Portero o jugador', d:'Adiós a defensa, medio y delantero. En el equipo del mes, el portero tiene que ganárselo; si no, va a portería el mejor Muro de campo.'},
@@ -1103,9 +1105,9 @@ function capMsg(m,pid,kind){const t=teamOf(m,pid);const room=statRoom(m,pid,kind
   return `${TM(m)[t].n} marcó ${sc} y tus compañeros ya llevan ${sc-room}: tu tope es ${n(room)}`}
 // ⭐ Nota de cada jugador en un partido (media de las estrellas recibidas). Se enseña cuando el partido está cerrado.
 function matchRatings(m){return memo('mr_'+m.id,()=>{const sum={},n={};let fs=0,fn=0;
-  Object.values(S.votes).forEach(v=>{if(v.mid!==m.id)return;for(const [p,s] of Object.entries(v.ratings||{})){if(+s){sum[p]=(sum[p]||0)+ +s;n[p]=(n[p]||0)+1}}if(v.field&&+v.field.s){fs+=+v.field.s;fn++}});
+  votesOf(m.id).forEach(v=>{for(const [p,s] of Object.entries(v.ratings||{})){if(+s){sum[p]=(sum[p]||0)+ +s;n[p]=(n[p]||0)+1}}if(v.field&&+v.field.s){fs+=+v.field.s;fn++}});
   const avg={};let all=0,an=0;for(const p in sum){avg[p]=sum[p]/n[p];all+=sum[p];an+=n[p]}
-  return{avg,n,all:an?all/an:0,field:fn?fs/fn:0,votes:Object.values(S.votes).filter(v=>v.mid===m.id).length}})}
+  return{avg,n,all:an?all/an:0,field:fn?fs/fn:0,votes:votesOf(m.id).length}})}
 const R0=m=>m.status==='played'&&!matchClosed(m);
 // 🔗 Fusionar / sustituir jugadores. Pasa TODO lo de un id a otro: equipos, apuntados, goles, pagos, porteros,
 // votos (estrellas y premios), estadísticas y duelos. Sirve para el invitado que luego se registra y para limpiar los “???”.
@@ -1138,7 +1140,7 @@ function ghostForm(mid){const m=S.matches[mid];if(!m)return;const gh=ghostIds(m)
   const cands=approvedIds().sort((a,b)=>(S.players[b].createdAt||0)-(S.players[a].createdAt||0));
   const g0=m.goals?.[gh[0]];
   modal(`${mh('Arreglar jugador borrado')}
-    ${gh.map((g,i)=>{const t=(m.teamA||[]).includes(g)?TM(m).A.n:(m.teamB||[]).includes(g)?TM(m).B.n:'Apuntados';const nv=Object.values(S.votes).filter(v=>v.mid===mid&&v.ratings&&g in v.ratings).length;
+    ${gh.map((g,i)=>{const t=(m.teamA||[]).includes(g)?TM(m).A.n:(m.teamB||[]).includes(g)?TM(m).B.n:'Apuntados';const nv=votesOf(mid).filter(v=>v.ratings&&g in v.ratings).length;
       return `<div class="box" style="margin-top:12px"><b>“???” · ${esc(t)}</b><div class="small muted" style="margin-top:2px">${nv} ${nv===1?'voto le puntúa':'votos le puntúan'}${m.goals?.[g]?` · ${m.goals[g]} gol(es)`:''}. Al sustituirlo se pasan a su usuario real.</div>
         <label>¿Quién es en realidad?</label><select class="gsel" data-g="${esc(g)}"><option value="">— Elige al jugador —</option>${cands.map(p=>`<option value="${esc(p)}">${esc(pname(p))}${S.players[p].guest?' (invitado)':''}${inM.has(p)?' · ya está en el partido':''}</option>`).join('')}</select>
         <div class="row" style="margin-top:10px;gap:8px"><button class="btn pri sm gok" data-g="${esc(g)}">🔗 Sustituir</button><button class="btn sm dan grm" data-g="${esc(g)}">🗑️ Quitar del partido</button></div></div>`}).join('')}
@@ -1158,11 +1160,11 @@ function mergeForm(gid){const g=P(gid);if(!g)return;const cands=approvedIds().fi
     confirmBox('Fusionar',`Todo lo de <b>${esc(g.name)}</b> pasa a <b>${esc(pname(to))}</b> y el invitado se borra. No se puede deshacer.`,'Fusionar',async()=>{
       await mergeIds(gid,to);const pl=P(to),gl=P(gid);const up={};if(gl?.cardLog?.length){up.cardLog=[...(pl.cardLog||[]),...gl.cardLog];up.yellow=(pl.yellow||0)+(gl.yellow||0);up.red=(pl.red||0)+(gl.red||0)}
       if(Object.keys(up).length)await store.doc('players/'+to).update(up);await store.doc('players/'+gid).delete();close();toast(`Fusionado con ${pname(to)} ✅`)})}})}
-function goalsOf(m){const o={};Object.values(S.stats).forEach(s=>{if(s.mid===m.id&&+s.g)o[s.pid]=+s.g});Object.entries(m.goals||{}).forEach(([p,v])=>o[p]=+v||0);return o}
+function goalsOf(m){const o={};stIdx(m.id).forEach(s=>{if(+s.g)o[s.pid]=+s.g});Object.entries(m.goals||{}).forEach(([p,v])=>o[p]=+v||0);return o}
 // 🙈 Goles en propia: cuentan para el marcador del RIVAL. Cada uno los apunta al votar (o los corrige el organizador).
-function ogsOf(m){const o={};Object.values(S.stats).forEach(s=>{if(s.mid===m.id&&+s.og)o[s.pid]=+s.og});Object.entries(m.ogs||{}).forEach(([p,v])=>o[p]=+v||0);return o}
+function ogsOf(m){const o={};stIdx(m.id).forEach(s=>{if(+s.og)o[s.pid]=+s.og});Object.entries(m.ogs||{}).forEach(([p,v])=>o[p]=+v||0);return o}
 const oppOG=(m,t)=>{const o=ogsOf(m);return (m['team'+(t==='A'?'B':'A')]||[]).reduce((s,p)=>s+(+o[p]||0),0)};
-function assistsOf(m){const o={};Object.values(S.stats).forEach(s=>{if(s.mid===m.id&&+s.a)o[s.pid]=+s.a});Object.entries(m.assists||{}).forEach(([p,v])=>o[p]=+v||0);return o}
+function assistsOf(m){const o={};stIdx(m.id).forEach(s=>{if(+s.a)o[s.pid]=+s.a});Object.entries(m.assists||{}).forEach(([p,v])=>o[p]=+v||0);return o}
 function goalCheck(m){const g=goalsOf(m);const sum=t=>(t||[]).reduce((s,p)=>s+(g[p]||0),0);return{A:sum(m.teamA),B:sum(m.teamB),sa:+m.scoreA||0,sb:+m.scoreB||0}}
 const orgName=m=>m?.createdBy&&P(m.createdBy)?pname(m.createdBy):'el organizador';
 function ym(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
@@ -1177,7 +1179,8 @@ async function hashPin(pin){
 }
 
 /* ============ FECHAS ============ */
-const mdt=m=>new Date(`${m.date}T${m.time||'20:00'}:00`);
+// ⚡ fecha del partido cacheada (se pedía miles de veces por pantalla)
+const _mdtC=new Map();const mdt=m=>{const k=`${m.date}T${m.time||'20:00'}:00`;let t=_mdtC.get(k);if(t===undefined){t=+new Date(k);_mdtC.set(k,t)}return new Date(t)};
 const hoursTo=m=>(mdt(m)-Date.now())/36e5;
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1190,7 +1193,10 @@ setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(el=>{const t=+el
 function whenTxt(m){const h=hoursTo(m);if(h<0)return'';if(h<1)return'¡ya mismo!';if(h<24)return`en ${Math.round(h)}h`;const d=Math.round(h/24);return d===1?'mañana':`en ${d} días`}
 
 /* ============ DERIVADOS ============ */
-function signupsOf(mid){return Object.values(S.signups).filter(s=>s.mid===mid).sort((a,b)=>(a.at||0)-(b.at||0))}
+// ⚡ Índices por partido (se rehacen solo cuando cambian los datos): antes cada consulta recorría TODAS las inscripciones/votos
+const sgIdx=()=>memo('sgIdx',()=>{const o={};for(const x of Object.values(S.signups))(o[x.mid]=o[x.mid]||[]).push(x);for(const k in o)o[k].sort((a,b)=>(a.at||0)-(b.at||0));return o});
+const vtIdx=()=>memo('vtIdx',()=>{const o={};for(const x of Object.values(S.votes))(o[x.mid]=o[x.mid]||[]).push(x);return o});
+function signupsOf(mid){return (sgIdx()[mid]||[]).slice()}
 // Orden de la lista: ⭐ quien se quedó de reserva en el partido anterior entra primero; 🐢 quien no votó a tiempo va al final
 // (solo en su siguiente partido). Dentro de cada grupo, por orden de inscripción.
 function prevPlayed(m){return memo('pv_'+m.id,()=>{const t=+mdt(m);let best=null;for(const x of Object.values(S.matches))if(x.status==='played'&&x.id!==m.id&&+mdt(x)<t&&(!best||+mdt(x)>+mdt(best)))best=x;return best})}
@@ -1199,17 +1205,21 @@ function prevPlayed(m){return memo('pv_'+m.id,()=>{const t=+mdt(m);let best=null
 let PRIO_HOURS=24;
 function mOpenAt(m){if(+m.createdAt>1e12)return +m.createdAt;const ss=signupsOf(m.id);return ss.length?Math.min(...ss.map(s=>+s.at||Infinity)):Date.now()}
 const prioUntil=m=>mOpenAt(m)+PRIO_HOURS*36e5;
+// ⭐ Prioridad para el reserva del partido anterior: APAGADA por defecto (juega el que se apunta primero). Panel → Interruptores.
+const prioOn=()=>!!S.config?.app?.prio;
 function qRank(pid,m){if(m.status==='played')return 1;
   if(debtOf(pid)>0)return 3; // ⚖️ debe pista (Ley Javilovic): a la cola, detrás de todos
   const tl=P(pid)?.tail;if(tl&&+tl.at<+mdt(m)){const used=Object.values(S.matches).some(x=>x.status==='played'&&+mdt(x)>+tl.at&&+mdt(x)<+mdt(m)&&S.signups[`${x.id}__${pid}`]);if(!used)return 2}
-  const pv=prevPlayed(m);if(pv&&S.signups[`${pv.id}__${pid}`]&&![...(pv.teamA||[]),...(pv.teamB||[])].includes(pid)){const su=S.signups[`${m.id}__${pid}`];if(+(su?.at??Date.now())<=prioUntil(m))return 0}
+  const pv=prioOn()&&prevPlayed(m);if(pv&&S.signups[`${pv.id}__${pid}`]&&![...(pv.teamA||[]),...(pv.teamB||[])].includes(pid)){const su=S.signups[`${m.id}__${pid}`];if(+(su?.at??Date.now())<=prioUntil(m))return 0}
   return 1}
 function lineup(m){const ord=memo('lu_'+m.id,()=>{const all=signupsOf(m.id).map(s=>s.pid).filter(P);
     if(m.status!=='played'){const r={};all.forEach(p=>r[p]=qRank(p,m));all.sort((a,b)=>r[a]-r[b])}return all});
   const n=m.slots||10;return{in:ord.slice(0,n),res:ord.slice(n)}}
 const qTag=(p,m)=>{if(!m||m.status==='played')return '';const r=qRank(p,m);return r===0?'<span class="qtag">⭐ prioridad</span>':r===2?'<span class="qtag tail">🐢 a la cola</span>':r===3?'<span class="qtag tail">⚖️ debe pista</span>':''};
 function attendees(m){const t=[...(m.teamA||[]),...(m.teamB||[])];return t.length?t:lineup(m).in}
-function votesOf(mid){return Object.values(S.votes).filter(v=>v.mid===mid)}
+const stIdxM=()=>memo('stIdx',()=>{const o={};for(const x of Object.values(S.stats||{}))(o[x.mid]=o[x.mid]||[]).push(x);return o});
+const stIdx=mid=>stIdxM()[mid]||[];
+function votesOf(mid){return (vtIdx()[mid]||[]).slice()}
 const hasVoted=(mid,pid)=>!!S.voted[`${mid}__${pid}`];
 function tally(o){let max=0,w=[];for(const[k,v]of Object.entries(o)){if(v>max){max=v;w=[k]}else if(v===max&&v>0)w.push(k)}return w}
 function matchAwards(m){return memo('aw:'+m.id,()=>matchAwardsRaw(m))}
@@ -1302,7 +1312,8 @@ function computeLevelsRaw(){
   {const ga=groupAvg();for(const id in L)if(L[id].level==null){L[id].level=ga;L[id].start=ga;L[id].auto=true}}
   return L;
 }
-function computeStats(flt){return flt?enrich(computeStatsRaw(flt)):memo('st',()=>enrich(computeStatsRaw()))}
+// ⚡ con clave, las estadísticas filtradas (mes, temporada…) también se guardan hasta que cambien los datos
+function computeStats(flt,key){return flt?(key?memo('st:'+key,()=>enrich(computeStatsRaw(flt))):enrich(computeStatsRaw(flt))):memo('st',()=>enrich(computeStatsRaw()))}
 function computeStatsRaw(flt){
   const LVL=computeLevels();
   const st={};
@@ -1820,7 +1831,7 @@ const autoClose=()=>{if(document.querySelector('#modalRoot [data-auto]'))close()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autoClose()});window.addEventListener('pagehide',autoClose);
 const updKey=u=>u.at+'|'+u.t; // varios avisos pueden compartir hora: se cierran uno a uno
 function liveUpdates(){const now=Date.now();let seen={};try{seen=JSON.parse(localStorage.getItem('fifa07_upd')||'{}')}catch(e){}
-  return UPDATES.filter(u=>{const t=Date.parse(u.at);return now>=t&&now-t<(u.h||UPDATE_HOURS)*3600e3&&(u.pin||!seen[updKey(u)])&&!(seen[u.at]===1&&t<Date.parse('2026-11-24T00:00:00+01:00'))}).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0))}
+  return UPDATES.filter(u=>{const t=Date.parse(u.at);return now>=t&&(u.until?now<Date.parse(u.until):now-t<(u.h||UPDATE_HOURS)*3600e3)&&(u.pin||!seen[updKey(u)])&&!(seen[u.at]===1&&t<Date.parse('2026-11-24T00:00:00+01:00'))}).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0))}
 // Carrusel de avisos: se pasan en horizontal (deslizando o con las flechas)
 document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.id!=='updt')return;const n=t.children.length,step=(t.children[1]?.offsetLeft-t.children[0]?.offsetLeft)||t.clientWidth;const i=Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/Math.max(1,step)))); // iPhone: el rebote al final pasaba de la última
   const c=t.parentNode;const lab=c.querySelector('#updi');if(lab)lab.textContent=`${i+1}/${n}`;c.querySelectorAll('.upddots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
@@ -2243,7 +2254,7 @@ function matchDetail(m,st){
   if(isAdmin()){const gh=ghostIds(m);if(gh.length)x+=`<div class="banner" style="margin-top:12px;border-color:rgba(225,6,0,.5);background:rgba(225,6,0,.12)"><span class="e">⚠️</span><span class="sp"><b>Hay ${gh.length===1?'un jugador borrado':gh.length+' jugadores borrados'} en este partido</b><br><span class="small">Sale como “???”. Sustitúyelo por su usuario real o quítalo.</span></span><button class="btn sm pri" data-act="fixGhost" data-id="${esc(m.id)}">🔧 Arreglar</button></div>`}
   // Lista
   if(!played&&me&&P(me)&&!S.signups[`${m.id}__${me}`]){const pv=prevPlayed(m);const pu=prioUntil(m);
-    if(pv&&S.signups[`${pv.id}__${me}`]&&![...(pv.teamA||[]),...(pv.teamB||[])].includes(me)&&Date.now()<pu)x+=`<div class="banner" style="margin-top:12px"><span class="e">⭐</span><span><b>Tienes prioridad</b> por quedarte de reserva la última vez<br><span class="small">Apúntate antes de ${hLeft(pu)==='0 min'?'ya':`que pasen ${hLeft(pu)}`} y entras por delante.</span></span></div>`}
+    if(prioOn()&&pv&&S.signups[`${pv.id}__${me}`]&&![...(pv.teamA||[]),...(pv.teamB||[])].includes(me)&&Date.now()<pu)x+=`<div class="banner" style="margin-top:12px"><span class="e">⭐</span><span><b>Tienes prioridad</b> por quedarte de reserva la última vez<br><span class="small">Apúntate antes de ${hLeft(pu)==='0 min'?'ya':`que pasen ${hLeft(pu)}`} y entras por delante.</span></span></div>`}
   {const lg=legendOf(m.venue);if(lg&&P(lg.id))x+=`<p class="small muted" style="margin-top:12px">👑 Leyenda de ${esc(m.venue)}: <b style="color:var(--txt)">${esc(pname(lg.id))}</b> (${lg.n} partidos en ${LEG_DAYS} días)${lg.id===me?' · eres tú 😎':''}</p>`}
   if(!played){
     x+=`<h3>Apuntados · ${cnt}/${n}</h3><div class="plist">`;
@@ -2293,7 +2304,7 @@ function matchDetail(m,st){
 function monthView(st){
   const [Y,M]=S.month.split('-').map(Number);
   const label=new Date(Y,M-1,1).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
-  const ff=fmtF();const stM=computeStats(m=>(m.date||'').startsWith(S.month)&&ff(m));
+  const ff=fmtF();const stM=computeStats(m=>(m.date||'').startsWith(S.month)&&ff(m),'mon:'+S.month+':'+(S.fmt||'all'));
   const nM=Object.values(S.matches).filter(m=>m.status==='played'&&(m.date||'').startsWith(S.month)&&ff(m)).length;
   let h=`<div class="monthnav"><button class="iconbtn" data-act="month" data-d="-1">‹</button><div class="t">${esc(label)}</div><button class="iconbtn" data-act="month" data-d="1">›</button></div>`;
   const ranked=Object.keys(stM).filter(id=>stM[id].pj>0).sort((a,b)=>stM[b].pts-stM[a].pts||st[b].level-st[a].level);
@@ -2444,7 +2455,7 @@ function viewInfo(){
     <li>Cada uno se apunta <b>a sí mismo</b>. Si te apuntas, <b>vienes</b>.</li>
     <li>🗳️ <b>Hay ${VOTE_HOURS} h para votar</b> desde que se mete el resultado. Mientras tanto, no te puedes apuntar al siguiente sin votar.</li>
     <li>🟨 <b>Si no votas a tiempo:</b> amarilla (si ya tenías una en los últimos 30 días, roja) y vas <b>a la cola</b> en tu próximo partido.</li>
-    <li>⭐ <b>Si te quedaste de reserva</b> en el último partido, en el siguiente tienes prioridad para entrar <b>solo si te apuntas en las primeras ${PRIO_HOURS} h</b> desde que se abre el partido. Si te apuntas más tarde, vas por orden de llegada como todos.</li>
+    ${prioOn()?`<li>⭐ <b>Si te quedaste de reserva</b> en el último partido, en el siguiente tienes prioridad para entrar <b>solo si te apuntas en las primeras ${PRIO_HOURS} h</b> desde que se abre el partido. Si te apuntas más tarde, vas por orden de llegada como todos.</li>`:'<li>📋 <b>Juega el que se apunta primero.</b> Si se llena, los siguientes van a la reserva por orden.</li>'}
     <li>⚔️ <b>Duelos:</b> reta a otro apuntado (más goles, gana su equipo o mejor nota) y jugaos una 🍺 o la 💶 pista. Si alguno no juega o os toca en el mismo equipo (en "gana su equipo"), es nulo. Los de goles y equipo se cierran al acabar el partido; los de nota y caño, a las 24 h.</li>
     <li>Las tarjetas no son de árbitro: son por <b>bajarse con menos de 24h</b> (🟨; si reincides en menos de 30 días, 🟥), aunque suba alguien de la reserva. La tarjeta es provisional y <b>se quita sola</b> si antes del partido traes a alguien nuevo que ocupe tu plaza (un sustituto o un invitado). Si eres reserva y te bajas, no pasa nada.</li>
     <li>⚖️ <b>Ley Javilovic</b>: si te bajas con menos de <b>48 h</b>, nadie nuevo ocupa tu plaza y el partido se cancela por falta de gente, la pista se reparte: a partes iguales entre los que seguían apuntados <b>y los que se bajaron</b>: te bajes o no, tu parte la pagas. Quien no paga, se apunta a la cola (solo entra si no hay nadie más) hasta que el organizador marque que ha pagado.</li>
@@ -3637,7 +3648,7 @@ const splitOfDate=d=>{const y=seasonOfDate(d),mo=d.getMonth()+1;const i=mo>=9&&m
 const splitOf=m=>splitOfDate(mdt(m));
 const splitLabel=k=>{const y=Math.floor(k/4),i=k%4,yy=n=>String(n).slice(2);return `${SPLITS[i].n} ${i===0?yy(y):i===1?`${yy(y)}/${yy(y+1)}`:yy(y+1)}`};
 const splitRange=k=>{const y=Math.floor(k/4),i=k%4;const st=(yy,i)=>i===0?new Date(yy,8,1):i===1?new Date(yy,11,1):i===2?new Date(yy+1,2,1):new Date(yy+1,5,1);return[+st(y,i),+(i<3?st(y,i+1):st(y+1,0))]};
-function seasonTable(k,ff=()=>true){const[t0,t1]=splitRange(k);const st=computeStats(m=>splitOf(m)===k&&ff(m));
+function seasonTable(k,ff0,fk){const ff=ff0||(()=>true);const[t0,t1]=splitRange(k);const st=computeStats(m=>splitOf(m)===k&&ff(m),'sp:'+k+':'+(ff0?(fk||'f'+(S.fmt||'all')):'all'));
   for(const id in st){const log=(P(id)?.cardLog||[]).filter(c=>c.at>=t0&&c.at<t1);st[id].y=log.filter(c=>c.type!=='red').length;st[id].r=log.filter(c=>c.type==='red').length;st[id].pts+=st[id].y*PTS.yellow+st[id].r*PTS.red}
   const N=Object.values(S.matches).filter(m=>m.status==='played'&&splitOf(m)===k&&ff(m)).length,min=Math.max(3,Math.round(N*SEASON_MIN_PCT));
   const rows=Object.keys(S.players).filter(id=>st[id]&&(st[id].pj>0||st[id].y||st[id].r)).map(id=>({id,...st[id],ppm:st[id].pj?st[id].pts/st[id].pj:0,q:st[id].pj>=min}))
@@ -4261,7 +4272,7 @@ function checkUpgrade(){
 /* ============ GALA ============ */
 function galaView(st){
   const y=S.season,label=seasonLabel(y);
-  const stS=computeStats(m=>seasonOf(m)===y);enrich(stS);
+  const stS=computeStats(m=>seasonOf(m)===y,'sea:'+y);enrich(stS);
   const ids=Object.keys(stS).filter(id=>stS[id].pj>0);
   let h=galaOn()?'':`<div class="banner"><span class="e">🔒</span><span><b>Oculta para el grupo</b><br><span class="small">Solo la ven los admins. Actívala en el Panel de admin cuando llegue el momento.</span></span></div>`;
   h+=`<div class="monthnav"><button class="iconbtn" data-act="season" data-d="-1">‹</button><div class="t">Gala ${label}</div><button class="iconbtn" data-act="season" data-d="1">›</button></div>`;
@@ -4317,7 +4328,7 @@ function galaView(st){
 function galaVoteForm(){
   const y=S.season;if(!me){pickMe();return}
   if(S.galaVoted[`${y}__${me}`]){toast('Ya has votado ✅');return}
-  const stS=computeStats(m=>seasonOf(m)===y);const ids=Object.keys(stS).filter(id=>stS[id].pj>0).sort((a,b)=>pname(a).localeCompare(pname(b)));
+  const stS=computeStats(m=>seasonOf(m)===y,'sea:'+y);const ids=Object.keys(stS).filter(id=>stS[id].pj>0).sort((a,b)=>pname(a).localeCompare(pname(b)));
   let oro=null,plomo=null;
   modal(`${mh('Gala '+seasonLabel(y))}<p class="muted small">🔒 Voto anónimo y único. Elige con el corazón (o con rencor).</p>
     <h3>🥇 Balón de Oro · el mejor de la temporada</h3><div class="opts" id="go">${ids.filter(i=>i!==me).map(i=>`<button class="opt" data-v="${esc(i)}">${esc(pname(i))}</button>`).join('')}</div>
@@ -4525,7 +4536,7 @@ function pollConvoke(id){
 
 /* ============ TU TEMPORADA ============ */
 function wrappedData(pid,y){
-  const stS=computeStats(m=>seasonOf(m)===y);const s=stS[pid];if(!s||!s.pj)return null;
+  const stS=computeStats(m=>seasonOf(m)===y,'sea:'+y);const s=stS[pid];if(!s||!s.pj)return null;
   const LVL=computeLevels();const ms=s.hist.map(h=>h.m.id);
   const startLv=ms.length?(LVL[pid].pre[ms[0]]??s.lv0):s.lv0;const endLv=LVL[pid].level;
   const bestM=s.hist.slice().sort((a,b)=>b.pts-a.pts)[0];const goalM=s.hist.slice().sort((a,b)=>b.g-a.g)[0];
@@ -4962,6 +4973,7 @@ function adminSection(){
     ${(()=>{const v=S.config?.app?.vice;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>🌴 Modo Vice</b><br><span class="small muted">Colores neón por el GTA 6. ${v===undefined||v===null?'Automático: del 19 al 30 de noviembre':v?'Forzado: encendido':'Forzado: apagado'}</span></span><button class="tog ${viceOn()?'on':''}" data-act="viceToggle">${viceOn()?'Activado':'Apagado'}</button></div>`})()}
     ${row('🎬','Tu temporada','El resumen tipo Spotify de cada jugador (botón en su carta y en la temporada).',wrapOn(),'wrapToggle')}
     ${row('📹','Vídeos (suscripción)',`Grabar partidos: ${eur2(VID_FEE)} más por partido grabado a los suscritos, enlace al vídeo y amortización de la cámara.`,vidOn(),'videoToggle')}
+    ${row('⭐','Prioridad del reserva','Quien se quedó de reserva en el partido anterior entra primero en el siguiente. Apagado: juega el que se apunta primero.',prioOn(),'prioToggle')}
     ${row('🏟️','Reservas de pista','Botón para pedir la pista por WhatsApp o en su web y marcarla como confirmada. Lo ve quien organiza cada partido.',!!S.config?.app?.book,'bookToggle')}
     ${row('🏆','Gala de la temporada','Premios de la temporada y votación del Balón de Oro y el de Plomo.',galaOn(),'galaToggle')}
     ${row('🎯','Asistencias',`Que cada uno apunte también sus asistencias (suman +${PTS.assist} y tienen ranking).`,astOn(),'astToggle')}
@@ -5091,6 +5103,7 @@ document.addEventListener('click',e=>{
     case'sponStats':sponStats();break;
     case'sponToggle':confirmBox(sponOn()?'Ocultar patrocinadores':'Activar patrocinadores',sponOn()?'Dejan de verse para el grupo (vosotros los seguís viendo).':'Todo el grupo verá los patrocinadores en sus huecos y empezarán a contar las visitas.',sponOn()?'Ocultar':'📣 Activar',()=>store.doc('config/app').set({...(S.config.app||{}),spon:!sponOn()}));break;
     case'goTab':goTab(a.dataset.v);scrollTo(0,0);break;
+    case'prioToggle':store.doc('config/app').set({...(S.config.app||{}),prio:!prioOn()}).then(()=>toast(prioOn()?'⭐ Prioridad del reserva activada':'📋 Juega el que se apunta primero')).catch(err);break;
     case'bookToggle':store.doc('config/app').set({...(S.config.app||{}),book:!S.config?.app?.book}).then(()=>toast(S.config?.app?.book?'🏟️ Reservas activadas':'Reservas ocultas')).catch(err);break;
     case'bookWa':{const m=S.matches[id],v=m&&venueOf(m.venue);if(!m||!v||!canManage(m))break;window.open('https://wa.me/'+waNum(v.p)+'?text='+encodeURIComponent(bookMsg(m)),'_blank');
       if(!m.book?.st)store.doc('matches/'+id).update({book:{st:'asked',at:Date.now(),by:me||null}}).catch(err);break}
@@ -5233,16 +5246,21 @@ document.addEventListener('click',e=>{
 const withTimeout=(p,ms=12000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout',message:'sin respuesta del servidor'}),ms))]);
 async function firebaseStore(cfg){
   const V='10.12.2';
-  const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-  const fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  // ⚡ Las 4 piezas de Firebase se descargan a la vez (antes, una detrás de otra)
+  const G=n=>import(`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`);
+  const [app,fs,auP,fnP]=await Promise.all([G('app'),G('firestore'),G('auth').catch(e=>e),G('functions').catch(e=>e)]);
   const fb=app.initializeApp(cfg);
   // 🔐 Sesión: cada móvil entra (anónimo) y el servidor le pone la etiqueta del jugador al meter su PIN
-  try{const [au,fn]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-functions.js`)]);
+  try{if(auP instanceof Error)throw auP;if(fnP instanceof Error)throw fnP;const au=auP,fn=fnP;
     const auth=au.getAuth(fb);await new Promise(r=>{const u=au.onAuthStateChanged(auth,()=>{u();r()})});
     if(!auth.currentUser)await au.signInAnonymously(auth);
     const fns=fn.getFunctions(fb,'us-central1');
-    const readClaims=async force=>{try{S.claims=(await auth.currentUser.getIdTokenResult(!!force)).claims||{}}catch(e){S.claims={}}};
-    await readClaims(false);
+    // ⚡ La etiqueta del jugador se guarda en el móvil: al abrir se usa la guardada y se comprueba con el servidor por detrás
+    const CK='f07_claims_'+auth.currentUser.uid;
+    const readClaims=async force=>{try{S.claims=(await auth.currentUser.getIdTokenResult(!!force)).claims||{};try{localStorage.setItem(CK,JSON.stringify({pid:S.claims.pid||null,m:!!S.claims.m,admin:!!S.claims.admin}))}catch(e){}}catch(e){S.claims=S.claims||{}}};
+    let cached=null;try{cached=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+    if(cached){S.claims=cached;readClaims(false).then(()=>{const cp=S.claims?.pid||null;if(cp!==cached.pid||!!S.claims.admin!==cached.admin){if(me!==cp)me=cp;S.ver++;scheduleRender()}})}
+    else await readClaims(false);
     AUTH={au,auth,call:async(n,d)=>(await fn.httpsCallable(fns,n)(d||{})).data,refresh:async()=>{await auth.currentUser.getIdToken(true);await readClaims(true)}};
   }catch(e){console.warn('auth',e);S.claims={};S.authErr=(e&&e.code)||'auth'}
   // Caché en el móvil (IndexedDB): al abrir, la app pinta al instante con lo guardado y luego se sincroniza.
@@ -5401,23 +5419,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat(
 function seenListHTML(){return `<div style="margin-top:8px" class="small">${approvedIds().filter(i=>!P(i).guest).sort((a,b)=>(S.seen[b]?.at||0)-(S.seen[a]?.at||0)||pname(a).localeCompare(pname(b))).map(i=>{const t=S.seen[i]?.at;const on=t&&Date.now()-t<15*60e3;const old=!t||Date.now()-t>14*864e5;
   return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)" data-act="profile" data-id="${esc(i)}"><span class="sp" style="color:var(--txt)">${on?'🟢 ':''}${esc(pname(i))}</span><span class="muted" style="${old?'color:var(--red2)':''}">${on?'ahora':t?ago(t):'—'}</span></div>`}).join('')}</div>`}
 function seenAgo(id){const t=S.seen[id]?.at;if(!t)return 'nunca (o antes de esta versión)';return ago(t)}
-let _rq=0;function scheduleRender(){if(_rq)return;_rq=setTimeout(()=>{_rq=0;renderMe();render()},30)}
+// ⚡ Al arrancar llegan ~16 colecciones casi a la vez: se agrupan en un solo pintado en vez de recalcularlo todo 16 veces
+// ⚡ tareas de mantenimiento: una sola vez aunque lleguen muchas colecciones seguidas
+const _deb={};function deb(k,f,ms){clearTimeout(_deb[k]);_deb[k]=setTimeout(f,ms)}
+let _rq=0;function scheduleRender(){if(_rq)return;_rq=setTimeout(()=>{_rq=0;renderMe();render()},allReady()?30:250)}
 function sub(col){
   const t=setTimeout(()=>{if(!S.ready[col]){S.ready[col]=1;render();toast('La conexión va lenta…')}},10000);
   store.collection(col).onSnapshot(snap=>{
     S.fresh=S.fresh||{};
-    if(snap.metaOnly){const was=S.fresh[col];S.fresh[col]=!snap.fromCache;if(!was&&S.fresh[col]){if(isAdmin()){setTimeout(()=>archiveOld(false),4000);setTimeout(penalizeNoVote,2500)}setTimeout(fixLateCards,3500);setTimeout(ensureRecurring,500)}return}
+    if(snap.metaOnly){const was=S.fresh[col];S.fresh[col]=!snap.fromCache;if(!was&&S.fresh[col]){if(isAdmin()){deb('arc',()=>archiveOld(false),4000);deb('pnv',penalizeNoVote,2500)}deb('flc',fixLateCards,3500);deb('rec',ensureRecurring,500)}return}
     S.fresh[col]=!snap.fromCache;
     clearTimeout(t);S.ver++;const o={};snap.docs.forEach(d=>o[d.id]={id:d.id,...d.data()});
     if(col==='archive'){S.arc={};for(const id in o)S.arc[id]=o[id];arcIndex();ARC_COLS.forEach(arcRebuild)}
     else if(ARC_COLS.includes(col)){S.live[col]=o;arcRebuild(col)}
     else S[col]=o;
     S.ready[col]=1;
-    if(isAdmin()){setTimeout(()=>archiveOld(false),4000);setTimeout(penalizeNoVote,2500)}setTimeout(fixLateCards,3500);
+    if(isAdmin()){deb('arc',()=>archiveOld(false),4000);deb('pnv',penalizeNoVote,2500)}deb('flc',fixLateCards,3500);
     if(col==='players'&&me&&!o[me]&&snap.docs.length)me=null;
     if(col==='players'&&live()&&AUTH&&me&&o[me]&&o[me].status!=='pending'&&!S.claims?.m&&!S._refr){S._refr=1;setTimeout(async()=>{try{await AUTH.refresh();if(S.claims?.m)location.reload()}catch(e){}S._refr=0},2500)}
     scheduleRender();
-    if(col==='matches'||col==='config'||col==='players')setTimeout(ensureRecurring,500);
+    if(col==='matches'||col==='config'||col==='players')deb('rec',ensureRecurring,500);
     if(col==='matches'&&!S._deep){const q=new URLSearchParams(location.search).get('m');if(q){S._deep=1;setTimeout(()=>{if(S.matches[q]&&me)openMatch(q)},600)}}
     if(col==='players'){setTimeout(()=>{heartbeat();maybeSeenSub();pushRefresh()},800)}
   },e=>{clearTimeout(t);console.error(e);S.ready[col]=1;if(col==='players')storeErr=true;render()});
@@ -5427,7 +5448,9 @@ function sub(col){
   try{store=wrapStore(FIREBASE_CONFIG?await firebaseStore(FIREBASE_CONFIG):demoStore())}
   catch(e){console.error(e);storeErr=true;render();return}
   if(live()&&AUTH){const cp=S.claims?.pid||null;if(me!==cp){S.hintMe=me;me=cp}}
-  ALLCOLS.forEach(sub);
+  // ⚡ Primero lo imprescindible para pintar; lo secundario (encuestas, gala, duelos…) un poco después
+  const LATE=['galaVotes','galaVoted','pollVotes','feedback','duels','interviews','tours'];
+  ALLCOLS.filter(c=>!LATE.includes(c)).forEach(sub);setTimeout(()=>LATE.forEach(sub),1200);
   setInterval(()=>{ensureRecurring();penalizeNoVote();fixLateCards();if(!S.sheet&&!document.querySelector('.md'))render()},60000);
 })();
 </script>
