@@ -834,7 +834,7 @@ const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
   {at:'2026-12-16T14:10:00+01:00', e:'👻', t:'Modo fantasma', d:'Quien lleve 3 semanas sin jugar o 2 sin entrar en la app aparece medio transparente, como un fantasma. Se quita en cuanto vuelves a jugar o a entrar.', h:72},
-  {at:'2026-12-16T14:00:00+01:00', e:'⚡', t:'Edición Héroes', d:'La app se pone en modo cómic de superhéroes hasta Reyes. ¿Quién será el héroe de la jornada?', h:72},
+  {at:'2026-12-16T14:00:00+01:00', e:'⚡', t:'Edición Héroes', d:'La app se pone en modo superhéroes hasta el domingo por la noche. ¿Quién será el héroe de la jornada?', h:72},
   {at:'2026-12-09T20:00:00+01:00', admin:true, e:'📈', t:'Estadísticas (admins)', d:'Panel → 📈 Estadísticas de la app: usuarios, crecimiento, visitas y pantallas, con resumen para patrocinadores.'},
   {at:'2026-12-09T20:00:00+01:00', e:'📋', t:'Juega el que se apunta primero', d:'Se acabó la prioridad del reserva: entra quien antes se apunta. Si se llena, a la reserva por orden.'},
   {at:'2026-12-09T20:00:00+01:00', e:'⚡', t:'App más rápida', d:'Rankings, estadísticas y pantallas cargan mucho más rápido.'},
@@ -1063,7 +1063,7 @@ const elecOn=()=>{const v=S.config?.app?.elec;if(v===true)return true;if(v===fal
 const viceOn=()=>{if(elecOn())return false;const v=S.config?.app?.vice;if(v===true)return true;if(v===false)return false;const n=Date.now();return n>=Date.parse(VICE_FROM)&&n<Date.parse(VICE_TO)};
 // 🎄 Tema de Navidad: hasta Reyes. Nieve (se puede quitar en Info) y gorros en las cartas.
 // 🦸 Tema "Edición Héroes" (16-dic → Reyes): estética de cómic de superhéroes, original (sin marcas ni personajes de nadie).
-const HERO_FROM='2026-12-16T00:00:00+01:00',HERO_TO='2027-01-07T00:00:00+01:00';
+const HERO_FROM='2026-12-16T00:00:00+01:00',HERO_TO='2026-12-20T21:00:00+01:00'; // domingo 20 a las 21:00 vuelve la Navidad sola
 const heroOn=()=>{const v=S.config?.app?.hero;if(v===true)return true;if(v===false)return false;const n=Date.now();return n>=Date.parse(HERO_FROM)&&n<Date.parse(HERO_TO)};
 const XMAS_FROM='2026-11-30T18:00:00+01:00',XMAS_TO='2027-01-07T00:00:00+01:00';
 const xmasOn=()=>{if(elecOn()||viceOn()||heroOn())return false;const v=S.config?.app?.xmas;if(v===true)return true;if(v===false)return false;const n=Date.now();return n>=Date.parse(XMAS_FROM)&&n<Date.parse(XMAS_TO)};
@@ -5175,7 +5175,7 @@ function adminSection(){
     <button class="btn sm wht" style="margin-top:10px" data-act="recNew">＋ Añadir partido fijo</button></div>
     <div class="box" style="padding:6px 16px 14px">
     ${(()=>{const pr=promoCfg();const st=!pr?.on?'Apagado':promoLive()?'<b style="color:#4ade80">Saliendo ahora</b>':`Programado · sale ${+pr.days||30} días antes`;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>📣 Anuncio al abrir la app</b><br><span class="small muted">${pr?.title?esc(pr.title)+' · ':''}${st}</span></span><button class="btn sm wht" data-act="promoEdit">Editar</button></div>`})()}
-    ${(()=>{const v=S.config?.app?.hero;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>⚡ Edición Héroes</b><br><span class="small muted">Estética de cómic de superhéroes. ${v===undefined||v===null?'Automático: del 16 de diciembre a Reyes':v?'Forzado: encendido':'Forzado: apagado'}</span></span><button class="tog ${heroOn()?'on':''}" data-act="heroToggle">${heroOn()?'Activado':'Apagado'}</button></div>`})()}
+    ${(()=>{const v=S.config?.app?.hero;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>⚡ Edición Héroes</b><br><span class="small muted">Estética de cómic de superhéroes. ${v===undefined||v===null?'Automático: hasta el domingo 20 a las 21:00':v?'Forzado: encendido':'Forzado: apagado'}</span></span><button class="tog ${heroOn()?'on':''}" data-act="heroToggle">${heroOn()?'Activado':'Apagado'}</button></div>`})()}
     ${(()=>{const v=S.config?.app?.vice;return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>🌴 Modo Vice</b><br><span class="small muted">Colores neón por el GTA 6. ${v===undefined||v===null?'Automático: del 19 al 30 de noviembre':v?'Forzado: encendido':'Forzado: apagado'}</span></span><button class="tog ${viceOn()?'on':''}" data-act="viceToggle">${viceOn()?'Activado':'Apagado'}</button></div>`})()}
     ${row('🎬','Tu temporada','El resumen tipo Spotify de cada jugador (botón en su carta y en la temporada).',wrapOn(),'wrapToggle')}
     ${row('📹','Vídeos (suscripción)',`Grabar partidos: ${eur2(VID_FEE)} más por partido grabado a los suscritos, enlace al vídeo y amortización de la cámara.`,vidOn(),'videoToggle')}
