@@ -708,6 +708,77 @@ body.zheroic .fut{filter:drop-shadow(0 0 10px rgba(245,179,1,.25))}
 body.zheroic .fut .fi::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px) 0 0/6px 6px;mix-blend-mode:overlay}
 body.zheroic .hoyhead h1,body.zheroic .hh{font-style:italic}
 body.zheroic h2 .sub,body.zheroic h1 .sub{text-shadow:none;font-style:normal}
+
+/* 👻 Modo fantasma */
+.fut.ghost{opacity:.42;filter:grayscale(.9) contrast(.9);animation:ghostF 4.5s ease-in-out infinite}
+.fut.ghost .ghb{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);z-index:9;white-space:nowrap;font-style:normal;font-weight:900;font-size:5.2cqw;letter-spacing:.04em;padding:1.2cqw 3cqw;border-radius:99px;background:rgba(255,255,255,.92);color:#222;box-shadow:0 1cqw 3cqw rgba(0,0,0,.35)}
+.fut .ghb{display:none}.fut.ghost .ghb{display:block}
+@keyframes ghostF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+*:has(> i.ghm){opacity:.45;filter:grayscale(1)}
+i.ghm{display:none}
+@media (prefers-reduced-motion:reduce){.fut.ghost{animation:none}}
+
+/* ⚡ Edición Héroes · v2: cosmos, título cromado, intro de estreno */
+body.zheroic{background:
+  radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 72% 9%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 38% 62%,#cfe0ff 60%,transparent),radial-gradient(1px 1px at 88% 44%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 55% 85%,#ffe9b0 60%,transparent),radial-gradient(1px 1px at 20% 90%,#fff 60%,transparent),
+  radial-gradient(70% 40% at 85% 0%,rgba(120,60,255,.35),transparent 70%),radial-gradient(80% 45% at 0% 30%,rgba(224,40,63,.30),transparent 70%),radial-gradient(90% 50% at 60% 100%,rgba(40,110,255,.28),transparent 70%),
+  #070a16;background-attachment:fixed}
+body.zheroic .logo{background:linear-gradient(180deg,#fff 0%,#dfe7ff 38%,#8a96b8 52%,#ffffff 64%,#c9d2ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(2px 2px 0 #e0283f) drop-shadow(0 0 10px rgba(120,160,255,.45))}
+body.zheroic .logo b{background:linear-gradient(180deg,#fff3b0 0%,#f5b301 45%,#a86a00 55%,#ffd34d 70%,#f5b301 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+body.zheroic .logo small,body.zheroic .logo .vc,body.zheroic .logo .beta{-webkit-text-fill-color:initial}
+body.zheroic .logo small{color:#9fb3ff}
+body.zheroic .fut.gold,body.zheroic .fut.inform,body.zheroic .fut.champ{filter:drop-shadow(0 0 14px rgba(245,179,1,.45)) drop-shadow(0 0 30px rgba(120,60,255,.25))}
+body.zheroic h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(2px 2px 0 #e0283f)}
+body.zheroic h2 .sub{-webkit-text-fill-color:var(--mut);filter:none}
+body.zheroic header::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:linear-gradient(90deg,transparent,#fff 50%,transparent);opacity:.6;animation:hscan 3.5s linear infinite}
+@keyframes hscan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.hintro{position:fixed;inset:0;z-index:999;background:radial-gradient(60% 40% at 50% 50%,rgba(120,60,255,.45),transparent 70%),radial-gradient(90% 60% at 50% 120%,rgba(224,40,63,.45),transparent 70%),#05070f;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .5s}
+.hintro.out{opacity:0}
+.hintro .hstars{position:absolute;inset:-50%;background:radial-gradient(1.5px 1.5px at 10% 20%,#fff 60%,transparent),radial-gradient(1px 1px at 30% 70%,#fff 60%,transparent),radial-gradient(2px 2px at 70% 30%,#cfe0ff 60%,transparent),radial-gradient(1px 1px at 85% 80%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 50% 50%,#ffe9b0 60%,transparent);background-size:220px 220px;animation:hwarp 3s ease-in forwards}
+@keyframes hwarp{0%{transform:scale(1);opacity:.4}100%{transform:scale(3.2);opacity:1}}
+.hintro .hring{position:absolute;width:260px;height:260px;border-radius:50%;border:3px solid rgba(245,179,1,.8);box-shadow:0 0 40px rgba(245,179,1,.6),inset 0 0 40px rgba(120,60,255,.6);animation:hring 1.6s ease-out forwards}
+@keyframes hring{0%{transform:scale(.1);opacity:0}60%{opacity:1}100%{transform:scale(2.6);opacity:0}}
+.hintro .hbolt{font-size:70px;filter:drop-shadow(0 0 20px #f5b301);animation:hbolt .5s .1s both}
+@keyframes hbolt{0%{transform:scale(3) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.hintro .htit{font-family:'Anton';font-size:84px;line-height:1;font-style:italic;letter-spacing:.02em;background:linear-gradient(180deg,#fff,#dfe7ff 38%,#8a96b8 52%,#fff 64%,#c9d2ea);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #e0283f) drop-shadow(0 0 24px rgba(120,160,255,.6));animation:hslam .55s .35s cubic-bezier(.2,1.6,.4,1) both}
+.hintro .htit b{background:linear-gradient(180deg,#fff3b0,#f5b301 45%,#a86a00 55%,#ffd34d 70%,#f5b301);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes hslam{0%{transform:scale(4);opacity:0}100%{transform:none;opacity:1}}
+.hintro .hsub{margin-top:10px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.5em;color:#9fb3ff;font-size:15px;animation:hfade .6s .9s both}
+.hintro .htap{position:absolute;bottom:60px;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.2em;text-transform:uppercase;animation:hfade .6s 1.4s both}
+@keyframes hfade{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+
+.fut .face.pxf{font-size:inherit;width:56cqw;height:62cqw;top:6%;right:4%}
+.fut .face.pxf .pxh{width:100%;height:100%;filter:drop-shadow(0 1.2cqw 0 rgba(0,0,0,.35))}
+.pxh.heroe{animation:pxbob 1.6s steps(2) infinite}
+@keyframes pxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2%)}}
+.hintro .hsquad{display:flex;gap:10px;margin-top:22px}
+.hintro .hsquad>div{width:58px;display:flex;flex-direction:column;align-items:center;animation:hpop .4s both}
+.hintro .hsquad svg{width:58px;height:80px;filter:drop-shadow(0 0 8px rgba(120,160,255,.5))}
+.hintro .hsquad span{font:800 10px Archivo,sans-serif;color:#fff;margin-top:2px;white-space:nowrap;max-width:62px;overflow:hidden;text-overflow:ellipsis}
+@keyframes hpop{0%{transform:translateY(30px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pxh.heroe{animation:none}}
+
+/* 🦸 kit de héroe sobre la carta (la foto no se modifica) */
+.fut .hcape{position:absolute;z-index:0;top:28%;right:2%;width:62cqw;height:36cqw;background:linear-gradient(180deg,var(--cp) 0%,color-mix(in srgb,var(--cp) 70%,#000) 100%);
+  clip-path:polygon(28% 0,72% 0,100% 100%,84% 93%,67% 100%,50% 92%,33% 100%,16% 93%,0 100%);box-shadow:inset 0 0 0 1cqw var(--cp2);filter:drop-shadow(0 2cqw 2cqw rgba(0,0,0,.4));opacity:.95}
+.fut .hcape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 9%,rgba(255,255,255,.10) 9% 11%,transparent 11% 20%)}
+.fut .hhalo{position:absolute;z-index:0;top:6%;right:1%;width:62cqw;height:62cqw;border-radius:50%;background:radial-gradient(circle,rgba(120,160,255,.45) 0%,rgba(120,160,255,0) 65%);animation:hpulse 2.6s ease-in-out infinite}
+.fut .hhalo.heroe{background:radial-gradient(circle,rgba(245,179,1,.7) 0%,rgba(224,40,63,.25) 45%,transparent 68%)}
+.fut .hhalo.villano{background:radial-gradient(circle,rgba(125,255,106,.45) 0%,rgba(90,30,140,.3) 45%,transparent 68%)}
+@keyframes hpulse{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.05);opacity:1}}
+.fut .hemb{position:absolute;z-index:3;top:40%;right:calc(8% + 25cqw - 6cqw);width:12cqw;height:12cqw;display:grid;place-items:center;font-style:normal;font-size:7cqw;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#f5b301 55%,#a86a00);border-radius:50%;box-shadow:0 0 0 .8cqw #0a0f1f,0 0 3cqw rgba(245,179,1,.8)}
+.fut .hemb.villano{background:radial-gradient(circle at 35% 30%,#c9a6ff,#5a1e8c 60%,#1a1025);color:#7dff6a;box-shadow:0 0 0 .8cqw #000,0 0 3cqw rgba(125,255,106,.7)}
+.fut .face{z-index:1}
+.fut .halias{position:absolute;left:0;right:0;top:calc(54% - 5cqw);text-align:center;font:italic 900 4.8cqw Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#c8102e;text-shadow:0 0 1cqw #fff,0 0 1cqw #fff;z-index:2}
+.fut.inform .halias,.fut.vaya .halias{color:#f5b301;text-shadow:none}
+.hintro .hsq{position:relative;width:58px;height:66px}
+.hintro .hsq .hcape{position:absolute;left:6px;top:24px;width:46px;height:40px;background:var(--cp);clip-path:polygon(28% 0,72% 0,100% 100%,84% 93%,67% 100%,50% 92%,33% 100%,16% 93%,0 100%)}
+.hintro .hsq .hhalo{display:none}
+.hintro .hsf{position:absolute;left:9px;top:0;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:30px;background:#111a33;box-shadow:0 0 0 2px #f5b301}
+.hintro .hsf .ph{width:100%;height:100%;object-fit:cover}
+.hintro .hsq .hemb{position:absolute;left:22px;top:40px;width:14px;height:14px;border-radius:50%;font-size:8px;font-style:normal;display:grid;place-items:center;color:#fff;background:#f5b301}
+@media (prefers-reduced-motion:reduce){.fut .hhalo{animation:none}}
 </style>
 </head>
 <body>
@@ -759,6 +830,7 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-16T14:10:00+01:00', e:'👻', t:'Modo fantasma', d:'Quien lleve 3 semanas sin jugar o 2 sin entrar en la app aparece medio transparente, como un fantasma. Se quita en cuanto vuelves a jugar o a entrar.', h:72},
   {at:'2026-12-16T14:00:00+01:00', e:'⚡', t:'Edición Héroes', d:'La app se pone en modo cómic de superhéroes hasta Reyes. ¿Quién será el héroe de la jornada?', h:72},
   {at:'2026-12-09T20:00:00+01:00', admin:true, e:'📈', t:'Estadísticas (admins)', d:'Panel → 📈 Estadísticas de la app: usuarios, crecimiento, visitas y pantallas, con resumen para patrocinadores.'},
   {at:'2026-12-09T20:00:00+01:00', e:'📋', t:'Juega el que se apunta primero', d:'Se acabó la prioridad del reserva: entra quien antes se apunta. Si se llena, a la reserva por orden.'},
@@ -902,6 +974,9 @@ const flagHTML=c=>isReg(c)?`<span class="rflag">${regionSVG(c)}</span>`:flagOf(c
 
 const EMOJIS=['😎','🤠','🥸','🧔','👨‍🦲','👱','🧑‍🦱','🦁','🐂','🐐','🦍','🐢','🦥','🐷','🥔','🍺','🔥','💩','🤡','👽','🦄','🐙','🧱','🚌'];
 const PTS={play:2,win:5,draw:2,goal:2,assist:1,og:-1,kit:1,yellow:-3,red:-6};
+const AWARDS_BASE={crack:['⭐','El Crack'],dandy:['🎩','El Dandy'],duro:['🪨','El Duro'],vaya:['🤦','Vaya día']};
+const AWARDS_HERO={crack:['🦸','El Héroe'],dandy:['✨','El Hechicero'],duro:['🛡️','El Titán'],vaya:['🦹','El Villano']};
+function heroNames(on){const M=on?AWARDS_HERO:AWARDS_BASE;AWARDS.forEach(a=>{const v=M[a.k];if(v){a.e=v[0];a.n=v[1]}})}
 const AWARDS=[
   {k:'crack',e:'⭐',n:'El Crack',d:'El mejor del partido',pts:5,self:false},
   {k:'dandy',e:'🎩',n:'El Dandy',d:'Filigranas, elegancia y postureo',pts:2,self:false},
@@ -997,7 +1072,44 @@ function snowStart(){if(_snow||matchMedia('(prefers-reduced-motion: reduce)').ma
   const tick=()=>{if(!_snow)return;if(!document.hidden){g.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.45;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}g.globalAlpha=f.o;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle='#fff';g.fill()}}_snow=requestAnimationFrame(tick)};_snow=requestAnimationFrame(tick)}
 function snowStop(){if(_snow)cancelAnimationFrame(_snow);_snow=null;document.getElementById('snow')?.remove()}
 const retroOn=()=>!!((S.tourId&&S.tours?.[S.tourId]?.type==='retro')||Object.values(S.tours||{}).some(t=>t.type==='retro'&&t.live&&!t.done&&t.pub));
-function applyTheme(){const rt=retroOn(),hr=!rt&&heroOn(),on=!rt&&!hr&&viceOn(),el=!rt&&!hr&&elecOn(),xm=!rt&&!hr&&xmasOn();if(xm&&snowOn())snowStart();else snowStop();document.body.classList.toggle('retro',rt);const k=rt?'retro':hr?'zheroic':on?'vice':el?'elec':xm?'xmas':'';if(document.body.dataset.th!==k){document.body.dataset.th=k;document.body.classList.toggle('vice',on);document.body.classList.toggle('zheroic',hr);document.body.classList.toggle('elec',el);document.body.classList.toggle('xmas',xm);
+// 🦸 HÉROES EN PÍXELES (Edición Héroes): cada jugador convertido en su propio héroe de 8 bits.
+// Cabeza = su foto o emoji pixelado; capa según su papel: crack de la jornada (roja y dorada), rey del Vaya día (villano, negra), resto según su carta.
+const PXB=['..ccsssssssscc..','.ccsssseesssscc.','.cgsssseessssgc.','.cgssssssssssgc.','cc.gbbbbbbbbg.cc','cc..ssssssss..cc','cc..sss..sss..cc','ccc.sss..sss.ccc','ccc.sss..sss.ccc','cccc.ss..ss.cccc','cccc.oo..oo.cccc','...ooo....ooo...'];
+const PX_SUITS=['#2c5cff','#e0283f','#14a35a','#8a3fd1','#ff7a1a','#0fa3b1','#d1306e','#3a3f58'];
+const _hp={};
+function headPix(id){const p=P(id);if(!p)return null;const k=id+'|'+(okPhoto(p.photo)?p.photo.length:p.emoji||'');if(_hp[k]&&_hp[k]!=='…')return _hp[k];if(_hp[k]==='…')return null;
+  const draw=img=>{try{const c=document.createElement('canvas');c.width=c.height=14;const g=c.getContext('2d');
+      if(img){const sc=Math.max(14/img.width,14/img.height);g.drawImage(img,(14-img.width*sc)/2,(14-img.height*sc)/2,img.width*sc,img.height*sc)}
+      else{g.textAlign='center';g.textBaseline='middle';g.font='12px serif';g.fillText(pemo(id),7,8)}
+      _hp[k]=c.toDataURL()}catch(e){_hp[k]=''}};
+  if(okPhoto(p.photo)){_hp[k]='…';const im=new Image();im.onload=()=>{draw(im);S.ver++;render()};im.onerror=()=>{draw(null);S.ver++;render()};im.src=p.photo;return null}
+  draw(null);return _hp[k]}
+function heroRole(id){if(S._inf&&S._inf.has(id))return'heroe';if(vayaKingId()===id)return'villano';return null}
+function pixelHero(id,opt={}){const role=opt.role!==undefined?opt.role:heroRole(id);let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;
+  const suit=role==='villano'?'#2a2440':PX_SUITS[h%PX_SUITS.length];
+  const cape=role==='heroe'?'#e0283f':role==='villano'?'#111':opt.cape||'#c8372d';
+  const col={c:cape,s:suit,e:role==='villano'?'#7dff6a':'#f5b301',g:role==='villano'?'#5a1e8c':'#ffffff',b:'#f5b301',o:'#1a1a2a'};
+  let r='';PXB.forEach((row,y)=>[...row].forEach((ch,x)=>{if(col[ch])r+=`<rect x="${x}" y="${y+10}" width="1.02" height="1.02" fill="${col[ch]}"/>`}));
+  const hp=headPix(id);const head=hp?`<image href="${hp}" x="3" y="-1" width="10" height="10" image-rendering="pixelated" style="image-rendering:pixelated"/>`:`<text x="8" y="7.6" font-size="8.5" text-anchor="middle">${esc(pemo(id))}</text>`;
+  const mask=`<rect x="3.5" y="2.6" width="9" height="2.2" fill="${role==='villano'?'#5a1e8c':'#111'}" opacity=".88"/><rect x="5" y="3.1" width="1.6" height="1.1" fill="#fff"/><rect x="9.4" y="3.1" width="1.6" height="1.1" fill="#fff"/>`;
+  const aura=role==='heroe'?`<ellipse cx="8" cy="12" rx="9" ry="12" fill="url(#pxa${h})"/><defs><radialGradient id="pxa${h}"><stop offset="0" stop-color="#f5b301" stop-opacity=".55"/><stop offset="1" stop-color="#f5b301" stop-opacity="0"/></radialGradient></defs>`:role==='villano'?`<ellipse cx="8" cy="12" rx="9" ry="12" fill="url(#pxv${h})"/><defs><radialGradient id="pxv${h}"><stop offset="0" stop-color="#7dff6a" stop-opacity=".35"/><stop offset="1" stop-color="#7dff6a" stop-opacity="0"/></radialGradient></defs>`:'';
+  return `<svg class="pxh ${role||''}" viewBox="-1 -2 18 25" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${aura}${r}${head}${mask}</svg>`}
+// 🦸 Héroes en la carta (Edición Héroes): la foto NO se toca; se le añade capa por detrás, halo de energía,
+// emblema en el pecho y un alias de héroe. Crack de la jornada = capa roja y dorada; rey del Vaya día = villano.
+const HERO_ALIAS=['El Relámpago','El Cometa','La Sombra','El Huracán','El Volcán','El Meteoro','El Tornado','El Eclipse','El Trueno','La Centella','El Ciclón','El Vendaval'];
+const HERO_CAPES=['#2c5cff','#e0283f','#14a35a','#8a3fd1','#ff7a1a','#0fa3b1','#d1306e','#3a4a8a'];
+const _hh=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h};
+function heroAlias(id){const r=heroRole(id);if(r==='heroe')return'🦸 Héroe de la jornada';if(r==='villano')return'🦹 El Villano';
+  if(P(id)?.gk||P(id)?.pos==='POR')return'🛡️ La Muralla';return'⚡ '+HERO_ALIAS[_hh(id)%HERO_ALIAS.length]}
+function heroKit(id,part){const r=heroRole(id),h=_hh(id);const c=r==='heroe'?'#e0283f':r==='villano'?'#1a1025':HERO_CAPES[h%HERO_CAPES.length];
+  const c2=r==='heroe'?'#f5b301':r==='villano'?'#5a1e8c':'rgba(0,0,0,.35)';
+  if(part==='cape')return `<i class="hhalo ${r||''}"></i><i class="hcape ${r||''}" style="--cp:${c};--cp2:${c2}"></i>`;
+  return `<i class="hemb ${r||''}" style="--cp:${c}">${r==='villano'?'☠':r==='heroe'?'★':'⚡'}</i>`}
+function heroIntro(){try{const k='f07_hero_intro',d=new Date().toDateString();if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d)}catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const o=document.createElement('div');o.className='hintro';o.innerHTML=`<div class="hstars"></div><div class="hring"></div><div class="hbolt">⚡</div><div class="htit">${esc(APP_NAME[0])}<b>${esc(APP_NAME[1])}</b></div><div class="hsub">EDICIÓN HÉROES</div><div class="hsquad">${(()=>{try{const st=computeStats();const ids=approvedIds().filter(i=>st[i]?.pj>0&&!P(i).guest).sort((a,b)=>st[b].ovr-st[a].ovr);const sel=[...new Set([...(S._inf?[...S._inf]:[]),...ids])].slice(0,5);return sel.map((i,k)=>`<div style="animation-delay:${1.1+k*.12}s"><div class="hsq">${heroKit(i,'cape')}<div class="hsf">${face(i)}</div>${heroKit(i,'emb')}</div><span>${esc(pname(i))}</span></div>`).join('')}catch(e){return''}})()}</div><div class="htap">Toca para entrar</div>`;
+  const bye=()=>{o.classList.add('out');setTimeout(()=>o.remove(),500)};o.onclick=bye;document.body.appendChild(o);setTimeout(bye,3200)}
+function applyTheme(){const rt=retroOn(),hr=!rt&&heroOn(),on=!rt&&!hr&&viceOn(),el=!rt&&!hr&&elecOn(),xm=!rt&&!hr&&xmasOn();if(xm&&snowOn())snowStart();else snowStop();document.body.classList.toggle('retro',rt);const k=rt?'retro':hr?'zheroic':on?'vice':el?'elec':xm?'xmas':'';if(document.body.dataset.th!==k){document.body.dataset.th=k;document.body.classList.toggle('vice',on);document.body.classList.toggle('zheroic',hr);if(hr)heroIntro();document.body.classList.toggle('elec',el);document.body.classList.toggle('xmas',xm);
   $('#logo').innerHTML=`${esc(APP_NAME[0])}<b>${esc(APP_NAME[1])}</b>${rt?'<span class="vc">📼</span>':hr?'<span class="vc">⚡</span>':on?'<span class="vc">🌴</span>':el?'<span class="vc">🗳️</span>':xm?'<span class="vc">🎄</span>':''}${BETA?'<span class="beta">BETA</span>':''}<small>${esc(rt?'Jornada retro · insert coin':hr?'Edición Héroes':on?'Edición Vice':el?'Jornada electoral · 29-N':xm?'Edición Navidad':SLOGAN)}</small>`;
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=hr?'#0a0f1f':on?'#120822':el?'#15130f':'#0a0a0a'}}
 const promoCfg=()=>S.config?.app?.promo||null;
@@ -1058,7 +1170,17 @@ function awayOn(id,date){const a=awayCfg(id);if(!a)return false;const d=date||ym
 function awayText(a){if(a.mode==='days'){const ds=[...(a.days||[])].sort((x,y)=>((x+6)%7)-((y+6)%7));const wk=[1,2,3,4,5];
     return wk.every(x=>ds.includes(x))&&ds.length===5?'entre semana (L–V)':ds.map(x=>DIAC[x]).join(' ')}
   const f=s=>{const d=new Date(s+'T12:00:00');return `${d.getDate()}/${d.getMonth()+1}`};return a.from&&a.from>ymd(new Date())?`del ${f(a.from)} al ${f(a.to)}`:`hasta el ${f(a.to)}`}
-const face=id=>{const ph=P(id)?.photo;return (okPhoto(ph)?`<img class="ph" src="${ph}" alt="">`:esc(pemo(id)))+(injOf(id)?'<i class="inj" title="Lesionado">✚</i>':awayOn(id)?'<i class="awy" title="Ausente">🧳</i>':'')};
+// 👻 MODO FANTASMA: quien lleva 3 semanas sin jugar o 2 sin abrir la app se ve medio transparente.
+// No cuenta si está lesionado o ha marcado que está fuera. Los recién llegados tienen 3 semanas de margen.
+const GHOST_PLAY=21,GHOST_SEEN=14;
+function lastPlayOf(id){return memo('lastPlay',()=>{const o={};for(const m of Object.values(S.matches)){if(m.status!=='played')continue;const d=+mdt(m);for(const p of attendees(m))if(!o[p]||d>o[p])o[p]=d}return o})[id]||0}
+function ghostWhy(id){const p=P(id);if(!p||p.guest||p.status==='pending'||injOf(id)||awayOn(id))return null;const now=Date.now(),D=864e5;
+  const lp=lastPlayOf(id),base=lp||+(p.approvedAt||p.createdAt)||0;const sa=+S.seen?.[id]?.at||0;
+  const noPlay=base&&now-base>GHOST_PLAY*D,noSeen=sa&&now-sa>GHOST_SEEN*D;
+  if(!noPlay&&!noSeen)return null;
+  return noPlay?(lp?`${Math.floor((now-lp)/D)} días sin jugar`:'Aún no ha jugado'):`${Math.floor((now-sa)/D)} días sin entrar`}
+const isGhost=id=>!!ghostWhy(id);
+const face=id=>{const ph=P(id)?.photo;return (okPhoto(ph)?`<img class="ph" src="${ph}" alt="">`:esc(pemo(id)))+(injOf(id)?'<i class="inj" title="Lesionado">✚</i>':awayOn(id)?'<i class="awy" title="Ausente">🧳</i>':'')+(isGhost(id)?`<i class="ghm" title="👻 ${esc(ghostWhy(id))}"></i>`:'')};
 const isAdmin=()=>adminFlag()&&(!live()||!AUTH||!!S.claims?.admin); // en la app real, ser admin exige haber entrado con Google
 const isPending=id=>P(id)?.status==='pending';
 const approvedIds=()=>Object.keys(S.players).filter(id=>!isPending(id));
@@ -2346,7 +2468,7 @@ function monthView(st){
     <div style="font-family:Anton;font-size:30px;color:var(--red2);margin-top:6px">${t.pts} <span style="font-size:14px;font-family:Archivo;color:var(--mut)">pts</span></div>
     <div class="muted small" style="line-height:1.6">${t.pj} PJ · ${t.g} goles${astOn()?` · ${t.a} asist.`:''}<br>${AWARDS.filter(A=>t.aw[A.k]).map(A=>`${A.e}×${t.aw[A.k]}`).join('  ')}${t.aw.muro?`  ${GK_AWARD.e}×${t.aw.muro}`:''}${t.avg!=null?` · Nota ${t.avg.toFixed(1)}`:''}</div></div></div>`;
   const lines=totmLines(stM,st);
-  h+=`<h2>Equipo del mes <span class="sub">4 de campo + portero</span></h2>${sponBy('premios','eq'+S.month)}<div class="pitch rombo"><div class="area"></div>`;
+  h+=`<h2>${heroOn()?'Escuadrón del mes':'Equipo del mes'} <span class="sub">4 de campo + portero</span></h2>${sponBy('premios','eq'+S.month)}<div class="pitch rombo"><div class="area"></div>`;
   const spots=rombo(lines);
   spots.forEach(([id,x,y,lab])=>{h+=`<div class="spot" style="left:${x}%;top:${y}%">${futCard(id,st,false,{noVaya:true,noInform:true,...(y===73&&lines.gk!=='gk'?{pos:'JUG'}:{})})}<div class="slab">${y===73&&lines.gk!=='gk'?`${lines.gk==='muro'?'🧤 ':''}`:''}${stM[id].pts} pts</div></div>`});
   h+=`</div>`;
@@ -2431,12 +2553,13 @@ function futCard0(id,st,big=false,opt={}){
   const kt=opt.noVaya?null:titlesOf(id)[0];
   const badge=opt.badge||(inf?'⭐ Crack de la jornada':vayaKing?'🤦 Rey del Vaya día':reign?`🏆 Campeón ${splitLabel(splitOfDate(new Date())-1)}`:kt?`${kt.e} ${kt.n}`:s.aw.crack>=3?'⭐ Leyenda':'');
   const ij=injOf(id),aw=!ij&&awayOn(id)?awayCfg(id):null;
-  return `<button class="fut ${t} ${big?'big':''} ${ij?'injd':''} ${aw?'awyd':''}" ${big?'':`data-act="profile" data-id="${esc(id)}"`}><div class="fi">
+  const gw=opt.noGhost?null:ghostWhy(id);
+  return `<button class="fut ${t} ${big?'big':''} ${ij?'injd':''} ${aw?'awyd':''} ${gw?'ghost':''}" ${gw?`title="👻 ${esc(gw)}"`:''} ${big?'':`data-act="profile" data-id="${esc(id)}"`}><div class="fi">${gw?`<i class="ghb">👻 ${esc(gw)}</i>`:''}
     ${ij?`<div class="injb">✚ ${esc(ij.label)}</div>`:aw?`<div class="awyb">${esc(aw.e)} ${esc(aw.label)}</div>`:''}
     ${badge?`<div class="badge">${badge}</div>`:''}
     <div class="fl"><div class="ovr">${s.ovr}</div><div class="pos">${esc(opt.pos??posTxt(p.gk?'POR':p.pos))}${kitOn()&&p.dorsal?` ${+p.dorsal}`:''}</div><i></i></div>
-    <div class="face ${okPhoto(p.photo)?'hasph':''}">${face(id)}</div>
-    <div class="nm">${esc(p.name)}</div>${opt.extra?'':'<div class="sep"></div>'}
+    ${heroOn()?heroKit(id,'cape'):''}<div class="face ${okPhoto(p.photo)?'hasph':''}">${face(id)}</div>${heroOn()?heroKit(id,'emb'):''}
+    ${heroOn()?`<div class="halias">${esc(heroAlias(id))}</div>`:''}<div class="nm">${esc(p.name)}</div>${opt.extra?'':'<div class="sep"></div>'}
     ${opt.extra?opt.extra:`<div class="st"><div class="col">${L.map(row).join('')}</div><div class="dv"></div><div class="col">${R.map(row).join('')}</div></div>`}
     ${opt.extra?'':`<div class="flagb">${sk?`<span class="strk" title="${esc(sk.t||'')}">${sk.e}${sk.n}</span>`:''}${cs.length?`<span class="strk" title="Campeón ${cs.map(splitLabel).join(', ')}">🏆${cs.length>1?cs.length:''}</span>`:''}<span class="fg">${flagHTML(natOf(id))}</span></div>`}
   </div></button>`;
