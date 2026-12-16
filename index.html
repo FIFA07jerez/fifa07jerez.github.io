@@ -782,6 +782,19 @@ body.zheroic header::after{content:"";position:absolute;left:0;right:0;bottom:-6
 .fut .hcape,.hintro .hsq .hcape{display:none!important}
 .fut .halias{display:none!important}
 .fut .hemb,.hintro .hsq .hemb{display:none!important}
+
+/* 🛠️ Edición Héroes · arreglo de rendimiento (Android parpadeaba y desaparecía la barra inferior):
+   sin background-attachment:fixed, sin filtros sobre textos y sin animaciones continuas. */
+body.zheroic{background:#070a16!important;background-attachment:scroll!important}
+body.zheroic::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);background:
+  radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 72% 9%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 38% 62%,#cfe0ff 60%,transparent),radial-gradient(1px 1px at 88% 44%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 55% 85%,#ffe9b0 60%,transparent),
+  radial-gradient(70% 40% at 85% 0%,rgba(120,60,255,.35),transparent 70%),radial-gradient(80% 45% at 0% 30%,rgba(224,40,63,.30),transparent 70%),radial-gradient(90% 50% at 60% 100%,rgba(40,110,255,.28),transparent 70%),#070a16}
+body.zheroic header::after{display:none!important;animation:none!important}
+body.zheroic h2{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;filter:none!important;text-shadow:2px 2px 0 #e0283f!important}
+body.zheroic .logo{filter:none!important}
+body.zheroic .fut.gold,body.zheroic .fut.inform,body.zheroic .fut.champ,body.zheroic .fut{filter:none!important}
+.fut .hhalo{animation:none!important}
+body.zheroic .fut .fi::after{display:none!important}
 </style>
 </head>
 <body>
