@@ -846,6 +846,8 @@ const CREATOR = 'Daniel Lucena';
 const APP_URL = (location.host&&!/localhost|127\.0/.test(location.host)?location.host:'fifa07jerez.github.io');
 // Novedades: cada cambio añade una entrada arriba. Se ve 24 h desde 'at' (hora de Madrid) en un aviso amarillo.
 const UPDATES = [
+  {at:'2026-12-17T18:50:00+01:00', e:'⏰', t:'Anulación automática', d:'Un partido se anula solo si 48 h antes falta la mitad de los jugadores, o si 30 h antes faltan más de 2. Sin pagos ni tarjetas. ¡Apúntate a tiempo!', h:72},
+  {at:'2026-12-17T18:40:00+01:00', e:'🧹', t:'Adiós partidos colgados', d:'Si un partido no tiene resultado 24 h después de empezar, pasa solo a «No se jugó»: no pide votos, no cuenta y no genera pagos ni tarjetas.', h:48},
   {at:'2026-12-16T14:10:00+01:00', e:'👻', t:'Modo fantasma', d:'Quien lleve 3 semanas sin jugar o 2 sin entrar en la app aparece medio transparente, como un fantasma. Se quita en cuanto vuelves a jugar o a entrar.', h:72},
   {at:'2026-12-16T14:00:00+01:00', e:'⚡', t:'Edición Héroes', d:'La app se pone en modo superhéroes hasta el domingo por la noche. ¿Quién será el héroe de la jornada?', h:72},
   {at:'2026-12-09T20:00:00+01:00', admin:true, e:'📈', t:'Estadísticas (admins)', d:'Panel → 📈 Estadísticas de la app: usuarios, crecimiento, visitas y pantallas, con resumen para patrocinadores.'},
@@ -1814,7 +1816,11 @@ const PAPERS=[
 const PAPER_START=Date.parse('2026-11-01T00:00:00+01:00');
 // 🎨 Ilustración de partido (SVG): jugador de espaldas celebrando, con su nombre y dorsal en la camiseta.
 // Pabellón de futsal si el partido es Fut5/Futsal; césped si es Fut6/Fut7 o más.
-const isCanc=m=>m?.status==='cancelled';
+// 🧹 Partido sin resultado 24 h después de empezar = "No se jugó" automático: sale de pendientes, no pide votos,
+// no cuenta para nada y NO genera pagos ni tarjetas (no es una cancelación de la Ley Javilovic).
+const AUTO_VOID_H=24;
+const autoVoid=m=>!!m&&m.status!=='played'&&m.status!=='cancelled'&&!m._tour&&!!m.date&&hoursTo(m)<=-AUTO_VOID_H;
+const isCanc=m=>m?.status==='cancelled'||autoVoid(m);
 const CANCEL_WHY=['👥 Falta gente','🌧️ Lluvia','🚫 Sin pista','🤕 Lesiones','🤷 Otro motivo'];
 // ⚖️ LEY JAVILOVIC: si te bajas con menos de 48 h y nadie nuevo ocupa tu plaza, y el partido se cancela por falta de gente,
 // la pista se reparte a partes iguales entre los que seguían apuntados y los que se bajaron tarde.
@@ -2025,7 +2031,7 @@ function _render(){applyContent();
   if(!S.ready.players||!S.ready.matches){main.innerHTML=`<div class="loading"><div class="ball">⚽</div><p>Calentando en la banda…</p></div>`;return}
   const nav=document.querySelector('nav.tabs');
   document.body.classList.toggle('nohdr',!!(needsGate()&&(!me||!P(me))));
-  if(needsGate()){nav.style.display='none';const gh=gateView();if(main._h!==gh||!main.querySelector('#obx')?.childElementCount){main.innerHTML=gh;main._h=gh}mountOb();return}
+  if(needsGate()){applyTheme();nav.style.display='none';const gh=gateView();if(main._h!==gh||!main.querySelector('#obx')?.childElementCount){main.innerHTML=gh;main._h=gh}mountOb();return}
   nav.style.display='';
   if(S.season==null)S.season=seasonOfDate(new Date());
   S._inf=informSet();
@@ -2267,7 +2273,7 @@ function matchCard(m,st,isNext){
   let x=`<div class="mc ${isNext?'next':''} ${isCanc(m)?'canc':''}" data-act="open" data-id="${esc(m.id)}"><div class="top">${dateBlock(m)}
     <div class="sp"><div class="t1">${esc(m.venue||'Campo por decidir')}</div>
     <div class="t2">${m.recurring&&!played?'<b class="fijo">🔁 Fijo</b> · ':''}${esc(m.time||'')}h · ${esc(m.format||'')}${m.price?` · ${esc(m.price)}€`:''}${!played&&h>0?` · ${whenTxt(m)}`:''}</div></div>`;
-  if(isCanc(m)){x+=`<span class="pill">${esc((m.cancel?.why||'🌧️ Cancelado').split(' ')[0])} Cancelado</span></div></div>`;return x}
+  if(isCanc(m)){x+=`<span class="pill">${m.cancel?.auto?'🚫 Anulado: faltaba gente':autoVoid(m)||m.cancel?.noplay?'🚫 No se jugó':esc((m.cancel?.why||'🌧️ Cancelado').split(' ')[0])+' Cancelado'}</span></div></div>`;return x}
   if(played)x+=`<span class="pill">Final</span>`;
   else if(h<=0)x+=LIVE_PILL;
   else if(cnt>=n)x+=`<span class="pill wht">Completo</span>`;
@@ -2306,6 +2312,7 @@ function matchDetail(m,st){
   const att=attendees(m);
   let x=`<div class="dhead">${dateBlock(m)}<div class="sp"><div style="font-weight:800;font-size:20px;line-height:1.15">${esc(m.venue||'Campo por decidir')}</div><div class="muted small" style="margin-top:3px">${esc(DIA[mdt(m).getDay()][0].toUpperCase()+DIA[mdt(m).getDay()].slice(1))} · ${esc(m.time)}h${!played&&h>0?` · ${whenTxt(m)}`:''}</div></div></div>`;
   if(!played&&!isCanc(m)&&h>0&&cnt>=n)x+=cdownHTML(m);
+  {const r=shortRisk(m);if(r)x+=`<div class="banner" style="border-color:#ff7a1a;background:rgba(255,122,26,.10);margin-top:12px"><span class="e">⏰</span><span class="sp"><b>Faltan ${r.miss} jugadores</b><br><span class="small">Si el ${esc(r.dl.toLocaleDateString('es-ES',{weekday:'long'}))} a las ${String(r.dl.getHours()).padStart(2,'0')}:${String(r.dl.getMinutes()).padStart(2,'0')} no hay al menos ${r.R.min(r.slots)} apuntados, el partido se anula solo (sin pagos ni tarjetas). Hacen falta ${r.need} más.</span></span></div>`}
   if(m.createdBy&&P(m.createdBy))x+=`<div class="org"><span class="av">${face(m.createdBy)}</span><span class="sp">👑 Organiza <b>${esc(pname(m.createdBy))}</b><br><span class="small muted">Hace los equipos y apunta el resultado</span></span>${canManage(m)&&!played?`<button class="btn sm ghost" data-act="orgChange" data-id="${esc(m.id)}">Cambiar</button>`:''}</div>`;
   x+=`<div class="facts"><div class="fact"><b>${esc(m.format||'—')}</b><span>Formato</span></div><div class="fact"><b>${played?att.length:cnt}/${n}</b><span>Jugadores</span></div><div class="fact"><b>${m.price?esc(m.price)+'€':'—'}</b><span>Por cabeza</span></div></div>`;
   {const pw=payOf(m.venue);if(pw&&!played)x+=`<p class="small" style="margin-top:8px;${pw.length===1&&pw[0]==='cash'?'color:#f3dc5c;font-weight:700':''}">${esc(payTxt(pw))}${pw.length===1&&pw[0]==='cash'?' · que alguien lleve dinero suelto':''}</p>`}
@@ -2459,6 +2466,7 @@ function matchDetail(m,st){
   if(!played)x+=`<button class="btn sm" data-act="copy" data-id="${esc(m.id)}">📋 Copiar lista</button><button class="btn sm" data-act="addOther" data-id="${esc(m.id)}">＋ Apuntar a otro</button>`;
   if(!played&&h<=2&&h>0&&canManage(m))x+=`<button class="btn sm" data-act="result" data-id="${esc(m.id)}">📝 Resultado</button>`;
   if(played&&canManage(m))x+=`<button class="btn sm" data-act="result" data-id="${esc(m.id)}">✏️ Editar resultado</button>`;
+  if(played&&isAdmin()&&!m._tour)x+=`<button class="btn sm ghost" data-act="noPlay" data-id="${esc(m.id)}">🚫 Anular: no se jugó</button>`;
   if(!played&&h>0)x+=`<button class="btn sm" data-act="cal" data-id="${esc(m.id)}">📅 Calendario</button>`;
   if(!played)x+=`<button class="btn sm" data-act="editMatch" data-id="${esc(m.id)}">✏️ Editar</button>`;
   else if(isAdmin())x+=`<button class="btn sm" data-act="editMatch" data-id="${esc(m.id)}">✏️ Editar datos</button>`; // admins: formato, campo, hora… también de partidos ya jugados
@@ -3409,6 +3417,21 @@ async function draftPick(mid,p){const m=S.matches[mid];if(!isDraft(m))return;con
 // 🔄 Si la lista de titulares cambia por algo que no es apuntarse/bajarse (prioridad, deudas, reserva…), se rehacen los equipos
 const teamsStale=m=>{if(!m||m.status==='played'||isCanc(m)||isDraft(m)||!(m.teamA||[]).length)return false;const L=lineup(m);
   return [...(m.teamA||[]),...(m.teamB||[])].sort().join()!==[...L.in].sort().join()||(!isManual(m)&&L.in.length<(m.slots||10))};
+// ⏰ ANULACIÓN AUTOMÁTICA en dos cortes (sin pagos ni tarjetas, no es Ley Javilovic):
+//   1) 48 h antes: si falta la MITAD o más de los jugadores.
+//   2) 30 h antes: si faltan MÁS DE 2 jugadores.
+// Cada corte solo se aplica a partidos que ya existían en ese momento (no a los convocados a última hora).
+const SHORT_RULES=[{h:48,test:(n,sl)=>n<=sl/2,txt:'falta la mitad o más',why:'Faltaba la mitad 48 h antes',min:sl=>Math.floor(sl/2)+1},
+                   {h:30,test:(n,sl)=>sl-n>2,txt:'faltan más de 2',why:'Faltaban más de 2 a 30 h',min:sl=>sl-2}];
+function shortCheck(m){if(!m||m._tour||m.status==='played'||m.status==='cancelled'||!m.date)return null;const h=hoursTo(m);if(h<=0)return null;
+  const slots=+m.slots||0;if(!slots)return null;const n=lineup(m).in.length;
+  for(const R of SHORT_RULES){if(h>R.h)continue;if(m.createdAt&&(+mdt(m)-m.createdAt)<R.h*36e5)continue;if(R.test(n,slots))return{n,slots,miss:slots-n,R}}return null}
+function shortRisk(m){if(!m||m._tour||m.status==='played'||isCanc(m)||!m.date)return null;const h=hoursTo(m);const slots=+m.slots||0;if(!slots||h<=0)return null;const n=lineup(m).in.length;
+  for(const R of SHORT_RULES){if(h<=R.h)continue;if(m.createdAt&&(+mdt(m)-m.createdAt)<R.h*36e5)continue;if(R.test(n,slots))return{n,slots,miss:slots-n,need:R.min(slots)-n,R,dl:new Date(+mdt(m)-R.h*36e5)}}return null}
+let _shortBusy=false;
+async function autoCancelShort(){if(_shortBusy||!me||!P(me)||isPending(me)||!allReady())return;_shortBusy=true;
+  try{for(const m of Object.values(S.matches)){const c=shortCheck(m);if(!c)continue;
+    await store.doc('matches/'+m.id).update({status:'cancelled',cancel:{why:`🚫 ${c.R.why} (${c.n}/${c.slots})`,by:'auto',at:Date.now(),noplay:true,auto:true}}).catch(()=>{})}}finally{_shortBusy=false}}
 function fixStaleTeams(){if(!me||!P(me)||!allReady())return;for(const m of Object.values(S.matches)){if(!teamsStale(m))continue;
   if(isAdmin()||canManage(m)||lineup(m).in[0]===me)autoTeams(m.id)}}
 async function autoTeams(mid){
@@ -5414,6 +5437,7 @@ document.addEventListener('click',e=>{
     case'busco':buscoForm(id);break;
     case'awardFix':awardFixForm(id);break;
     case'cancelMatch':cancelForm(id);break;
+    case'noPlay':confirmBox('Anular partido','Se marca como «No se jugó»: se quita el resultado de las estadísticas, nadie tendrá que votarlo y no genera pagos ni tarjetas. Se puede volver a poner el resultado después.','Anular',async()=>{try{await store.doc('matches/'+id).update({status:'cancelled',cancel:{why:'🚫 No se jugó',by:me,at:Date.now(),noplay:true}});toast('Partido anulado')}catch(e){toast('Error: '+e.message)}});break;
     case'billPay':billPay(id,a.dataset.p);break;
     case'voteFix':voteForm(id,true);break;
     case'uncancel':confirmBox('Reactivar partido','Vuelve a estar abierto con la misma gente apuntada.','Reactivar',async()=>{await store.doc('matches/'+id).update({status:'open',cancel:null});toast('Partido reactivado ✅')});break;
@@ -5660,7 +5684,7 @@ function sub(col){
     if(col==='players'&&live()&&AUTH&&me&&o[me]&&o[me].status!=='pending'&&!S.claims?.m&&!S._refr){S._refr=1;setTimeout(async()=>{try{await AUTH.refresh();if(S.claims?.m)location.reload()}catch(e){}S._refr=0},2500)}
     scheduleRender();
     if(col==='matches'||col==='config'||col==='players')deb('rec',ensureRecurring,500);
-    if(['matches','signups','players','config','archive'].includes(col))deb('chkT',fixStaleTeams,1500);
+    if(['matches','signups','players','config','archive'].includes(col)){deb('chkT',fixStaleTeams,1500);deb('chkS',autoCancelShort,2500)}
     if(col==='matches'&&!S._deep){const q=new URLSearchParams(location.search).get('m');if(q){S._deep=1;setTimeout(()=>{if(S.matches[q]&&me)openMatch(q)},600)}}
     if(col==='players'){setTimeout(()=>{heartbeat();maybeSeenSub();pushRefresh()},800)}
   },e=>{clearTimeout(t);console.error(e);S.ready[col]=1;if(col==='players')storeErr=true;render()});
